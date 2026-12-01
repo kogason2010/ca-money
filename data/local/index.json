@@ -93,7 +93,93 @@
    "publisher": "California State Controller's Office — By the Numbers",
    "url": "https://bythenumbers.sco.ca.gov/d/ju3w-4gxp",
    "updatedAt": "2026-10-28"
-  }
+  },
+  "corrections": [
+   {
+    "fiscalYear": "2017-18",
+    "entity": "Mountain View",
+    "swappedWith": "Mt. Shasta",
+    "reportedPopulation": 3385,
+    "usedPopulation": 81527
+   },
+   {
+    "fiscalYear": "2017-18",
+    "entity": "Mt. Shasta",
+    "swappedWith": "Mountain View",
+    "reportedPopulation": 81527,
+    "usedPopulation": 3385
+   },
+   {
+    "fiscalYear": "2020-21",
+    "entity": "Mountain View",
+    "swappedWith": "Mt. Shasta",
+    "reportedPopulation": 3247,
+    "usedPopulation": 83128
+   },
+   {
+    "fiscalYear": "2020-21",
+    "entity": "Mt. Shasta",
+    "swappedWith": "Mountain View",
+    "reportedPopulation": 83128,
+    "usedPopulation": 3247
+   },
+   {
+    "fiscalYear": "2021-22",
+    "entity": "Mountain View",
+    "swappedWith": "Mt. Shasta",
+    "reportedPopulation": 3204,
+    "usedPopulation": 83864
+   },
+   {
+    "fiscalYear": "2021-22",
+    "entity": "Mt. Shasta",
+    "swappedWith": "Mountain View",
+    "reportedPopulation": 83864,
+    "usedPopulation": 3204
+   },
+   {
+    "fiscalYear": "2022-23",
+    "entity": "Mountain View",
+    "swappedWith": "Mt. Shasta",
+    "reportedPopulation": 3215,
+    "usedPopulation": 83601
+   },
+   {
+    "fiscalYear": "2022-23",
+    "entity": "Mt. Shasta",
+    "swappedWith": "Mountain View",
+    "reportedPopulation": 83601,
+    "usedPopulation": 3215
+   },
+   {
+    "fiscalYear": "2023-24",
+    "entity": "Mountain View",
+    "swappedWith": "Mt. Shasta",
+    "reportedPopulation": 3203,
+    "usedPopulation": 86535
+   },
+   {
+    "fiscalYear": "2023-24",
+    "entity": "Mt. Shasta",
+    "swappedWith": "Mountain View",
+    "reportedPopulation": 86535,
+    "usedPopulation": 3203
+   }
+  ],
+  "checks": [
+   {
+    "fiscalYear": "2023-24",
+    "entities": 482,
+    "matched": 482,
+    "mismatched": []
+   },
+   {
+    "fiscalYear": "2022-23",
+    "entities": 482,
+    "matched": 482,
+    "mismatched": []
+   }
+  ]
  },
  "counties": {
   "years": [
@@ -178,7 +264,22 @@
    "publisher": "California State Controller's Office — By the Numbers",
    "url": "https://bythenumbers.sco.ca.gov/d/uctr-c2j8",
    "updatedAt": "2026-10-28"
-  }
+  },
+  "corrections": [],
+  "checks": [
+   {
+    "fiscalYear": "2023-24",
+    "entities": 57,
+    "matched": 57,
+    "mismatched": []
+   },
+   {
+    "fiscalYear": "2022-23",
+    "entities": 57,
+    "matched": 57,
+    "mismatched": []
+   }
+  ]
  },
- "generatedAt": "2026-11-27T04:03:30Z"
+ "generatedAt": "2026-12-01T05:43:51Z"
 }

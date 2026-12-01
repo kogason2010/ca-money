@@ -1,0 +1,978 @@
+[
+ {
+  "file": "Vendor_FY16P01.csv",
+  "fileYear": 2016,
+  "period": 1,
+  "url": "https://adwoutputfilesadlsstore.blob.core.windows.net/transparency/MonthlyVendorTransactionFiles/Vendor_FY16P01.csv",
+  "lastModified": "Sat, 07 Nov 2026 21:18:11 GMT",
+  "size": 4579360
+ },
+ {
+  "file": "Vendor_FY16P02.csv",
+  "fileYear": 2016,
+  "period": 2,
+  "url": "https://adwoutputfilesadlsstore.blob.core.windows.net/transparency/MonthlyVendorTransactionFiles/Vendor_FY16P02.csv",
+  "lastModified": "Sat, 07 Nov 2026 21:18:38 GMT",
+  "size": 5380811
+ },
+ {
+  "file": "Vendor_FY16P03.csv",
+  "fileYear": 2016,
+  "period": 3,
+  "url": "https://adwoutputfilesadlsstore.blob.core.windows.net/transparency/MonthlyVendorTransactionFiles/Vendor_FY16P03.csv",
+  "lastModified": "Sat, 07 Nov 2026 21:18:41 GMT",
+  "size": 4550904
+ },
+ {
+  "file": "Vendor_FY16P04.csv",
+  "fileYear": 2016,
+  "period": 4,
+  "url": "https://adwoutputfilesadlsstore.blob.core.windows.net/transparency/MonthlyVendorTransactionFiles/Vendor_FY16P04.csv",
+  "lastModified": "Sat, 07 Nov 2026 21:19:24 GMT",
+  "size": 5668424
+ },
+ {
+  "file": "Vendor_FY16P05.csv",
+  "fileYear": 2016,
+  "period": 5,
+  "url": "https://adwoutputfilesadlsstore.blob.core.windows.net/transparency/MonthlyVendorTransactionFiles/Vendor_FY16P05.csv",
+  "lastModified": "Sat, 07 Nov 2026 21:18:06 GMT",
+  "size": 6444922
+ },
+ {
+  "file": "Vendor_FY16P06.csv",
+  "fileYear": 2016,
+  "period": 6,
+  "url": "https://adwoutputfilesadlsstore.blob.core.windows.net/transparency/MonthlyVendorTransactionFiles/Vendor_FY16P06.csv",
+  "lastModified": "Sat, 07 Nov 2026 21:17:36 GMT",
+  "size": 6400014
+ },
+ {
+  "file": "Vendor_FY16P07.csv",
+  "fileYear": 2016,
+  "period": 7,
+  "url": "https://adwoutputfilesadlsstore.blob.core.windows.net/transparency/MonthlyVendorTransactionFiles/Vendor_FY16P07.csv",
+  "lastModified": "Sat, 07 Nov 2026 21:18:15 GMT",
+  "size": 7062658
+ },
+ {
+  "file": "Vendor_FY16P08.csv",
+  "fileYear": 2016,
+  "period": 8,
+  "url": "https://adwoutputfilesadlsstore.blob.core.windows.net/transparency/MonthlyVendorTransactionFiles/Vendor_FY16P08.csv",
+  "lastModified": "Sat, 07 Nov 2026 21:18:22 GMT",
+  "size": 6556180
+ },
+ {
+  "file": "Vendor_FY16P09.csv",
+  "fileYear": 2016,
+  "period": 9,
+  "url": "https://adwoutputfilesadlsstore.blob.core.windows.net/transparency/MonthlyVendorTransactionFiles/Vendor_FY16P09.csv",
+  "lastModified": "Sat, 07 Nov 2026 21:18:30 GMT",
+  "size": 7687295
+ },
+ {
+  "file": "Vendor_FY16P10.csv",
+  "fileYear": 2016,
+  "period": 10,
+  "url": "https://adwoutputfilesadlsstore.blob.core.windows.net/transparency/MonthlyVendorTransactionFiles/Vendor_FY16P10.csv",
+  "lastModified": "Sat, 07 Nov 2026 21:17:51 GMT",
+  "size": 8192399
+ },
+ {
+  "file": "Vendor_FY16P11.csv",
+  "fileYear": 2016,
+  "period": 11,
+  "url": "https://adwoutputfilesadlsstore.blob.core.windows.net/transparency/MonthlyVendorTransactionFiles/Vendor_FY16P11.csv",
+  "lastModified": "Sat, 07 Nov 2026 21:18:44 GMT",
+  "size": 9782918
+ },
+ {
+  "file": "Vendor_FY16P12.csv",
+  "fileYear": 2016,
+  "period": 12,
+  "url": "https://adwoutputfilesadlsstore.blob.core.windows.net/transparency/MonthlyVendorTransactionFiles/Vendor_FY16P12.csv",
+  "lastModified": "Sat, 07 Nov 2026 21:17:54 GMT",
+  "size": 8903354
+ },
+ {
+  "file": "Vendor_FY17P01.csv",
+  "fileYear": 2017,
+  "period": 1,
+  "url": "https://adwoutputfilesadlsstore.blob.core.windows.net/transparency/MonthlyVendorTransactionFiles/Vendor_FY17P01.csv",
+  "lastModified": "Sat, 07 Nov 2026 21:17:42 GMT",
+  "size": 22601023
+ },
+ {
+  "file": "Vendor_FY17P02.csv",
+  "fileYear": 2017,
+  "period": 2,
+  "url": "https://adwoutputfilesadlsstore.blob.core.windows.net/transparency/MonthlyVendorTransactionFiles/Vendor_FY17P02.csv",
+  "lastModified": "Sat, 07 Nov 2026 21:18:02 GMT",
+  "size": 25850502
+ },
+ {
+  "file": "Vendor_FY17P03.csv",
+  "fileYear": 2017,
+  "period": 3,
+  "url": "https://adwoutputfilesadlsstore.blob.core.windows.net/transparency/MonthlyVendorTransactionFiles/Vendor_FY17P03.csv",
+  "lastModified": "Sat, 07 Nov 2026 21:17:45 GMT",
+  "size": 24587979
+ },
+ {
+  "file": "Vendor_FY17P04.csv",
+  "fileYear": 2017,
+  "period": 4,
+  "url": "https://adwoutputfilesadlsstore.blob.core.windows.net/transparency/MonthlyVendorTransactionFiles/Vendor_FY17P04.csv",
+  "lastModified": "Sat, 07 Nov 2026 21:18:38 GMT",
+  "size": 38329882
+ },
+ {
+  "file": "Vendor_FY17P05.csv",
+  "fileYear": 2017,
+  "period": 5,
+  "url": "https://adwoutputfilesadlsstore.blob.core.windows.net/transparency/MonthlyVendorTransactionFiles/Vendor_FY17P05.csv",
+  "lastModified": "Sat, 07 Nov 2026 21:18:28 GMT",
+  "size": 34058570
+ },
+ {
+  "file": "Vendor_FY17P06.csv",
+  "fileYear": 2017,
+  "period": 6,
+  "url": "https://adwoutputfilesadlsstore.blob.core.windows.net/transparency/MonthlyVendorTransactionFiles/Vendor_FY17P06.csv",
+  "lastModified": "Sat, 07 Nov 2026 21:18:29 GMT",
+  "size": 32864068
+ },
+ {
+  "file": "Vendor_FY17P07.csv",
+  "fileYear": 2017,
+  "period": 7,
+  "url": "https://adwoutputfilesadlsstore.blob.core.windows.net/transparency/MonthlyVendorTransactionFiles/Vendor_FY17P07.csv",
+  "lastModified": "Sat, 07 Nov 2026 21:17:59 GMT",
+  "size": 33798065
+ },
+ {
+  "file": "Vendor_FY17P08.csv",
+  "fileYear": 2017,
+  "period": 8,
+  "url": "https://adwoutputfilesadlsstore.blob.core.windows.net/transparency/MonthlyVendorTransactionFiles/Vendor_FY17P08.csv",
+  "lastModified": "Sat, 07 Nov 2026 21:18:42 GMT",
+  "size": 29293068
+ },
+ {
+  "file": "Vendor_FY17P09.csv",
+  "fileYear": 2017,
+  "period": 9,
+  "url": "https://adwoutputfilesadlsstore.blob.core.windows.net/transparency/MonthlyVendorTransactionFiles/Vendor_FY17P09.csv",
+  "lastModified": "Sat, 07 Nov 2026 21:18:21 GMT",
+  "size": 37794128
+ },
+ {
+  "file": "Vendor_FY17P10.csv",
+  "fileYear": 2017,
+  "period": 10,
+  "url": "https://adwoutputfilesadlsstore.blob.core.windows.net/transparency/MonthlyVendorTransactionFiles/Vendor_FY17P10.csv",
+  "lastModified": "Sat, 07 Nov 2026 21:17:48 GMT",
+  "size": 35901944
+ },
+ {
+  "file": "Vendor_FY17P11.csv",
+  "fileYear": 2017,
+  "period": 11,
+  "url": "https://adwoutputfilesadlsstore.blob.core.windows.net/transparency/MonthlyVendorTransactionFiles/Vendor_FY17P11.csv",
+  "lastModified": "Sat, 07 Nov 2026 21:18:35 GMT",
+  "size": 42884900
+ },
+ {
+  "file": "Vendor_FY17P12.csv",
+  "fileYear": 2017,
+  "period": 12,
+  "url": "https://adwoutputfilesadlsstore.blob.core.windows.net/transparency/MonthlyVendorTransactionFiles/Vendor_FY17P12.csv",
+  "lastModified": "Sat, 07 Nov 2026 21:18:37 GMT",
+  "size": 41426577
+ },
+ {
+  "file": "Vendor_FY18P01.csv",
+  "fileYear": 2018,
+  "period": 1,
+  "url": "https://adwoutputfilesadlsstore.blob.core.windows.net/transparency/MonthlyVendorTransactionFiles/Vendor_FY18P01.csv",
+  "lastModified": "Sat, 07 Nov 2026 21:41:18 GMT",
+  "size": 41755023
+ },
+ {
+  "file": "Vendor_FY18P02.csv",
+  "fileYear": 2018,
+  "period": 2,
+  "url": "https://adwoutputfilesadlsstore.blob.core.windows.net/transparency/MonthlyVendorTransactionFiles/Vendor_FY18P02.csv",
+  "lastModified": "Sat, 07 Nov 2026 21:42:01 GMT",
+  "size": 49447243
+ },
+ {
+  "file": "Vendor_FY18P03.csv",
+  "fileYear": 2018,
+  "period": 3,
+  "url": "https://adwoutputfilesadlsstore.blob.core.windows.net/transparency/MonthlyVendorTransactionFiles/Vendor_FY18P03.csv",
+  "lastModified": "Sat, 07 Nov 2026 21:42:05 GMT",
+  "size": 37986347
+ },
+ {
+  "file": "Vendor_FY18P04.csv",
+  "fileYear": 2018,
+  "period": 4,
+  "url": "https://adwoutputfilesadlsstore.blob.core.windows.net/transparency/MonthlyVendorTransactionFiles/Vendor_FY18P04.csv",
+  "lastModified": "Sat, 07 Nov 2026 21:42:34 GMT",
+  "size": 47490585
+ },
+ {
+  "file": "Vendor_FY18P05.csv",
+  "fileYear": 2018,
+  "period": 5,
+  "url": "https://adwoutputfilesadlsstore.blob.core.windows.net/transparency/MonthlyVendorTransactionFiles/Vendor_FY18P05.csv",
+  "lastModified": "Sat, 07 Nov 2026 21:41:19 GMT",
+  "size": 44337011
+ },
+ {
+  "file": "Vendor_FY18P06.csv",
+  "fileYear": 2018,
+  "period": 6,
+  "url": "https://adwoutputfilesadlsstore.blob.core.windows.net/transparency/MonthlyVendorTransactionFiles/Vendor_FY18P06.csv",
+  "lastModified": "Sat, 07 Nov 2026 21:38:00 GMT",
+  "size": 46498592
+ },
+ {
+  "file": "Vendor_FY18P07.csv",
+  "fileYear": 2018,
+  "period": 7,
+  "url": "https://adwoutputfilesadlsstore.blob.core.windows.net/transparency/MonthlyVendorTransactionFiles/Vendor_FY18P07.csv",
+  "lastModified": "Sat, 07 Nov 2026 21:41:27 GMT",
+  "size": 48887742
+ },
+ {
+  "file": "Vendor_FY18P08.csv",
+  "fileYear": 2018,
+  "period": 8,
+  "url": "https://adwoutputfilesadlsstore.blob.core.windows.net/transparency/MonthlyVendorTransactionFiles/Vendor_FY18P08.csv",
+  "lastModified": "Sat, 07 Nov 2026 21:41:33 GMT",
+  "size": 41256771
+ },
+ {
+  "file": "Vendor_FY18P09.csv",
+  "fileYear": 2018,
+  "period": 9,
+  "url": "https://adwoutputfilesadlsstore.blob.core.windows.net/transparency/MonthlyVendorTransactionFiles/Vendor_FY18P09.csv",
+  "lastModified": "Sat, 07 Nov 2026 21:41:38 GMT",
+  "size": 47188434
+ },
+ {
+  "file": "Vendor_FY18P10.csv",
+  "fileYear": 2018,
+  "period": 10,
+  "url": "https://adwoutputfilesadlsstore.blob.core.windows.net/transparency/MonthlyVendorTransactionFiles/Vendor_FY18P10.csv",
+  "lastModified": "Sat, 07 Nov 2026 21:41:03 GMT",
+  "size": 52267555
+ },
+ {
+  "file": "Vendor_FY18P11.csv",
+  "fileYear": 2018,
+  "period": 11,
+  "url": "https://adwoutputfilesadlsstore.blob.core.windows.net/transparency/MonthlyVendorTransactionFiles/Vendor_FY18P11.csv",
+  "lastModified": "Sat, 07 Nov 2026 21:42:22 GMT",
+  "size": 59887928
+ },
+ {
+  "file": "Vendor_FY18P12.csv",
+  "fileYear": 2018,
+  "period": 12,
+  "url": "https://adwoutputfilesadlsstore.blob.core.windows.net/transparency/MonthlyVendorTransactionFiles/Vendor_FY18P12.csv",
+  "lastModified": "Sat, 07 Nov 2026 21:41:09 GMT",
+  "size": 45030891
+ },
+ {
+  "file": "Vendor_FY19P01.csv",
+  "fileYear": 2019,
+  "period": 1,
+  "url": "https://adwoutputfilesadlsstore.blob.core.windows.net/transparency/MonthlyVendorTransactionFiles/Vendor_FY19P01.csv",
+  "lastModified": "Sat, 07 Nov 2026 21:40:46 GMT",
+  "size": 149333765
+ },
+ {
+  "file": "Vendor_FY19P02.csv",
+  "fileYear": 2019,
+  "period": 2,
+  "url": "https://adwoutputfilesadlsstore.blob.core.windows.net/transparency/MonthlyVendorTransactionFiles/Vendor_FY19P02.csv",
+  "lastModified": "Sat, 07 Nov 2026 21:41:24 GMT",
+  "size": 148082552
+ },
+ {
+  "file": "Vendor_FY19P03.csv",
+  "fileYear": 2019,
+  "period": 3,
+  "url": "https://adwoutputfilesadlsstore.blob.core.windows.net/transparency/MonthlyVendorTransactionFiles/Vendor_FY19P03.csv",
+  "lastModified": "Sat, 07 Nov 2026 21:40:58 GMT",
+  "size": 124169256
+ },
+ {
+  "file": "Vendor_FY19P04.csv",
+  "fileYear": 2019,
+  "period": 4,
+  "url": "https://adwoutputfilesadlsstore.blob.core.windows.net/transparency/MonthlyVendorTransactionFiles/Vendor_FY19P04.csv",
+  "lastModified": "Sat, 07 Nov 2026 21:42:12 GMT",
+  "size": 150700927
+ },
+ {
+  "file": "Vendor_FY19P05.csv",
+  "fileYear": 2019,
+  "period": 5,
+  "url": "https://adwoutputfilesadlsstore.blob.core.windows.net/transparency/MonthlyVendorTransactionFiles/Vendor_FY19P05.csv",
+  "lastModified": "Sat, 07 Nov 2026 21:41:43 GMT",
+  "size": 120209818
+ },
+ {
+  "file": "Vendor_FY19P06.csv",
+  "fileYear": 2019,
+  "period": 6,
+  "url": "https://adwoutputfilesadlsstore.blob.core.windows.net/transparency/MonthlyVendorTransactionFiles/Vendor_FY19P06.csv",
+  "lastModified": "Sat, 07 Nov 2026 21:41:50 GMT",
+  "size": 138576384
+ },
+ {
+  "file": "Vendor_FY19P07.csv",
+  "fileYear": 2019,
+  "period": 7,
+  "url": "https://adwoutputfilesadlsstore.blob.core.windows.net/transparency/MonthlyVendorTransactionFiles/Vendor_FY19P07.csv",
+  "lastModified": "Sat, 07 Nov 2026 21:41:13 GMT",
+  "size": 132878002
+ },
+ {
+  "file": "Vendor_FY19P08.csv",
+  "fileYear": 2019,
+  "period": 8,
+  "url": "https://adwoutputfilesadlsstore.blob.core.windows.net/transparency/MonthlyVendorTransactionFiles/Vendor_FY19P08.csv",
+  "lastModified": "Sat, 07 Nov 2026 21:42:17 GMT",
+  "size": 123750580
+ },
+ {
+  "file": "Vendor_FY19P09.csv",
+  "fileYear": 2019,
+  "period": 9,
+  "url": "https://adwoutputfilesadlsstore.blob.core.windows.net/transparency/MonthlyVendorTransactionFiles/Vendor_FY19P09.csv",
+  "lastModified": "Sat, 07 Nov 2026 21:41:29 GMT",
+  "size": 134081072
+ },
+ {
+  "file": "Vendor_FY19P10.csv",
+  "fileYear": 2019,
+  "period": 10,
+  "url": "https://adwoutputfilesadlsstore.blob.core.windows.net/transparency/MonthlyVendorTransactionFiles/Vendor_FY19P10.csv",
+  "lastModified": "Sat, 07 Nov 2026 21:41:13 GMT",
+  "size": 122978251
+ },
+ {
+  "file": "Vendor_FY19P11.csv",
+  "fileYear": 2019,
+  "period": 11,
+  "url": "https://adwoutputfilesadlsstore.blob.core.windows.net/transparency/MonthlyVendorTransactionFiles/Vendor_FY19P11.csv",
+  "lastModified": "Sat, 07 Nov 2026 21:41:56 GMT",
+  "size": 121091709
+ },
+ {
+  "file": "Vendor_FY19P12.csv",
+  "fileYear": 2019,
+  "period": 12,
+  "url": "https://adwoutputfilesadlsstore.blob.core.windows.net/transparency/MonthlyVendorTransactionFiles/Vendor_FY19P12.csv",
+  "lastModified": "Sat, 07 Nov 2026 21:42:00 GMT",
+  "size": 134653699
+ },
+ {
+  "file": "Vendor_FY20P01.csv",
+  "fileYear": 2020,
+  "period": 1,
+  "url": "https://adwoutputfilesadlsstore.blob.core.windows.net/transparency/MonthlyVendorTransactionFiles/Vendor_FY20P01.csv",
+  "lastModified": "Sat, 07 Nov 2026 22:02:31 GMT",
+  "size": 101512868
+ },
+ {
+  "file": "Vendor_FY20P02.csv",
+  "fileYear": 2020,
+  "period": 2,
+  "url": "https://adwoutputfilesadlsstore.blob.core.windows.net/transparency/MonthlyVendorTransactionFiles/Vendor_FY20P02.csv",
+  "lastModified": "Sat, 07 Nov 2026 22:03:14 GMT",
+  "size": 96034586
+ },
+ {
+  "file": "Vendor_FY20P03.csv",
+  "fileYear": 2020,
+  "period": 3,
+  "url": "https://adwoutputfilesadlsstore.blob.core.windows.net/transparency/MonthlyVendorTransactionFiles/Vendor_FY20P03.csv",
+  "lastModified": "Sat, 07 Nov 2026 22:03:17 GMT",
+  "size": 99946489
+ },
+ {
+  "file": "Vendor_FY20P04.csv",
+  "fileYear": 2020,
+  "period": 4,
+  "url": "https://adwoutputfilesadlsstore.blob.core.windows.net/transparency/MonthlyVendorTransactionFiles/Vendor_FY20P04.csv",
+  "lastModified": "Sat, 07 Nov 2026 22:03:38 GMT",
+  "size": 102116597
+ },
+ {
+  "file": "Vendor_FY20P05.csv",
+  "fileYear": 2020,
+  "period": 5,
+  "url": "https://adwoutputfilesadlsstore.blob.core.windows.net/transparency/MonthlyVendorTransactionFiles/Vendor_FY20P05.csv",
+  "lastModified": "Sat, 07 Nov 2026 22:02:37 GMT",
+  "size": 104736910
+ },
+ {
+  "file": "Vendor_FY20P06.csv",
+  "fileYear": 2020,
+  "period": 6,
+  "url": "https://adwoutputfilesadlsstore.blob.core.windows.net/transparency/MonthlyVendorTransactionFiles/Vendor_FY20P06.csv",
+  "lastModified": "Sat, 07 Nov 2026 21:58:32 GMT",
+  "size": 110144536
+ },
+ {
+  "file": "Vendor_FY20P07.csv",
+  "fileYear": 2020,
+  "period": 7,
+  "url": "https://adwoutputfilesadlsstore.blob.core.windows.net/transparency/MonthlyVendorTransactionFiles/Vendor_FY20P07.csv",
+  "lastModified": "Sat, 07 Nov 2026 22:02:51 GMT",
+  "size": 105134578
+ },
+ {
+  "file": "Vendor_FY20P08.csv",
+  "fileYear": 2020,
+  "period": 8,
+  "url": "https://adwoutputfilesadlsstore.blob.core.windows.net/transparency/MonthlyVendorTransactionFiles/Vendor_FY20P08.csv",
+  "lastModified": "Sat, 07 Nov 2026 22:02:56 GMT",
+  "size": 97163817
+ },
+ {
+  "file": "Vendor_FY20P09.csv",
+  "fileYear": 2020,
+  "period": 9,
+  "url": "https://adwoutputfilesadlsstore.blob.core.windows.net/transparency/MonthlyVendorTransactionFiles/Vendor_FY20P09.csv",
+  "lastModified": "Sat, 07 Nov 2026 22:02:59 GMT",
+  "size": 110456072
+ },
+ {
+  "file": "Vendor_FY20P10.csv",
+  "fileYear": 2020,
+  "period": 10,
+  "url": "https://adwoutputfilesadlsstore.blob.core.windows.net/transparency/MonthlyVendorTransactionFiles/Vendor_FY20P10.csv",
+  "lastModified": "Sat, 07 Nov 2026 22:01:57 GMT",
+  "size": 113553593
+ },
+ {
+  "file": "Vendor_FY20P11.csv",
+  "fileYear": 2020,
+  "period": 11,
+  "url": "https://adwoutputfilesadlsstore.blob.core.windows.net/transparency/MonthlyVendorTransactionFiles/Vendor_FY20P11.csv",
+  "lastModified": "Sat, 07 Nov 2026 22:03:30 GMT",
+  "size": 110457679
+ },
+ {
+  "file": "Vendor_FY20P12.csv",
+  "fileYear": 2020,
+  "period": 12,
+  "url": "https://adwoutputfilesadlsstore.blob.core.windows.net/transparency/MonthlyVendorTransactionFiles/Vendor_FY20P12.csv",
+  "lastModified": "Sat, 07 Nov 2026 22:02:04 GMT",
+  "size": 107232560
+ },
+ {
+  "file": "Vendor_FY21P01.csv",
+  "fileYear": 2021,
+  "period": 1,
+  "url": "https://adwoutputfilesadlsstore.blob.core.windows.net/transparency/MonthlyVendorTransactionFiles/Vendor_FY21P01.csv",
+  "lastModified": "Sat, 07 Nov 2026 21:59:49 GMT",
+  "size": 113910439
+ },
+ {
+  "file": "Vendor_FY21P02.csv",
+  "fileYear": 2021,
+  "period": 2,
+  "url": "https://adwoutputfilesadlsstore.blob.core.windows.net/transparency/MonthlyVendorTransactionFiles/Vendor_FY21P02.csv",
+  "lastModified": "Sat, 07 Nov 2026 22:02:46 GMT",
+  "size": 110001372
+ },
+ {
+  "file": "Vendor_FY21P03.csv",
+  "fileYear": 2021,
+  "period": 3,
+  "url": "https://adwoutputfilesadlsstore.blob.core.windows.net/transparency/MonthlyVendorTransactionFiles/Vendor_FY21P03.csv",
+  "lastModified": "Sat, 07 Nov 2026 22:01:44 GMT",
+  "size": 108320148
+ },
+ {
+  "file": "Vendor_FY21P04.csv",
+  "fileYear": 2021,
+  "period": 4,
+  "url": "https://adwoutputfilesadlsstore.blob.core.windows.net/transparency/MonthlyVendorTransactionFiles/Vendor_FY21P04.csv",
+  "lastModified": "Sat, 07 Nov 2026 22:03:24 GMT",
+  "size": 123845334
+ },
+ {
+  "file": "Vendor_FY21P05.csv",
+  "fileYear": 2021,
+  "period": 5,
+  "url": "https://adwoutputfilesadlsstore.blob.core.windows.net/transparency/MonthlyVendorTransactionFiles/Vendor_FY21P05.csv",
+  "lastModified": "Sat, 07 Nov 2026 22:03:05 GMT",
+  "size": 104830010
+ },
+ {
+  "file": "Vendor_FY21P06.csv",
+  "fileYear": 2021,
+  "period": 6,
+  "url": "https://adwoutputfilesadlsstore.blob.core.windows.net/transparency/MonthlyVendorTransactionFiles/Vendor_FY21P06.csv",
+  "lastModified": "Sat, 07 Nov 2026 22:03:07 GMT",
+  "size": 130578001
+ },
+ {
+  "file": "Vendor_FY21P07.csv",
+  "fileYear": 2021,
+  "period": 7,
+  "url": "https://adwoutputfilesadlsstore.blob.core.windows.net/transparency/MonthlyVendorTransactionFiles/Vendor_FY21P07.csv",
+  "lastModified": "Sat, 07 Nov 2026 22:02:28 GMT",
+  "size": 113535518
+ },
+ {
+  "file": "Vendor_FY21P08.csv",
+  "fileYear": 2021,
+  "period": 8,
+  "url": "https://adwoutputfilesadlsstore.blob.core.windows.net/transparency/MonthlyVendorTransactionFiles/Vendor_FY21P08.csv",
+  "lastModified": "Sat, 07 Nov 2026 22:03:26 GMT",
+  "size": 99288064
+ },
+ {
+  "file": "Vendor_FY21P09.csv",
+  "fileYear": 2021,
+  "period": 9,
+  "url": "https://adwoutputfilesadlsstore.blob.core.windows.net/transparency/MonthlyVendorTransactionFiles/Vendor_FY21P09.csv",
+  "lastModified": "Sat, 07 Nov 2026 22:02:57 GMT",
+  "size": 127556139
+ },
+ {
+  "file": "Vendor_FY21P10.csv",
+  "fileYear": 2021,
+  "period": 10,
+  "url": "https://adwoutputfilesadlsstore.blob.core.windows.net/transparency/MonthlyVendorTransactionFiles/Vendor_FY21P10.csv",
+  "lastModified": "Sat, 07 Nov 2026 22:02:15 GMT",
+  "size": 118510357
+ },
+ {
+  "file": "Vendor_FY21P11.csv",
+  "fileYear": 2021,
+  "period": 11,
+  "url": "https://adwoutputfilesadlsstore.blob.core.windows.net/transparency/MonthlyVendorTransactionFiles/Vendor_FY21P11.csv",
+  "lastModified": "Sat, 07 Nov 2026 22:03:09 GMT",
+  "size": 130713535
+ },
+ {
+  "file": "Vendor_FY21P12.csv",
+  "fileYear": 2021,
+  "period": 12,
+  "url": "https://adwoutputfilesadlsstore.blob.core.windows.net/transparency/MonthlyVendorTransactionFiles/Vendor_FY21P12.csv",
+  "lastModified": "Sat, 07 Nov 2026 22:03:14 GMT",
+  "size": 124748719
+ },
+ {
+  "file": "Vendor_FY22P01.csv",
+  "fileYear": 2022,
+  "period": 1,
+  "url": "https://adwoutputfilesadlsstore.blob.core.windows.net/transparency/MonthlyVendorTransactionFiles/Vendor_FY22P01.csv",
+  "lastModified": "Sat, 07 Nov 2026 22:26:37 GMT",
+  "size": 114746075
+ },
+ {
+  "file": "Vendor_FY22P02.csv",
+  "fileYear": 2022,
+  "period": 2,
+  "url": "https://adwoutputfilesadlsstore.blob.core.windows.net/transparency/MonthlyVendorTransactionFiles/Vendor_FY22P02.csv",
+  "lastModified": "Sat, 07 Nov 2026 22:28:55 GMT",
+  "size": 118852815
+ },
+ {
+  "file": "Vendor_FY22P03.csv",
+  "fileYear": 2022,
+  "period": 3,
+  "url": "https://adwoutputfilesadlsstore.blob.core.windows.net/transparency/MonthlyVendorTransactionFiles/Vendor_FY22P03.csv",
+  "lastModified": "Sat, 07 Nov 2026 22:29:06 GMT",
+  "size": 110869191
+ },
+ {
+  "file": "Vendor_FY22P04.csv",
+  "fileYear": 2022,
+  "period": 4,
+  "url": "https://adwoutputfilesadlsstore.blob.core.windows.net/transparency/MonthlyVendorTransactionFiles/Vendor_FY22P04.csv",
+  "lastModified": "Sat, 07 Nov 2026 22:29:31 GMT",
+  "size": 122696867
+ },
+ {
+  "file": "Vendor_FY22P05.csv",
+  "fileYear": 2022,
+  "period": 5,
+  "url": "https://adwoutputfilesadlsstore.blob.core.windows.net/transparency/MonthlyVendorTransactionFiles/Vendor_FY22P05.csv",
+  "lastModified": "Sat, 07 Nov 2026 22:28:41 GMT",
+  "size": 124956463
+ },
+ {
+  "file": "Vendor_FY22P06.csv",
+  "fileYear": 2022,
+  "period": 6,
+  "url": "https://adwoutputfilesadlsstore.blob.core.windows.net/transparency/MonthlyVendorTransactionFiles/Vendor_FY22P06.csv",
+  "lastModified": "Sat, 07 Nov 2026 22:23:01 GMT",
+  "size": 122549398
+ },
+ {
+  "file": "Vendor_FY22P07.csv",
+  "fileYear": 2022,
+  "period": 7,
+  "url": "https://adwoutputfilesadlsstore.blob.core.windows.net/transparency/MonthlyVendorTransactionFiles/Vendor_FY22P07.csv",
+  "lastModified": "Sat, 07 Nov 2026 22:27:39 GMT",
+  "size": 121623374
+ },
+ {
+  "file": "Vendor_FY22P08.csv",
+  "fileYear": 2022,
+  "period": 8,
+  "url": "https://adwoutputfilesadlsstore.blob.core.windows.net/transparency/MonthlyVendorTransactionFiles/Vendor_FY22P08.csv",
+  "lastModified": "Sat, 07 Nov 2026 22:28:02 GMT",
+  "size": 111150891
+ },
+ {
+  "file": "Vendor_FY22P09.csv",
+  "fileYear": 2022,
+  "period": 9,
+  "url": "https://adwoutputfilesadlsstore.blob.core.windows.net/transparency/MonthlyVendorTransactionFiles/Vendor_FY22P09.csv",
+  "lastModified": "Sat, 07 Nov 2026 22:28:13 GMT",
+  "size": 132586780
+ },
+ {
+  "file": "Vendor_FY22P10.csv",
+  "fileYear": 2022,
+  "period": 10,
+  "url": "https://adwoutputfilesadlsstore.blob.core.windows.net/transparency/MonthlyVendorTransactionFiles/Vendor_FY22P10.csv",
+  "lastModified": "Sat, 07 Nov 2026 22:25:52 GMT",
+  "size": 124306543
+ },
+ {
+  "file": "Vendor_FY22P11.csv",
+  "fileYear": 2022,
+  "period": 11,
+  "url": "https://adwoutputfilesadlsstore.blob.core.windows.net/transparency/MonthlyVendorTransactionFiles/Vendor_FY22P11.csv",
+  "lastModified": "Sat, 07 Nov 2026 22:29:16 GMT",
+  "size": 153136835
+ },
+ {
+  "file": "Vendor_FY22P12.csv",
+  "fileYear": 2022,
+  "period": 12,
+  "url": "https://adwoutputfilesadlsstore.blob.core.windows.net/transparency/MonthlyVendorTransactionFiles/Vendor_FY22P12.csv",
+  "lastModified": "Sat, 07 Nov 2026 22:26:02 GMT",
+  "size": 130545236
+ },
+ {
+  "file": "Vendor_FY23P01.csv",
+  "fileYear": 2023,
+  "period": 1,
+  "url": "https://adwoutputfilesadlsstore.blob.core.windows.net/transparency/MonthlyVendorTransactionFiles/Vendor_FY23P01.csv",
+  "lastModified": "Sat, 07 Nov 2026 22:23:15 GMT",
+  "size": 136099315
+ },
+ {
+  "file": "Vendor_FY23P02.csv",
+  "fileYear": 2023,
+  "period": 2,
+  "url": "https://adwoutputfilesadlsstore.blob.core.windows.net/transparency/MonthlyVendorTransactionFiles/Vendor_FY23P02.csv",
+  "lastModified": "Sat, 07 Nov 2026 22:26:51 GMT",
+  "size": 125650043
+ },
+ {
+  "file": "Vendor_FY23P03.csv",
+  "fileYear": 2023,
+  "period": 3,
+  "url": "https://adwoutputfilesadlsstore.blob.core.windows.net/transparency/MonthlyVendorTransactionFiles/Vendor_FY23P03.csv",
+  "lastModified": "Sat, 07 Nov 2026 22:25:42 GMT",
+  "size": 117430796
+ },
+ {
+  "file": "Vendor_FY23P04.csv",
+  "fileYear": 2023,
+  "period": 4,
+  "url": "https://adwoutputfilesadlsstore.blob.core.windows.net/transparency/MonthlyVendorTransactionFiles/Vendor_FY23P04.csv",
+  "lastModified": "Sat, 07 Nov 2026 22:29:22 GMT",
+  "size": 141474226
+ },
+ {
+  "file": "Vendor_FY23P05.csv",
+  "fileYear": 2023,
+  "period": 5,
+  "url": "https://adwoutputfilesadlsstore.blob.core.windows.net/transparency/MonthlyVendorTransactionFiles/Vendor_FY23P05.csv",
+  "lastModified": "Sat, 07 Nov 2026 22:28:22 GMT",
+  "size": 115490013
+ },
+ {
+  "file": "Vendor_FY23P06.csv",
+  "fileYear": 2023,
+  "period": 6,
+  "url": "https://adwoutputfilesadlsstore.blob.core.windows.net/transparency/MonthlyVendorTransactionFiles/Vendor_FY23P06.csv",
+  "lastModified": "Sat, 07 Nov 2026 22:28:32 GMT",
+  "size": 121449972
+ },
+ {
+  "file": "Vendor_FY23P07.csv",
+  "fileYear": 2023,
+  "period": 7,
+  "url": "https://adwoutputfilesadlsstore.blob.core.windows.net/transparency/MonthlyVendorTransactionFiles/Vendor_FY23P07.csv",
+  "lastModified": "Sat, 07 Nov 2026 22:26:19 GMT",
+  "size": 127706876
+ },
+ {
+  "file": "Vendor_FY23P08.csv",
+  "fileYear": 2023,
+  "period": 8,
+  "url": "https://adwoutputfilesadlsstore.blob.core.windows.net/transparency/MonthlyVendorTransactionFiles/Vendor_FY23P08.csv",
+  "lastModified": "Sat, 07 Nov 2026 22:29:10 GMT",
+  "size": 116245988
+ },
+ {
+  "file": "Vendor_FY23P09.csv",
+  "fileYear": 2023,
+  "period": 9,
+  "url": "https://adwoutputfilesadlsstore.blob.core.windows.net/transparency/MonthlyVendorTransactionFiles/Vendor_FY23P09.csv",
+  "lastModified": "Sat, 07 Nov 2026 22:27:51 GMT",
+  "size": 123381469
+ },
+ {
+  "file": "Vendor_FY23P10.csv",
+  "fileYear": 2023,
+  "period": 10,
+  "url": "https://adwoutputfilesadlsstore.blob.core.windows.net/transparency/MonthlyVendorTransactionFiles/Vendor_FY23P10.csv",
+  "lastModified": "Sat, 07 Nov 2026 22:26:03 GMT",
+  "size": 129815881
+ },
+ {
+  "file": "Vendor_FY23P11.csv",
+  "fileYear": 2023,
+  "period": 11,
+  "url": "https://adwoutputfilesadlsstore.blob.core.windows.net/transparency/MonthlyVendorTransactionFiles/Vendor_FY23P11.csv",
+  "lastModified": "Sat, 07 Nov 2026 22:28:52 GMT",
+  "size": 137751582
+ },
+ {
+  "file": "Vendor_FY23P12.csv",
+  "fileYear": 2023,
+  "period": 12,
+  "url": "https://adwoutputfilesadlsstore.blob.core.windows.net/transparency/MonthlyVendorTransactionFiles/Vendor_FY23P12.csv",
+  "lastModified": "Sat, 07 Nov 2026 22:28:45 GMT",
+  "size": 106613055
+ },
+ {
+  "file": "Vendor_FY24P01.csv",
+  "fileYear": 2024,
+  "period": 1,
+  "url": "https://adwoutputfilesadlsstore.blob.core.windows.net/transparency/MonthlyVendorTransactionFiles/Vendor_FY24P01.csv",
+  "lastModified": "Sat, 07 Nov 2026 22:52:36 GMT",
+  "size": 135156792
+ },
+ {
+  "file": "Vendor_FY24P02.csv",
+  "fileYear": 2024,
+  "period": 2,
+  "url": "https://adwoutputfilesadlsstore.blob.core.windows.net/transparency/MonthlyVendorTransactionFiles/Vendor_FY24P02.csv",
+  "lastModified": "Sat, 07 Nov 2026 22:55:30 GMT",
+  "size": 118447970
+ },
+ {
+  "file": "Vendor_FY24P03.csv",
+  "fileYear": 2024,
+  "period": 3,
+  "url": "https://adwoutputfilesadlsstore.blob.core.windows.net/transparency/MonthlyVendorTransactionFiles/Vendor_FY24P03.csv",
+  "lastModified": "Sat, 07 Nov 2026 22:55:53 GMT",
+  "size": 121586761
+ },
+ {
+  "file": "Vendor_FY24P04.csv",
+  "fileYear": 2024,
+  "period": 4,
+  "url": "https://adwoutputfilesadlsstore.blob.core.windows.net/transparency/MonthlyVendorTransactionFiles/Vendor_FY24P04.csv",
+  "lastModified": "Sat, 07 Nov 2026 22:56:20 GMT",
+  "size": 143143476
+ },
+ {
+  "file": "Vendor_FY24P05.csv",
+  "fileYear": 2024,
+  "period": 5,
+  "url": "https://adwoutputfilesadlsstore.blob.core.windows.net/transparency/MonthlyVendorTransactionFiles/Vendor_FY24P05.csv",
+  "lastModified": "Sat, 07 Nov 2026 22:55:14 GMT",
+  "size": 121246675
+ },
+ {
+  "file": "Vendor_FY24P06.csv",
+  "fileYear": 2024,
+  "period": 6,
+  "url": "https://adwoutputfilesadlsstore.blob.core.windows.net/transparency/MonthlyVendorTransactionFiles/Vendor_FY24P06.csv",
+  "lastModified": "Sat, 07 Nov 2026 22:48:23 GMT",
+  "size": 130966291
+ },
+ {
+  "file": "Vendor_FY24P07.csv",
+  "fileYear": 2024,
+  "period": 7,
+  "url": "https://adwoutputfilesadlsstore.blob.core.windows.net/transparency/MonthlyVendorTransactionFiles/Vendor_FY24P07.csv",
+  "lastModified": "Sat, 07 Nov 2026 22:54:25 GMT",
+  "size": 133725507
+ },
+ {
+  "file": "Vendor_FY24P08.csv",
+  "fileYear": 2024,
+  "period": 8,
+  "url": "https://adwoutputfilesadlsstore.blob.core.windows.net/transparency/MonthlyVendorTransactionFiles/Vendor_FY24P08.csv",
+  "lastModified": "Sat, 07 Nov 2026 22:54:34 GMT",
+  "size": 124373225
+ },
+ {
+  "file": "Vendor_FY24P09.csv",
+  "fileYear": 2024,
+  "period": 9,
+  "url": "https://adwoutputfilesadlsstore.blob.core.windows.net/transparency/MonthlyVendorTransactionFiles/Vendor_FY24P09.csv",
+  "lastModified": "Sat, 07 Nov 2026 22:54:47 GMT",
+  "size": 126819433
+ },
+ {
+  "file": "Vendor_FY24P10.csv",
+  "fileYear": 2024,
+  "period": 10,
+  "url": "https://adwoutputfilesadlsstore.blob.core.windows.net/transparency/MonthlyVendorTransactionFiles/Vendor_FY24P10.csv",
+  "lastModified": "Sat, 07 Nov 2026 22:51:36 GMT",
+  "size": 139397224
+ },
+ {
+  "file": "Vendor_FY24P11.csv",
+  "fileYear": 2024,
+  "period": 11,
+  "url": "https://adwoutputfilesadlsstore.blob.core.windows.net/transparency/MonthlyVendorTransactionFiles/Vendor_FY24P11.csv",
+  "lastModified": "Sat, 07 Nov 2026 22:56:06 GMT",
+  "size": 136794465
+ },
+ {
+  "file": "Vendor_FY24P12.csv",
+  "fileYear": 2024,
+  "period": 12,
+  "url": "https://adwoutputfilesadlsstore.blob.core.windows.net/transparency/MonthlyVendorTransactionFiles/Vendor_FY24P12.csv",
+  "lastModified": "Sat, 07 Nov 2026 22:51:57 GMT",
+  "size": 130682927
+ },
+ {
+  "file": "Vendor_FY25P01.csv",
+  "fileYear": 2025,
+  "period": 1,
+  "url": "https://adwoutputfilesadlsstore.blob.core.windows.net/transparency/MonthlyVendorTransactionFiles/Vendor_FY25P01.csv",
+  "lastModified": "Sat, 07 Nov 2026 22:48:37 GMT",
+  "size": 152366271
+ },
+ {
+  "file": "Vendor_FY25P02.csv",
+  "fileYear": 2025,
+  "period": 2,
+  "url": "https://adwoutputfilesadlsstore.blob.core.windows.net/transparency/MonthlyVendorTransactionFiles/Vendor_FY25P02.csv",
+  "lastModified": "Sat, 07 Nov 2026 22:52:46 GMT",
+  "size": 122460921
+ },
+ {
+  "file": "Vendor_FY25P03.csv",
+  "fileYear": 2025,
+  "period": 3,
+  "url": "https://adwoutputfilesadlsstore.blob.core.windows.net/transparency/MonthlyVendorTransactionFiles/Vendor_FY25P03.csv",
+  "lastModified": "Sat, 07 Nov 2026 22:51:24 GMT",
+  "size": 142145486
+ },
+ {
+  "file": "Vendor_FY25P04.csv",
+  "fileYear": 2025,
+  "period": 4,
+  "url": "https://adwoutputfilesadlsstore.blob.core.windows.net/transparency/MonthlyVendorTransactionFiles/Vendor_FY25P04.csv",
+  "lastModified": "Sat, 07 Nov 2026 22:56:10 GMT",
+  "size": 161301885
+ },
+ {
+  "file": "Vendor_FY25P05.csv",
+  "fileYear": 2025,
+  "period": 5,
+  "url": "https://adwoutputfilesadlsstore.blob.core.windows.net/transparency/MonthlyVendorTransactionFiles/Vendor_FY25P05.csv",
+  "lastModified": "Sat, 07 Nov 2026 22:54:57 GMT",
+  "size": 117810279
+ },
+ {
+  "file": "Vendor_FY25P06.csv",
+  "fileYear": 2025,
+  "period": 6,
+  "url": "https://adwoutputfilesadlsstore.blob.core.windows.net/transparency/MonthlyVendorTransactionFiles/Vendor_FY25P06.csv",
+  "lastModified": "Sat, 07 Nov 2026 22:55:07 GMT",
+  "size": 148131041
+ },
+ {
+  "file": "Vendor_FY25P07.csv",
+  "fileYear": 2025,
+  "period": 7,
+  "url": "https://adwoutputfilesadlsstore.blob.core.windows.net/transparency/MonthlyVendorTransactionFiles/Vendor_FY25P07.csv",
+  "lastModified": "Sat, 07 Nov 2026 22:52:23 GMT",
+  "size": 140250754
+ },
+ {
+  "file": "Vendor_FY25P08.csv",
+  "fileYear": 2025,
+  "period": 8,
+  "url": "https://adwoutputfilesadlsstore.blob.core.windows.net/transparency/MonthlyVendorTransactionFiles/Vendor_FY25P08.csv",
+  "lastModified": "Sat, 07 Nov 2026 22:55:53 GMT",
+  "size": 112009432
+ },
+ {
+  "file": "Vendor_FY25P09.csv",
+  "fileYear": 2025,
+  "period": 9,
+  "url": "https://adwoutputfilesadlsstore.blob.core.windows.net/transparency/MonthlyVendorTransactionFiles/Vendor_FY25P09.csv",
+  "lastModified": "Sat, 07 Nov 2026 22:54:32 GMT",
+  "size": 134570957
+ },
+ {
+  "file": "Vendor_FY25P10.csv",
+  "fileYear": 2025,
+  "period": 10,
+  "url": "https://adwoutputfilesadlsstore.blob.core.windows.net/transparency/MonthlyVendorTransactionFiles/Vendor_FY25P10.csv",
+  "lastModified": "Sat, 07 Nov 2026 22:52:11 GMT",
+  "size": 160109783
+ },
+ {
+  "file": "Vendor_FY25P11.csv",
+  "fileYear": 2025,
+  "period": 11,
+  "url": "https://adwoutputfilesadlsstore.blob.core.windows.net/transparency/MonthlyVendorTransactionFiles/Vendor_FY25P11.csv",
+  "lastModified": "Sat, 07 Nov 2026 22:55:29 GMT",
+  "size": 156483058
+ },
+ {
+  "file": "Vendor_FY25P12.csv",
+  "fileYear": 2025,
+  "period": 12,
+  "url": "https://adwoutputfilesadlsstore.blob.core.windows.net/transparency/MonthlyVendorTransactionFiles/Vendor_FY25P12.csv",
+  "lastModified": "Sat, 07 Nov 2026 22:55:19 GMT",
+  "size": 135476228
+ },
+ {
+  "file": "Vendor_FY26P01.csv",
+  "fileYear": 2026,
+  "period": 1,
+  "url": "https://adwoutputfilesadlsstore.blob.core.windows.net/transparency/MonthlyVendorTransactionFiles/Vendor_FY26P01.csv",
+  "lastModified": "Sat, 07 Nov 2026 23:16:22 GMT",
+  "size": 144452801
+ },
+ {
+  "file": "Vendor_FY26P02.csv",
+  "fileYear": 2026,
+  "period": 2,
+  "url": "https://adwoutputfilesadlsstore.blob.core.windows.net/transparency/MonthlyVendorTransactionFiles/Vendor_FY26P02.csv",
+  "lastModified": "Sat, 07 Nov 2026 23:19:22 GMT",
+  "size": 123577484
+ }
+]

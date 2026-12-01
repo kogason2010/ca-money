@@ -35,6 +35,7 @@
       <div class="lede">
         <h1 id="state-headline">Where California's money goes</h1>
         <p class="sub" id="state-sub">Follow state spending from the funds that paid for it to the agencies and departments that spent it.</p>
+        <p class="sub change" id="state-change" aria-live="polite"></p>
       </div>
 
       <div class="filters" role="group" aria-label="State spending filters">
@@ -42,11 +43,17 @@
           <span>Fiscal year</span>
           <select id="state-year"></select>
         </label>
+        <label class="field finder">
+          <span>Find a fund, agency or department</span>
+          <input id="state-find" list="state-find-list" autocomplete="off" spellcheck="false" placeholder="Name or business-unit code">
+          <datalist id="state-find-list"></datalist>
+        </label>
         <nav class="crumbs" id="state-crumbs" aria-label="Zoom level"></nav>
         <button type="button" class="ghost" id="state-table-toggle" aria-pressed="false">Show as table</button>
         <button type="button" class="ghost" id="state-csv">Download year (CSV)</button>
       </div>
 
+      <p class="find-status" id="state-find-status" role="status"></p>
       <p class="notice" id="state-notice" hidden></p>
 
       <div class="chart-frame" id="sankey-frame">
@@ -59,9 +66,13 @@
       </div>
 
       <div class="panel trend" id="state-trend">
-        <h2 id="trend-title">State spending by fiscal year</h2>
+        <div class="panel-head">
+          <h2 id="trend-title">State spending by fiscal year</h2>
+          <div id="trend-tools"></div>
+        </div>
         <p class="panel-sub" id="trend-sub"></p>
         <div id="trend-chart"></div>
+        <div class="trend-table" id="trend-table"></div>
       </div>
 
       <div class="below" id="state-below"></div>
@@ -79,6 +90,9 @@
           <li>Open FI$Cal shortens names to 30 characters. Department names are shown in full from the Department of Finance's department index, matched by the four-digit business-unit code; hover over a department to see the Open FI$Cal name. Chart labels drop a leading "Department of" to save space. Departments without a match (such as individual CSU campuses), departments renamed recently (such as the Office of Planning and Research, now the Governor's Office of Land Use and Climate Innovation) and a few better known by their short name keep the Open FI$Cal name. Fund and agency names are shown as Open FI$Cal writes them, with a few abbreviations spelled out.</li>
           <li>The chart by fiscal year adds up the same transactions for each year. Amounts are in dollars of the day, not adjusted for inflation, and years with far fewer departments in Open FI$Cal, or that aren't finished, are drawn lighter.</li>
           <li>"Download year (CSV)" saves every flow for the selected year, to the cent: fund group, agency, business unit, both department names, spending type and net amount. Adding up the amount column gives the year's total.</li>
+          <li>"Adjusted for inflation" converts amounts to dollars of the latest fiscal year in the Department of Finance's <a href="https://dof.ca.gov/Forecasting/Economics/economic-indicators/inflation/">California consumer price index</a> (CPI-U, fiscal-year averages). Its forecasts are never used, so newer years are left out of the adjusted view until their index is published.</li>
+          <li>The change from the previous year is shown only when both years are complete and the same departments carry the spending. If departments holding more than 1% of either year's amount are in Open FI$Cal in only one of the two years, the change would mostly measure that, so the site says it isn't compared.</li>
+          <li>"Find a fund, agency or department" searches every department in the selected year, including the small ones drawn together as "Other departments", by full name, Open FI$Cal name or business-unit code. Clicking "Other departments" lists them.</li>
           <li id="state-checks"></li>
         </ul>
       </details>
@@ -89,6 +103,7 @@
       <div class="lede">
         <h1 id="local-headline">What does your city spend per resident?</h1>
         <p class="sub" id="local-sub">Pick a city or county to see its spending on everyday services, and how that compares with its neighbors.</p>
+        <p class="sub change" id="local-change" aria-live="polite"></p>
       </div>
 
       <div class="filters" role="group" aria-label="City and county filters">
@@ -125,9 +140,13 @@
           <div class="ramp" id="map-legend"></div>
         </div>
         <div class="panel trend-local">
-          <h2 id="trend-local-title">Over time</h2>
+          <div class="panel-head">
+            <h2 id="trend-local-title">Over time</h2>
+            <div id="trend-local-tools"></div>
+          </div>
           <p class="panel-sub" id="trend-local-sub"></p>
           <div id="trend-local"></div>
+          <div class="trend-table" id="trend-local-table"></div>
         </div>
         <div class="panel rank">
           <h2 id="rank-title">Compared with neighbors</h2>
@@ -152,6 +171,7 @@
           <li>Each service area adds up specific report lines; "What's in each total" lists them for the selected place.</li>
           <li>Only years that use the State Controller's current report layout are shown; earlier reports group spending differently and are left out rather than compared unevenly.</li>
           <li>The chart over time compares the selected place with the median of its comparison group in each year. The group is worked out again for each year from the places that reported that year, so it can change slightly. Amounts are in dollars of the day, not adjusted for inflation.</li>
+          <li>The headline's change from the previous year compares day-to-day spending per resident. "After inflation" and "Adjusted for inflation" use the Department of Finance's California consumer price index, in dollars of the latest fiscal year it has published.</li>
           <li>"Download year (CSV)" saves every city or county for the selected year: population, day-to-day spending in each service area in total and per resident, capital outlay and debt service.</li>
         </ul>
       </details>

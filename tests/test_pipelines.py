@@ -6,6 +6,7 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
+import cpi  # noqa: E402
 import department_names as dn  # noqa: E402
 import local_pipeline as lp  # noqa: E402
 import state_pipeline as sp  # noqa: E402
@@ -179,6 +180,53 @@ class LocalPipelineTests(unittest.TestCase):
         self.assertEqual(next(e for e in docs["2017-18"]["entities"] if e[0] == "Paradise")[2], 26572)
         self.assertEqual(next(e for e in docs["2017-18"]["entities"] if e[0] == "Vernon")[2], 207)
         self.assertEqual(len(docs["2020-21"]["corrections"]), 2)
+
+def make_xlsx(rows):
+    """A minimal one-sheet workbook with inline strings, for the CPI parser."""
+    import zipfile
+    def cell(ref, v):
+        if isinstance(v, (int, float)):
+            return f'<c r="{ref}"><v>{v}</v></c>'
+        return f'<c r="{ref}" t="inlineStr"><is><t>{v}</t></is></c>'
+    body = "".join(f'<row r="{i + 1}">' + "".join(cell(f"{chr(65 + j)}{i + 1}", v) for j, v in enumerate(r) if v != "") + "</row>"
+                   for i, r in enumerate(rows))
+    sheet = ('<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetData>'
+             f"{body}</sheetData></worksheet>")
+    buf = io.BytesIO()
+    with zipfile.ZipFile(buf, "w") as z:
+        z.writestr("xl/worksheets/sheet1.xml", sheet)
+    return buf.getvalue()
+
+
+class CpiTests(unittest.TestCase):
+    def test_reads_california_column_and_skips_forecasts(self):
+        rows = [["CONSUMER PRICE INDICES"], ["Fiscal Year", "Los Angeles MSA", "Los Angeles % Change", "CALIFORNIA", "CALIFORNIA % Change"]]
+        rows += [[f"{y}-{(y + 1) % 100:02d}", 200 + y - 2000, 1.0, 250.5 + (y - 2009), 2.0] for y in range(2009, 2025)]
+        rows += [["2025-26 f/", 999, 1, 999, 1], ["f/ May Revision Forecast, May 2026."], ["Updated: May 2026."]]
+        doc = cpi.parse(cpi.read_sheet(make_xlsx(rows)))
+        self.assertNotIn("2009-10", doc["california"])            # before FIRST_YEAR
+        self.assertEqual(doc["california"]["2024-25"], 265.5)     # the CALIFORNIA column, not % change
+        self.assertNotIn("2025-26", doc["california"])            # forecasts are never used
+        self.assertEqual(doc["forecastYears"], ["2025-26"])
+        self.assertEqual(doc["workbookUpdated"], "May 2026")
+
+    def test_column_names(self):
+        self.assertEqual([cpi.col_index(c) for c in ("A", "Z", "AA", "AB")], [0, 25, 26, 27])
+        self.assertEqual([cpi.col_name(i) for i in (0, 25, 26)], ["A", "Z", "AA"])
+
+
+class WriteJsonTests(unittest.TestCase):
+    def test_same_data_with_new_timestamp_is_not_rewritten(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "x.json"
+            self.assertTrue(lp.write_json(path, {"generatedAt": "a", "v": [1, (2, 3)]}))
+            before = path.read_text()
+            self.assertFalse(lp.write_json(path, {"generatedAt": "b", "v": [1, (2, 3)]}))
+            self.assertEqual(path.read_text(), before)
+            self.assertTrue(lp.write_json(path, {"generatedAt": "c", "v": [1, (2, 4)]}))
+            self.assertIn('"c"', path.read_text())
+
 
 class DepartmentNameTests(unittest.TestCase):
     def test_reading_order(self):

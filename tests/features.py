@@ -99,6 +99,98 @@ with sync_playwright() as p:
         print("     tooltip:", tip.replace("\n", " | "))
         check("Open FI$Cal name" in tip and "business unit 4260" in tip, "department tooltip shows the Open FI$Cal name and code")
 
+    # --- finder: by name, by business-unit code, and a miss
+    page.goto(base + "#view=state")
+    page.wait_for_selector("#sankey .node")
+    some = doc["departments"][len(doc["departments"]) // 2]
+    page.fill("#state-find", some[0])
+    page.press("#state-find", "Enter")
+    page.wait_for_timeout(500)
+    check(f"dept={some[0]}" in urllib.parse.unquote(page.evaluate("location.hash")), f"finder opens a department by business-unit code ({some[0]})")
+    page.fill("#state-find", some[1])
+    page.press("#state-find", "Enter")
+    page.wait_for_timeout(500)
+    check(f"dept={some[0]}" in urllib.parse.unquote(page.evaluate("location.hash")), "finder opens a department by its Open FI$Cal name")
+    page.fill("#state-find", "zzqx no such place")
+    page.press("#state-find", "Enter")
+    check("Nothing called" in page.locator("#state-find-status").inner_text(), "finder says when nothing matches")
+
+    # --- "Other departments" lists its members, and each opens
+    page.goto(base + f"#view=state&fy={default}")
+    page.wait_for_selector("#sankey .node")
+    other = page.locator('#sankey .node[aria-label^="Other departments"]')
+    if other.count():
+        n = int(other.first.get_attribute("aria-label").split("(")[1].split(")")[0])
+        other.first.focus()
+        page.keyboard.press("Enter")
+        page.wait_for_selector("#others-panel")
+        rows = page.locator("#others-panel tbody tr")
+        check(rows.count() == n, f"Other departments lists all {n} members")
+        first = page.locator("#others-panel button.link").first
+        name = first.inner_text()
+        first.click()
+        page.wait_for_timeout(500)
+        check(page.locator("#state-headline").inner_text().startswith(name), f"a listed department opens ({name[:40]})")
+
+    # --- change from the previous year
+    page.goto(base + f"#view=state&fy={default}")
+    page.wait_for_selector("#trend-chart svg")
+    page.wait_for_timeout(600)
+    change = page.locator("#state-change").inner_text()
+    print("     change:", change)
+    check(change.startswith("That's") or change.startswith("Not compared"), "headline says how the year compares with the last")
+    years_sorted = sorted(y["fiscalYear"] for y in index["years"])
+    joined = [y for y in index["years"] if y["complete"]]
+    for ya, yb in zip(sorted(joined, key=lambda y: y["beginYear"]), sorted(joined, key=lambda y: y["beginYear"])[1:]):
+        if yb["departments"] - ya["departments"] >= 10:
+            page.goto(base + f"#view=state&fy={yb['fiscalYear']}")
+            page.wait_for_selector("#trend-chart svg")
+            page.wait_for_timeout(600)
+            check(page.locator("#state-change").inner_text().startswith("Not compared"),
+                  f"{yb['fiscalYear']} isn't compared with {ya['fiscalYear']} ({ya['departments']} -> {yb['departments']} departments)")
+            break
+
+    # --- inflation adjustment and the table
+    cpi = None
+    try:
+        cpi = get_json("data/cpi.json")["california"]
+    except Exception:
+        pass
+    page.goto(base + f"#view=state&fy={default}")
+    page.wait_for_selector("#trend-chart svg")
+    page.wait_for_timeout(400)
+    page.locator("#trend-tools button", has_text="Show as table").click()
+    page.wait_for_timeout(300)
+    trs = page.locator("#trend-table tbody tr")
+    check(trs.count() == len(index["years"]), f"over-time table has one row per year ({trs.count()})")
+    if cpi:
+        page.locator("#trend-tools button", has_text="Adjusted for inflation").click()
+        page.wait_for_timeout(400)
+        check("adj=1" in page.evaluate("location.hash"), "inflation setting is kept in the link")
+        base_year = max(cpi)
+        check(f"{base_year.replace('-', '–')} dollars" in page.locator("#trend-sub").inner_text(), f"subtitle names the {base_year} dollars")
+        cells = page.evaluate("""() => [...document.querySelectorAll('#trend-table tbody tr')].map((tr) => [...tr.children].map((c) => c.textContent))""")
+        byyear = {c[0].replace("–", "-"): c for c in cells}
+        if base_year in byyear:
+            check(byyear[base_year][1] == byyear[base_year][2], "the base year is the same in both columns")
+        earlier = [y for y in byyear if y < base_year and y in cpi and byyear[y][1] != "—"]
+        if earlier:
+            y = earlier[0]
+            def num(t): return float(t.replace("$", "").replace("B", "e9").replace("M", "e6").replace("K", "e3").replace("−", "-"))
+            ratio = num(byyear[y][2]) / num(byyear[y][1])
+            want = cpi[base_year] / cpi[y]
+            check(abs(ratio - want) < 0.01, f"{y} is scaled by the CPI ratio ({ratio:.3f} vs {want:.3f})")
+
+    # --- keyboard on the line chart
+    page.goto(base + "#view=local&kind=cities&e=Mountain+View&s=police&cmp=near")
+    page.wait_for_selector("#trend-local svg")
+    page.wait_for_timeout(500)
+    page.locator("#trend-local .plot-hit").focus()
+    page.keyboard.press("ArrowLeft")
+    tip = page.locator("#tooltip").inner_text()
+    check(not page.locator("#tooltip").is_hidden() and "–" in tip, f"arrow keys read the line chart ({tip.splitlines()[0] if tip else ''})")
+    check(page.locator("#local-change").inner_text().startswith("Per resident"), "city headline compares with the previous year")
+
     # --- local: line chart and CSV
     page.goto(base + "#view=local&kind=cities&e=Mountain+View&s=police&cmp=near")
     page.wait_for_selector("#trend-local svg")

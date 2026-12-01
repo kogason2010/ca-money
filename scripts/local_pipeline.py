@@ -389,7 +389,7 @@ def run_kind(kind: str) -> dict:
     corrections = fix_population_swaps(docs)
     for fy, doc in docs.items():
         path = DATA_DIR / f"{kind}-{fy}.json"
-        path.write_text(json.dumps(doc, separators=(",", ":"), ensure_ascii=False))
+        write_json(path, doc, separators=(",", ":"))
     # drop files that fell out of the window
     for old in DATA_DIR.glob(f"{kind}-*.json"):
         if old.stem.split("-", 1)[1] not in docs:
@@ -403,12 +403,26 @@ def run_kind(kind: str) -> dict:
     }
 
 
+def write_json(path: Path, doc: dict, **dump_kw) -> bool:
+    """Write doc unless the file already holds the same data apart from
+    generatedAt, so a monthly run with no new numbers commits nothing."""
+    try:
+        old = json.loads(path.read_text())
+    except (OSError, ValueError):
+        old = None
+    strip = lambda d: {k: v for k, v in d.items() if k != "generatedAt"}
+    if old is not None and strip(old) == strip(json.loads(json.dumps(doc))):
+        return False
+    path.write_text(json.dumps(doc, ensure_ascii=False, **dump_kw))
+    return True
+
+
 def write_index(parts: dict):
     path = DATA_DIR / "index.json"
     index = json.loads(path.read_text()) if path.exists() else {"schema": 1}
     index.update(parts)
     index["generatedAt"] = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-    path.write_text(json.dumps(index, indent=1, ensure_ascii=False))
+    write_json(path, index, indent=1)
 
 
 # ---------------------------------------------------------------------- geo

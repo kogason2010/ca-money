@@ -133,6 +133,20 @@ button { font: inherit; }
 .ghost[aria-pressed="true"] { background: var(--ink); color: var(--page); border-color: var(--ink); }
 #state-table-toggle { margin-left: auto; }
 .trend { margin-top: 18px; }
+.panel-head { display: flex; flex-wrap: wrap; align-items: start; justify-content: space-between; gap: 8px 16px; }
+.panel-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.panel-tools .ghost.small { margin-top: 0; }
+.seg.small { padding: 2px; }
+.seg.small button { font-size: 13px; padding: 4px 11px; min-height: 28px; }
+.seg button:disabled { opacity: 0.45; cursor: not-allowed; }
+.plot-hit:focus-visible { outline: none; stroke: var(--focus); stroke-width: 2px; }
+.trend-table { margin-top: 6px; }
+.finder { flex: 1 1 240px; max-width: 380px; }
+.find-status { margin: -6px 0 12px; font-size: 14px; color: var(--ink-2); }
+.find-status:empty { display: none; }
+.lede .sub.change { margin-top: 8px; }
+.lede .sub.change:empty { display: none; }
+button.link { border: 0; background: none; padding: 0; font: inherit; color: var(--accent-ink); text-decoration: underline; text-underline-offset: 0.18em; cursor: pointer; text-align: left; }
 .legend .sw.line { height: 3px; border-radius: 2px; width: 18px; background: var(--c); }
 .legend .sw.line.dashed { background: repeating-linear-gradient(90deg, var(--c) 0 5px, transparent 5px 8px); }
 .tick-label.cur { fill: var(--ink); font-weight: 750; }
@@ -191,7 +205,7 @@ table.data { border-collapse: collapse; width: 100%; font-size: 14px; }
 table.data th, table.data td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--hair); vertical-align: top; }
 table.data th { color: var(--muted); font-weight: 650; font-size: 13px; }
 table.data td.num, table.data th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
-table.data tr.self td { font-weight: 700; background: var(--accent-wash); }
+table.data tr.self td, table.data tr.self th { font-weight: 700; background: var(--accent-wash); }
 
 .below { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; margin-top: 18px; }
 .below:empty { display: none; }
@@ -301,3 +315,6 @@ table.data tr.self td { font-weight: 700; background: var(--accent-wash); }
 @media (forced-colors: active) {
   #sankey .link { stroke-opacity: 0.5; }
 }
+#others-panel { grid-column: 1 / -1; }
+#others-panel .table-wrap { max-height: 460px; overflow-y: auto; }
+#others-panel thead th { position: sticky; top: 0; background: var(--surface); }

@@ -3,7 +3,7 @@ import {
   $, el, money, moneyWords, pct, dash, truncate, showTip, moveTip, hideTip,
   readHash, writeHash, loadJSON, cssVar,
 } from "./util.js";
-import { columnChart, downloadCSV } from "./charts.js";
+import { columnChart, downloadCSV, chartTable, trendTools, deflator } from "./charts.js";
 
 const DATA = "data/state/";
 
@@ -36,6 +36,8 @@ const OTHER_DEPTS = "Other departments";
 
 let index = null;
 let names = null;  // official department names (Department of Finance), optional
+let cpi = null;    // California CPI by fiscal year (Department of Finance), optional
+let trendOpts = { adjusted: false, table: false };
 let doc = null;    // current fiscal-year file
 let prep = null;   // precomputed sums for doc
 let zoom = { type: "all" };
@@ -126,7 +128,8 @@ function graphOverview() {
   for (let f = 0; f < F; f++) nodes.push({ id: `f${f}`, kind: "fund", f, name: fundName(f), order: fundOrder(f), net: prep.fundNet[f] });
   agencyRank.forEach((a, i) => { if (agencyVal[a] > 0) nodes.push({ id: `a${a}`, kind: "agency", a, name: agencyName(a), order: i, net: prep.agencyNet[a] }); });
   for (const x of shown) nodes.push({ id: `d${x}`, kind: "dept", d: x, name: deptName(x), short: shortLabel(deptName(x)), order: aOrder.get(agencyOf[x]) * 1e3 - deptDrawn[x] / total, net: prep.deptNet[x] });
-  nodes.push({ id: "other", kind: "other", name: `${OTHER_DEPTS} (${rest.length})`, order: 1e9, net: d3.sum(rest, (x) => prep.deptNet[x]) });
+  nodes.push({ id: "other", kind: "other", name: `${OTHER_DEPTS} (${rest.length})`, order: 1e9, net: d3.sum(rest, (x) => prep.deptNet[x]),
+    members: rest.map((x) => [x, prep.deptNet[x]]) });
 
   for (const x of ranked) {
     const a = agencyOf[x];
@@ -178,7 +181,8 @@ function graphAgency(a) {
   const inAgency = d3.range(D).filter((x) => agencyOf[x] === a);
   for (let f = 0; f < F; f++) nodes.push({ id: `f${f}`, kind: "fund", f, name: fundName(f), order: fundOrder(f), net: d3.sum(inAgency, (x) => prep.netFD[f * D + x]) });
   shown.forEach((x, i) => nodes.push({ id: `d${x}`, kind: "dept", d: x, name: deptName(x), short: shortLabel(deptName(x)), order: i, net: prep.deptNet[x] }));
-  if (rest.length) nodes.push({ id: "other", kind: "other", name: `${OTHER_DEPTS} (${rest.length})`, order: 1e9, net: d3.sum(rest, (x) => prep.deptNet[x]) });
+  if (rest.length) nodes.push({ id: "other", kind: "other", name: `${OTHER_DEPTS} (${rest.length})`, order: 1e9, net: d3.sum(rest, (x) => prep.deptNet[x]),
+    members: rest.map((x) => [x, prep.deptNet[x]]) });
   for (const x of members) for (let f = 0; f < F; f++) addLink(links, `f${f}`, rest.includes(x) ? "other" : `d${x}`, drawn(f, x), f);
   const groups = shown.map((x) => [`d${x}`, [x]]);
   if (rest.length) groups.push(["other", rest]);
@@ -201,7 +205,8 @@ function graphFund(f) {
   const nodes = [{ id: `f${f}`, kind: "fund", f, name: fundName(f), order: 0, static: true, net: prep.fundNet[f] }], links = new Map();
   agencyRank.forEach((a, i) => nodes.push({ id: `a${a}`, kind: "agency", a, name: agencyName(a), order: i, net: d3.sum(d3.range(D).filter((x) => agencyOf[x] === a), netOf) }));
   for (const x of shown) nodes.push({ id: `d${x}`, kind: "dept", d: x, name: deptName(x), short: shortLabel(deptName(x)), order: aOrder.get(agencyOf[x]) * 1e3 - vals[x] / total, net: netOf(x) });
-  if (rest.length) nodes.push({ id: "other", kind: "other", name: `${OTHER_DEPTS} (${rest.length})`, order: 1e9, net: d3.sum(rest, netOf) });
+  if (rest.length) nodes.push({ id: "other", kind: "other", name: `${OTHER_DEPTS} (${rest.length})`, order: 1e9, net: d3.sum(rest, netOf),
+    members: rest.map((x) => [x, netOf(x)]) });
   for (const x of ranked) {
     addLink(links, `f${f}`, `a${agencyOf[x]}`, vals[x], f);
     addLink(links, `a${agencyOf[x]}`, shown.has(x) ? `d${x}` : "other", vals[x], f);
@@ -242,6 +247,8 @@ function linkColor(l) {
   return l.fund >= 0 ? fundColor(l.fund) : cssVar("--s-other");
 }
 
+const clickable = (n) => zoomTarget(n) || (n.kind === "other" && n.members?.length);
+
 function zoomTarget(n) {
   if (n.static) return null;
   if (n.kind === "fund") return { type: "fund", f: n.f };
@@ -257,6 +264,16 @@ function renderSankey() {
   const width = twoLevels ? Math.max(300, frame.clientWidth) : Math.max(760, frame.clientWidth);
   const g = currentGraph(twoLevels);
   svg.classed("two-levels", twoLevels);
+  if (!g.links.length) {
+    // e.g. a department whose amounts this year net to zero or less: nothing can be drawn
+    svg.selectAll("*").remove();
+    svg.attr("viewBox", `0 0 ${width} 120`).attr("width", width).attr("height", 120);
+    svg.append("text").attr("class", "label").attr("x", 12).attr("y", 60)
+      .text(`Nothing to draw: net spending here in ${dash(doc.fiscalYear)} is ${money(g.netTotal ?? 0)}, with no positive amounts.`);
+    renderLegend({ links: [] });
+    renderTable({ links: [] }, g);
+    return;
+  }
   $("#sankey-frame .hint").textContent = twoLevels
     ? "This screen shows two levels at a time. Tap a fund, agency or department to go one level deeper."
     : "Click or press Enter on a fund, agency or department to zoom in. Hover for amounts.";
@@ -305,10 +322,10 @@ function renderSankey() {
   // DOM (and tab) order follows the picture: column by column, top to bottom.
   const ordered = graph.nodes.slice().sort((a, b) => a.depth - b.depth || a.y0 - b.y0);
   const node = svg.append("g").selectAll("g").data(ordered).join("g")
-    .attr("class", (d) => `node${zoomTarget(d) ? "" : " static"}`)
+    .attr("class", (d) => `node${clickable(d) ? "" : " static"}`)
     .attr("tabindex", 0)
-    .attr("role", (d) => (zoomTarget(d) ? "button" : "img"))
-    .attr("aria-label", (d) => `${d.name}, ${money(amountOf(d))}${zoomTarget(d) ? ". Press Enter to zoom in." : ""}`);
+    .attr("role", (d) => (clickable(d) ? "button" : "img"))
+    .attr("aria-label", (d) => `${d.name}, ${money(amountOf(d))}${zoomTarget(d) ? ". Press Enter to zoom in." : clickable(d) ? ". Press Enter to list them." : ""}`);
   node.append("rect").attr("class", "hit")
     .attr("x", (d) => d.x0 - 6).attr("y", (d) => d.y0 - 2)
     .attr("width", (d) => d.x1 - d.x0 + 12).attr("height", (d) => Math.max(8, d.y1 - d.y0 + 4))
@@ -327,9 +344,9 @@ function renderSankey() {
   node.on("pointerenter", enter).on("focus", enter)
     .on("pointermove", moveTip)
     .on("pointerleave blur", () => { focusLinks(null); hideTip(); })
-    .on("click", (e, d) => go(zoomTarget(d)))
+    .on("click", (e, d) => activate(d))
     .on("keydown", (e, d) => {
-      if ((e.key === "Enter" || e.key === " ") && zoomTarget(d)) { e.preventDefault(); go(zoomTarget(d)); }
+      if ((e.key === "Enter" || e.key === " ") && clickable(d)) { e.preventDefault(); activate(d); }
     });
 
   // labels
@@ -396,6 +413,7 @@ function nodeTip(d, g) {
     rows.push({ cls: "tt-sub", text: `Band drawn at ${money(d.value)}, because negative amounts can't be drawn.` });
   }
   if (zoomTarget(d)) rows.push({ cls: "tt-sub", text: "Click to zoom in" });
+  else if (clickable(d)) rows.push({ cls: "tt-sub", text: "Click to list them" });
   return rows;
 }
 
@@ -511,7 +529,7 @@ function renderText() {
 
 // ---------------------------------------------------------------- state + routing
 function zoomToHash() {
-  const base = { view: "state", fy: doc?.fiscalYear };
+  const base = { view: "state", fy: doc?.fiscalYear, adj: trendOpts.adjusted ? "1" : null };
   if (zoom.type === "agency") base.agency = doc.agencies[zoom.a];
   if (zoom.type === "fund") base.fund = doc.funds[zoom.f];
   if (zoom.type === "dept") base.dept = doc.departments[zoom.d][0] + ":" + doc.departments[zoom.d][1];
@@ -529,6 +547,30 @@ function zoomFromHash(h) {
   return { type: "all" };
 }
 
+function activate(d) {
+  if (d.kind === "other") showOthers(d);
+  else go(zoomTarget(d));
+}
+
+/** Lists the departments drawn together as "Other departments", each with a button to open it. */
+function showOthers(d) {
+  hideTip();
+  const below = $("#state-below");
+  below.querySelector("#others-panel")?.remove();
+  const rows = d.members.slice().sort((a, b) => b[1] - a[1]);
+  const panel = el("div", { class: "panel", id: "others-panel", tabindex: "-1" },
+    el("h2", { text: `The ${rows.length} departments in “${OTHER_DEPTS}”` }),
+    el("p", { class: "panel-sub", text: `Too small to draw separately in this view. Net spending in ${dash(doc.fiscalYear)}${zoom.type === "fund" ? ` from ${fundName(zoom.f)}` : ""}.` }),
+    el("div", { class: "table-wrap" }, el("table", { class: "data" },
+      el("thead", {}, el("tr", {}, el("th", { text: "Department" }), el("th", { text: "Agency" }), el("th", { class: "num", text: "Amount" }))),
+      el("tbody", {}, rows.map(([x, v]) => el("tr", {},
+        el("td", {}, el("button", { type: "button", class: "link", onclick: () => go({ type: "dept", d: x }) }, deptName(x))),
+        el("td", { text: agencyName(prep.agencyOf[x]) }), el("td", { class: "num", text: money(v) })))))));
+  below.prepend(panel);
+  panel.focus({ preventScroll: true });
+  panel.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+}
+
 function go(z) {
   if (!z) return;
   hideTip();
@@ -542,6 +584,42 @@ function draw() {
   renderText();
   renderSankey();
   renderTrend();
+}
+
+// ---------------------------------------------------------------- finder
+function finderEntries() {
+  const out = [];
+  doc.funds.forEach((n, f) => out.push({ label: fundName(f), alt: [n], kind: "Fund group", z: { type: "fund", f } }));
+  doc.agencies.forEach((n, a) => out.push({ label: agencyName(a), alt: [n], kind: "Agency", z: { type: "agency", a } }));
+  doc.departments.forEach((dep, x) => out.push({
+    label: deptName(x), alt: [dep[1], dep[0]], kind: `Department in ${agencyName(dep[2])}, business unit ${dep[0]}`, z: { type: "dept", d: x },
+  }));
+  return out;
+}
+
+function fillFinder() {
+  const seen = new Set();
+  $("#state-find-list").replaceChildren(...finderEntries().filter((e) => !seen.has(e.label) && seen.add(e.label))
+    .map((e) => el("option", { value: e.label, label: e.kind })));
+}
+
+function find(text) {
+  const q = text.trim().toLowerCase();
+  const status = $("#state-find-status");
+  if (!q) { status.textContent = ""; return; }
+  const entries = finderEntries();
+  const exact = entries.filter((e) => [e.label, ...e.alt].some((n) => n.toLowerCase() === q));
+  const partial = q.length >= 3 ? entries.filter((e) => [e.label, ...e.alt].some((n) => n.toLowerCase().includes(q))) : [];
+  const hits = exact.length ? exact : partial;
+  if (hits.length === 1 || (exact.length && new Set(exact.map((e) => JSON.stringify(e.z))).size === 1)) {
+    status.textContent = "";
+    $("#state-find").value = "";
+    go(hits[0].z);
+  } else if (hits.length > 1) {
+    status.textContent = `${hits.length} matches. Keep typing or pick one from the list.`;
+  } else {
+    status.textContent = `Nothing called “${text.trim()}” in ${dash(doc.fiscalYear)}. Try part of the name or a four-digit business-unit code.`;
+  }
 }
 
 function switchYear(fy) {
@@ -560,20 +638,50 @@ function loadAllYears() {
   return allYears;
 }
 
-/** Net spending in one year's file for the entity the current zoom shows (null if absent). */
-function netIn(d, key) {
-  if (key.type === "all") return d.totals.net;
-  let match;
+/** Net spending in cents by business unit for the entity, in one year's file (null if it isn't there). */
+function netsIn(d, key) {
+  let match = () => true;
   if (key.type === "fund") { const f = d.funds.indexOf(key.name); if (f < 0) return null; match = (fl) => fl[0] === f; }
-  if (key.type === "agency") {
-    const a = d.agencies.indexOf(key.name); if (a < 0) return null;
-    const deps = new Set(d.departments.map((x, i) => (x[2] === a ? i : -1)).filter((i) => i >= 0));
-    match = (fl) => deps.has(fl[1]);
-  }
+  if (key.type === "agency") { const a = d.agencies.indexOf(key.name); if (a < 0) return null; match = (fl) => d.departments[fl[1]][2] === a; }
   if (key.type === "dept") { const x = d.departments.findIndex((dep) => dep[0] === key.bu); if (x < 0) return null; match = (fl) => fl[1] === x; }
-  let cents = 0;
-  for (const fl of d.flows) if (match(fl)) cents += fl[4] ?? Math.round(fl[3] * 100);
-  return cents / 100;
+  const byBu = new Map();
+  for (const fl of d.flows) {
+    if (!match(fl)) continue;
+    const bu = d.departments[fl[1]][0];
+    byBu.set(bu, (byBu.get(bu) || 0) + (fl[4] ?? Math.round(fl[3] * 100)));
+  }
+  return byBu;
+}
+const sumCents = (m) => { let c = 0; for (const v of m.values()) c += v; return c; };
+function netIn(d, key) { const m = netsIn(d, key); return m ? sumCents(m) / 100 : null; }
+
+/**
+ * Change from the previous fiscal year for the current view. Years are only
+ * compared when both are complete and the same departments carry the
+ * spending: if departments holding more than 1% of either year's amount are
+ * in Open FI$Cal in one year only, the change would mostly measure coverage.
+ */
+function yearChange(key, cur, prev) {
+  if (!cur?.complete || !prev?.complete) return null;
+  const a = netsIn(cur, key), b = netsIn(prev, key);
+  if (!a || !b) return null;
+  const ta = sumCents(a), tb = sumCents(b);
+  if (!(ta > 0 && tb > 0)) return null;
+  let onlyA = 0, onlyB = 0;
+  for (const [bu, v] of a) if (!b.has(bu)) onlyA += Math.abs(v);
+  for (const [bu, v] of b) if (!a.has(bu)) onlyB += Math.abs(v);
+  if (onlyA > 0.01 * ta || onlyB > 0.01 * tb) return { comparable: false, prev: prev.fiscalYear };
+  const c = cpi?.california || {};
+  const real = c[cur.fiscalYear] && c[prev.fiscalYear] ? (ta / c[cur.fiscalYear]) / (tb / c[prev.fiscalYear]) - 1 : null;
+  return { comparable: true, prev: prev.fiscalYear, prevValue: tb / 100, nominal: ta / tb - 1, real };
+}
+
+function changeText(c) {
+  if (!c) return "";
+  if (!c.comparable) return `Not compared with ${dash(c.prev)}, because departments joined or left Open FI$Cal in between and would distort the change.`;
+  const dir = (v) => `${(Math.abs(v) * 100).toFixed(1)}% ${v >= 0 ? "more" : "less"}`;
+  return `That's ${dir(c.nominal)} than in ${dash(c.prev)} (${moneyWords(c.prevValue)})`
+    + (c.real != null ? `, or ${dir(c.real)} after inflation.` : ".");
 }
 
 function zoomKey() {
@@ -589,38 +697,72 @@ async function renderTrend() {
   if (!host) return;
   const token = ++trendToken;
   const key = zoomKey();
+  $("#state-change").textContent = "";
+  const defl = deflator(cpi);
+  const adjusted = trendOpts.adjusted && !!defl;
   $("#trend-title").textContent = `${key.label} by fiscal year`;
+  $("#trend-tools").replaceChildren(trendTools({ adjusted, table: trendOpts.table, canAdjust: !!defl }, (o) => {
+    trendOpts = o;
+    writeHash(zoomToHash());
+    renderTrend();
+  }));
   const latest = index.years.find((y) => y.complete) || index.years[0];
   const lowCoverage = (y) => latest && y.departments < latest.departments * 0.75;
-  let values;
+  const prevEntry = index.years.find((y) => y.beginYear === doc.beginYear - 1);
+  let values, docs = null;
   if (key.type === "all") values = new Map(index.years.map((y) => [y.fiscalYear, y.net]));
   else {
     if (!allYears) host.replaceChildren(el("p", { class: "empty", text: "Loading other years…" }));
     try {
-      const docs = await loadAllYears();
+      docs = await loadAllYears();
       values = new Map([...docs].map(([fy, d]) => [fy, netIn(d, key)]));
     } catch (e) {
       if (token === trendToken) host.replaceChildren(el("p", { class: "empty", text: "Other years couldn't be loaded. Reload the page to try again." }));
       return;
     }
   }
+  let prevDoc = prevEntry ? docs?.get(prevEntry.fiscalYear) : null;
+  if (!prevDoc && prevEntry) prevDoc = await loadJSON(DATA + prevEntry.file).then(normalize).catch(() => null);
   if (token !== trendToken) return;  // the zoom changed while loading
+  $("#state-change").textContent = changeText(yearChange(key, doc, prevDoc));
+
   const years = index.years.slice().reverse();
-  const points = years.map((y) => {
+  const rows = years.map((y) => {
     const v = values.get(y.fiscalYear);
+    const f = defl?.factor(y.fiscalYear);
     const notes = [];
     if (v == null) notes.push("Not in Open FI$Cal this year.");
     if (!y.complete) notes.push(`July ${y.beginYear} through ${y.through} only.`);
     if (lowCoverage(y)) notes.push(`Only ${y.departments} departments are in Open FI$Cal this year, against ${latest.departments} in ${dash(latest.fiscalYear)}.`);
-    return {
-      label: y.fiscalYear, value: v, emphasis: y.fiscalYear === doc.fiscalYear,
-      partial: !y.complete || lowCoverage(y), note: notes.join(" "),
-      onClick: y.fiscalYear === doc.fiscalYear || v == null ? null : () => switchYear(y.fiscalYear),
-    };
+    const cpiNote = defl && v != null && f == null ? "No California consumer price index for this year yet." : null;
+    if (adjusted && cpiNote) notes.push(cpiNote);
+    return { y, v, real: v != null && f != null ? v * f : null, notes, tableNotes: adjusted || !cpiNote ? notes : [...notes, cpiNote] };
   });
+  const points = rows.map(({ y, v, real, notes }) => ({
+    label: y.fiscalYear, value: adjusted ? real : v, emphasis: y.fiscalYear === doc.fiscalYear,
+    missing: v == null ? "Not in Open FI$Cal" : "Not adjusted yet",
+    partial: !y.complete || lowCoverage(y), note: notes.join(" "),
+    onClick: y.fiscalYear === doc.fiscalYear || v == null ? null : () => switchYear(y.fiscalYear),
+  }));
   columnChart(host, points);
+
+  const tableHost = $("#trend-table");
+  if (trendOpts.table) {
+    const cols = [{ label: "Fiscal year" }, { label: "Net spending, as spent", num: true }];
+    if (defl) cols.push({ label: `In ${dash(defl.base)} dollars`, num: true });
+    cols.push({ label: "Note" });
+    chartTable(tableHost, `${key.label} by fiscal year`, cols, rows.slice().reverse().map(({ y, v, real, tableNotes }) => ({
+      key: y.fiscalYear,
+      cells: [dash(y.fiscalYear), money(v, { digits: 2 }), ...(defl ? [money(real, { digits: 2 })] : []), tableNotes.join(" ")],
+    })), { current: doc.fiscalYear });
+  } else tableHost.replaceChildren();
+
   const faded = points.some((p) => p.partial && p.value != null);
-  $("#trend-sub").textContent = "Net spending recorded in each fiscal year, in dollars of the day (not adjusted for inflation)."
+  const unadjusted = adjusted && rows.some((r) => r.v != null && r.real == null);
+  $("#trend-sub").textContent = (adjusted
+    ? `Net spending recorded in each fiscal year, in ${dash(defl.base)} dollars, using the California consumer price index.`
+      + (unadjusted ? ` Years after ${dash(defl.base)} are left out until their index is published.` : "")
+    : "Net spending recorded in each fiscal year, as spent (not adjusted for inflation).")
     + (faded ? " Lighter columns are years that aren't complete or that include far fewer departments, so they aren't comparable with the rest." : "")
     + " Click a column to show that year.";
 }
@@ -655,6 +797,7 @@ async function loadYear(fy, h = {}) {
   frame.style.opacity = doc ? "0.55" : "";
   doc = normalize(await loadJSON(DATA + entry.file));
   prep = prepare(doc);
+  fillFinder();
   frame.style.opacity = "";
   $("#state-year").value = doc.fiscalYear;
   zoom = zoomFromHash(h);
@@ -692,7 +835,13 @@ export async function showState() {
       $("#sankey-frame").hidden = true;
       return;
     }
-    names = await loadJSON(DATA + "department-names.json").catch(() => null);
+    [names, cpi] = await Promise.all([
+      loadJSON(DATA + "department-names.json").catch(() => null),
+      loadJSON("data/cpi.json").catch(() => null),
+    ]);
+    const finder = $("#state-find");
+    finder.addEventListener("change", () => find(finder.value));
+    finder.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); find(finder.value); } });
     renderChecks();
     const sel = $("#state-year");
     for (const y of index.years) {
@@ -712,6 +861,7 @@ export async function showState() {
     window.addEventListener("themechange", () => { if (!$("#state-view").hidden && doc) renderSankey(); });
   }
   if (!index) return;
+  trendOpts.adjusted = h.adj === "1" && !!cpi;
   const fy = h.fy || index.default;
   if (!doc || doc.fiscalYear !== fy) await loadYear(fy, h);
   else { zoom = zoomFromHash(h); draw(); }

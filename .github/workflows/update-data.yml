@@ -92,6 +92,10 @@ jobs:
         # Optional: if eBudget can't be reached, the saved names are kept.
         continue-on-error: true
         run: python scripts/department_names.py
+      - name: Refresh the California consumer price index
+        # Optional: if the Department of Finance can't be reached, the saved index is kept.
+        continue-on-error: true
+        run: python scripts/cpi.py
       - name: Commit changes
         run: |
           git config user.name "github-actions[bot]"

@@ -1,0 +1,33 @@
+{
+ "source": "California Department of Finance, California Consumer Price Index (CPI-U), state fiscal-year averages",
+ "url": "https://dof.ca.gov/Forecasting/Economics/economic-indicators/inflation/",
+ "file": "https://dof.ca.gov/media/docs/forecasting/economics/economic-indicators/inflation/CPI-All-Item-FY.xlsx",
+ "fileUpdated": "Thu, 14 May 2026 19:00:21 GMT",
+ "base": "1982-84 = 100",
+ "retrieved": "2026-12-01",
+ "california": {
+  "2010-11": 229.819,
+  "2011-12": 235.327,
+  "2012-13": 240.25,
+  "2013-14": 243.669,
+  "2014-15": 247.445,
+  "2015-16": 252.505,
+  "2016-17": 258.931,
+  "2017-18": 267.556,
+  "2018-19": 276.749,
+  "2019-20": 283.236,
+  "2020-21": 289.759,
+  "2021-22": 308.851,
+  "2022-23": 326.336,
+  "2023-24": 337.524,
+  "2024-25": 347.104
+ },
+ "forecastYears": [
+  "2025-26",
+  "2026-27",
+  "2027-28",
+  "2028-29",
+  "2029-30"
+ ],
+ "workbookUpdated": "May 2026"
+}

@@ -47,7 +47,8 @@ async function loadGeo() {
   const neighbors = new Map(counties.features.map((f, i) => [f.properties.name, nb[i].map((j) => counties.features[j].properties.name)]));
   let points = {};
   try { points = (await loadJSON(GEO + "city-points.json")).points; } catch (e) { /* map shows counties only */ }
-  geo = { counties, neighbors, points };
+  const lower = new Map(Object.entries(points).map(([k, v]) => [k.toLowerCase(), v]));
+  geo = { counties, neighbors, points, pointFor: (name) => points[name] || lower.get(name.toLowerCase()) };
   return geo;
 }
 
@@ -59,9 +60,9 @@ function peers(sel) {
   if (state.kind === "cities") {
     if (state.cmp === "county") return others.filter((r) => r.county === sel.county);
     if (state.cmp === "near") {
-      const p = geo.points[sel.name];
+      const p = geo.pointFor(sel.name);
       if (!p) return others.filter((r) => r.county === sel.county);
-      const dist = (r) => { const q = geo.points[r.name]; return q ? d3.geoDistance([p[0], p[1]], [q[0], q[1]]) : Infinity; };
+      const dist = (r) => { const q = geo.pointFor(r.name); return q ? d3.geoDistance([p[0], p[1]], [q[0], q[1]]) : Infinity; };
       return others.slice().sort((a, b) => dist(a) - dist(b)).slice(0, 13);
     }
   } else {
@@ -105,7 +106,10 @@ function renderText(sel, set) {
   $("#local-headline").textContent = `${placeName(sel)} spent ${perRes(sel.per.total)} per resident on day-to-day services in ${fy}.`;
   const peersOnly = others(sel, set);
   const med = median(peersOnly.map((r) => r.per.total));
-  const parts = [`Population ${count(sel.pop)}, as estimated in the same report.`];
+  const fix = (doc.corrections || []).find((c) => c.entity === sel.name);
+  const parts = [fix
+    ? `Population ${count(sel.pop)}. The State Controller's ${fy} report lists ${count(fix.reportedPopulation)}, which is ${fix.swappedWith}'s population (the two are swapped in that report), so this site uses ${count(fix.usedPopulation)}.`
+    : `Population ${count(sel.pop)}, as estimated in the same report.`];
   if (med != null && peersOnly.length >= 2) parts.push(`The median for ${compareLabel(sel, set)} was ${perRes(med)}.`);
   if (sel.capital || sel.debt) {
     parts.push(`Not included above: ${perRes(sel.capital / sel.pop)} per resident on capital projects and ${perRes(sel.debt / sel.pop)} on debt service.`);
@@ -134,7 +138,7 @@ function hbar({ host, data, valueKey, highlight, medianValue, onPick, rowH = 30,
   const s = d3.select(svg);
 
   // gridlines + axis
-  const ticks = x.ticks(stacked ? 3 : 5);
+  const ticks = x.ticks(Math.max(2, Math.min(stacked ? 3 : 5, Math.floor((x.range()[1] - x.range()[0]) / 70))));
   s.append("g").selectAll("line").data(ticks).join("line")
     .attr("x1", (d) => x(d)).attr("x2", (d) => x(d)).attr("y1", top).attr("y2", height - 22)
     .attr("stroke", cssVar("--hair"));
@@ -290,8 +294,8 @@ function renderMap(sel, set) {
   } else {
     s.append("g").selectAll("path").data(geo.counties.features).join("path")
       .attr("d", path).attr("class", (f) => `county${f.properties.name === sel?.county ? " home" : ""}`);
-    const pts = rows.filter((r) => geo.points[r.name]).map((r) => {
-      const [lon, lat] = geo.points[r.name];
+    const pts = rows.filter((r) => geo.pointFor(r.name)).map((r) => {
+      const [lon, lat] = geo.pointFor(r.name);
       const [px, py] = proj([lon, lat]);
       return { r, px, py };
     });
@@ -408,7 +412,9 @@ function renderSource() {
   }
   const src = index[state.kind].source || {};
   const updated = src.updatedAt ? new Date(src.updatedAt + "T12:00:00").toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" }) : null;
-  note.textContent = `Source: ${src.name || "State Controller's Office"} (${src.publisher || "By the Numbers"})${updated ? `, dataset updated ${updated}` : ""}. Figures are as each government reported them.`;
+  const check = (index[state.kind].checks || []).find((c) => c.entities && c.matched === c.entities);
+  const checkText = check ? ` Check: the report lines add up to the State Controller's published total expenditures for all ${check.entities} ${state.kind} in ${dash(check.fiscalYear)}.` : "";
+  note.textContent = `Source: ${src.name || "State Controller's Office"} (${src.publisher || "By the Numbers"})${updated ? `, dataset updated ${updated}` : ""}. Figures are as each government reported them.${checkText}`;
 }
 
 function render() {

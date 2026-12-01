@@ -155,6 +155,29 @@ class LocalPipelineTests(unittest.TestCase):
         self.assertEqual(len(lines), 2)
         self.assertEqual(doc["lines"][lines[0][0]], ["police", "Police"])
 
+    def test_population_swap_is_undone(self):
+        def doc(fy, mv, ms, para):
+            normal = [[f"City {i}", "X", 10000 + i, [15_000_000], 0, 0, []] for i in range(20)]
+            return {"fiscalYear": fy, "entities": normal + [
+                ["Mountain View", "Santa Clara", mv, [200_000_000], 0, 0, []],
+                ["Mt. Shasta", "Siskiyou", ms, [6_000_000], 0, 0, []],
+                ["Paradise", "Butte", para, [30_000_000], 0, 0, []],
+                ["Vernon", "Los Angeles", 207, [70_000_000], 0, 0, []]]}
+        # the swap appears in most years, so a majority vote would get it backwards
+        docs = {"2017-18": doc("2017-18", 3385, 81527, 26572), "2018-19": doc("2018-19", 81992, 3283, 4590),
+                "2019-20": doc("2019-20", 82272, 3375, 4631), "2020-21": doc("2020-21", 3247, 83128, 6000),
+                "2021-22": doc("2021-22", 3204, 83864, 6100), "2024-25": doc("2024-25", 86513, 3179, 7000)}
+        fixes = lp.fix_population_swaps(docs)
+        self.assertEqual(sorted({c["fiscalYear"] for c in fixes}), ["2017-18", "2020-21", "2021-22"])
+        mv = {fy: next(e for e in d["entities"] if e[0] == "Mountain View")[2] for fy, d in docs.items()}
+        self.assertEqual(mv["2020-21"], 83128)
+        self.assertEqual(mv["2018-19"], 81992)  # correct years untouched
+        ms = next(e for e in docs["2017-18"]["entities"] if e[0] == "Mt. Shasta")
+        self.assertEqual(ms[2], 3385)
+        # Paradise's real drop after the 2018 Camp Fire and Vernon's tiny population are left alone
+        self.assertEqual(next(e for e in docs["2017-18"]["entities"] if e[0] == "Paradise")[2], 26572)
+        self.assertEqual(next(e for e in docs["2017-18"]["entities"] if e[0] == "Vernon")[2], 207)
+        self.assertEqual(len(docs["2020-21"]["corrections"]), 2)
 
 if __name__ == "__main__":
     unittest.main()

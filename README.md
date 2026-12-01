@@ -33,6 +33,7 @@ An interactive look at public spending in California, built from official open d
   - **Comparison medians** leave out the place being compared.
   - **Years shown.** Only years that use the Controller's current report layout are shown (cities from 2017-18, counties from 2016-17).
   - **San Francisco** is a combined city and county that reports as a city, so its city figures include county services.
+  - **Population errors.** One known population error in the source (a Mountain View / Mt. Shasta swap) is corrected, as described under "City and county checks".
 - **Service areas** group the Controller's report lines under the Controller's own section names. The mapping is defined in [`scripts/local_pipeline.py`](scripts/local_pipeline.py) (`CITY_GROUPS`, `COUNTY_GROUPS`), and the site lists the lines behind each total for the selected place.
 
 ## How it updates
@@ -66,6 +67,12 @@ On 26 November 2026, `data/state/` was compared with the *Spending Annual Summar
 - **Matches.** Five of eleven years match to the dollar, for every agency.
 - **The other six.** The report assigns a few period-12 (year-end) entries to the fiscal year of their *accounting date*. This site uses the fiscal year recorded on each transaction (`fiscal_year_begin`), which is also how Open FI$Cal groups its monthly files. A diagnostic run confirmed this explains every difference, down to the dollar. For example, $3,474,260 of 2017-18 Natural Resources entries are dated in fiscal 2018-19, and $22,364,249 of 2020-21 Labor & Workforce Development entries are dated in fiscal 2019-20.
 - **Effect on the site.** At the precision the site displays, the two agree.
+- **Department level.** On 30 November 2026, the 13 largest Health and Human Services departments were compared year by year with the same report's department rows. 105 of 110 department-years match to the dollar; the other 5 are the same accounting-date entries.
+
+### City and county checks
+
+- **Report lines add up.** For every city (482, in 2023-24 and 2019-20) and every county (57, in 2023-24), the sum of all report lines equals the State Controller's published *total expenditures* exactly. So the data has no subtotal rows that would double-count. Each data run repeats this check for the three most recent years the Controller has published, and the result is stored in `data/local/index.json` (`checks`).
+- **Population correction.** The State Controller's reports swap Mountain View's and Mt. Shasta's populations in 2017-18 and 2020-21 through 2023-24 (about 3,200 vs 83,000). On those figures Mountain View would show roughly $70,000 per resident; the Controller's own per-capita dataset carries the same error. The pipeline undoes a swap only when two places' per-resident spending is implausible in opposite directions (over 10x and under 1/10 of the statewide median), exchanging the populations makes both plausible, and each corrected population matches that place's figure in an unaffected year. Corrections are listed in each year's file and on the city's page.
 
 City figures were spot-checked against direct queries of the State Controller's API. For example, Pasadena's 2024-25 police spending is $112,027,030 for 140,631 residents, or $797 per resident.
 

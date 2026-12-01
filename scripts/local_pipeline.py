@@ -105,6 +105,10 @@ COUNTY_SECTION_DEFAULT = {  # keyed by Category for counties
 COUNTY_CATEGORIES = list(COUNTY_SECTION_DEFAULT)
 CAPITAL_CATEGORY = "Debt Service and Capital Outlay"
 
+# The State Controller's own per-capita datasets (total expenditures per
+# entity), used to check that the report lines add up to its published totals.
+PER_CAPITA = {"cities": "ykhf-vfsr", "counties": "miui-wb29"}
+
 DATASETS = {
     "cities": {"id": "ju3w-4gxp", "value": "value", "name_extra": ["county"],
                "categories": CITY_CATEGORIES, "groups": CITY_GROUPS,
@@ -264,13 +268,102 @@ def dataset_meta(kind: str) -> dict:
     }
 
 
+def fix_population_swaps(docs: dict[str, dict]) -> list[dict]:
+    """Undo populations that the source swapped between two places in a year.
+
+    Known case: in five State Controller reports (2017-18, 2020-21 to
+    2023-24) Mountain View carries Mt. Shasta's population and vice versa,
+    giving Mountain View ~$70,000 per resident and Mt. Shasta ~$80. The State
+    Controller's own per-capita dataset shows the same swap.
+
+    A swap is undone only when all of these hold for two places in one year:
+      * one place's spending per resident is over 10x the statewide median
+        and the other's under a tenth of it;
+      * with the two populations exchanged, both land within 5x of the median;
+      * each exchanged population is within 25% of that place's own
+        population in another year that isn't suspect.
+    Returns the corrections made (also stored in each year's file).
+    """
+    def per_res(e, pop):
+        return sum(e[3]) / pop if pop > 0 else None
+
+    suspect: dict[str, set] = {}
+    medians: dict[str, float] = {}
+    for fy, doc in docs.items():
+        vals = sorted(v for e in doc["entities"] if (v := per_res(e, e[2])))
+        m = vals[len(vals) // 2] if vals else 0
+        medians[fy] = m
+        suspect[fy] = {e[0] for e in doc["entities"] if m and (v := per_res(e, e[2])) and (v > 10 * m or v < m / 10)}
+    clean_pops: dict[str, list[int]] = defaultdict(list)
+    for fy, doc in docs.items():
+        for e in doc["entities"]:
+            if e[2] > 0 and e[0] not in suspect[fy]:
+                clean_pops[e[0]].append(e[2])
+
+    def consistent(name, pop):
+        return any(abs(pop / p - 1) <= 0.25 for p in clean_pops.get(name, []))
+
+    corrections = []
+    for fy, doc in sorted(docs.items()):
+        m = medians[fy]
+        odd = [e for e in doc["entities"] if e[0] in suspect[fy]]
+        high = [e for e in odd if per_res(e, e[2]) > 10 * m]
+        low = [e for e in odd if per_res(e, e[2]) < m / 10]
+        used = set()
+        for a in high:
+            for b in low:
+                if a[0] in used or b[0] in used:
+                    continue
+                pa, pb = per_res(a, b[2]), per_res(b, a[2])
+                if (pa and pb and m / 5 <= pa <= 5 * m and m / 5 <= pb <= 5 * m
+                        and consistent(a[0], b[2]) and consistent(b[0], a[2])):
+                    corrections.append({"fiscalYear": fy, "entity": a[0], "swappedWith": b[0],
+                                        "reportedPopulation": a[2], "usedPopulation": b[2]})
+                    corrections.append({"fiscalYear": fy, "entity": b[0], "swappedWith": a[0],
+                                        "reportedPopulation": b[2], "usedPopulation": a[2]})
+                    a[2], b[2] = b[2], a[2]
+                    used.update((a[0], b[0]))
+        doc["corrections"] = [c for c in corrections if c["fiscalYear"] == fy]
+    for c in corrections:
+        log(f"  population fix {c['fiscalYear']}: {c['entity']} reported {c['reportedPopulation']:,},"
+            f" using {c['usedPopulation']:,} (swapped with {c['swappedWith']})")
+    return corrections
+
+
+def reconcile_totals(kind: str, end_years: list[int], limit: int = 3) -> list[dict]:
+    """Check that every report line, summed per entity, equals the State
+    Controller's published total expenditures. A mismatch would mean
+    subtotal rows (double counting) or missing lines."""
+    ds = DATASETS[kind]
+    checks = []
+    for y in sorted(end_years, reverse=True)[:limit]:
+        try:
+            published = get_json(SODA.format(id=PER_CAPITA[kind]), {
+                "$select": "entity_name,total_expenditures", "$where": f"fiscal_year={y}", "$limit": 2000})
+            if not published:
+                continue
+            ours = get_json(SODA.format(id=ds["id"]), {
+                "$select": f"entity_name,sum({ds['value']}) as v", "$where": f"fiscal_year={y}",
+                "$group": "entity_name", "$limit": 2000})
+            mine = {r["entity_name"].strip(): to_number(r.get("v")) for r in ours}
+            bad = [r["entity_name"] for r in published
+                   if abs(mine.get(r["entity_name"].strip(), float("nan")) - to_number(r.get("total_expenditures"))) > 1]
+            checks.append({"fiscalYear": fy_label_from_end(y), "entities": len(published),
+                           "matched": len(published) - len(bad), "mismatched": bad[:20]})
+            log(f"  check {kind} {fy_label_from_end(y)}: {len(published) - len(bad)} of {len(published)}"
+                f" match the published total expenditures{'; mismatched ' + str(bad[:10]) if bad else ''}")
+        except Exception as exc:
+            log(f"  check {kind} {y}: could not run ({exc})")
+    return checks
+
+
 def run_kind(kind: str) -> dict:
     ds = DATASETS[kind]
     latest = get_json(SODA.format(id=ds["id"]), {"$select": "max(fiscal_year) as y"})[0]["y"]
     latest = int(float(latest))
     years = list(range(latest - YEARS_TO_KEEP + 1, latest + 1))
     DATA_DIR.mkdir(parents=True, exist_ok=True)
-    written = []
+    docs: dict[str, dict] = {}
     reference = None  # report layout of the newest year
     for y in sorted(years, reverse=True):
         rows = fetch_year(kind, y)
@@ -288,21 +381,25 @@ def run_kind(kind: str) -> dict:
             log(f"{kind} {fy_label_from_end(y)}: skipped ({with_services} entities with service lines,"
                 f" layout overlap {overlap:.0%}; missing sections: {missing})")
             continue
-        path = DATA_DIR / f"{kind}-{doc['fiscalYear']}.json"
-        path.write_text(json.dumps(doc, separators=(",", ":"), ensure_ascii=False))
-        written.append(doc["fiscalYear"])
+        docs[doc["fiscalYear"]] = doc
         log(f"{kind} {doc['fiscalYear']}: {len(rows):,} lines, {len(doc['entities'])} entities,"
-            f" layout overlap {overlap:.0%}, {path.stat().st_size / 1024:.0f} KB")
-    if not written:
+            f" layout overlap {overlap:.0%}")
+    if not docs:
         raise RuntimeError(f"{kind}: no usable years — not updating")
+    corrections = fix_population_swaps(docs)
+    for fy, doc in docs.items():
+        path = DATA_DIR / f"{kind}-{fy}.json"
+        path.write_text(json.dumps(doc, separators=(",", ":"), ensure_ascii=False))
     # drop files that fell out of the window
     for old in DATA_DIR.glob(f"{kind}-*.json"):
-        if old.stem.split("-", 1)[1] not in written:
+        if old.stem.split("-", 1)[1] not in docs:
             old.unlink()
     return {
-        "years": sorted(written, reverse=True),
+        "years": sorted(docs, reverse=True),
         "groups": [{"key": k, "label": label, "lines": lines} for k, label, lines in ds["groups"]],
         "source": dataset_meta(kind),
+        "corrections": corrections,
+        "checks": reconcile_totals(kind, [int(fy[:4]) + 1 for fy in docs]),
     }
 
 
@@ -315,8 +412,13 @@ def write_index(parts: dict):
 
 
 # ---------------------------------------------------------------------- geo
-def cmd_geo(_args=None):
-    """City centroids for the map, from CDTFA's city boundary layer."""
+def cmd_geo(city_names: list[str] | None = None):
+    """City centroids for the map, from CDTFA's city boundary layer.
+
+    Points are keyed by the State Controller's spelling of each city, matched
+    case-insensitively (CDTFA writes "Carmel-by-the-Sea", SCO
+    "Carmel-By-The-Sea") plus the alias list for genuinely different names.
+    """
     try:
         data = get_json(CITY_POINTS_LAYER, {
             "where": "CITY <> 'Unincorporated'", "outFields": "COUNTY,CITY,Shape__Area",
@@ -329,11 +431,20 @@ def cmd_geo(_args=None):
             if "x" in c and (key not in best or best[key][0] < a["Shape__Area"]):
                 best[key] = (a["Shape__Area"], round(c["x"], 4), round(c["y"], 4),
                              a["COUNTY"].replace(" County", ""))
-        reverse = {v: k for k, v in CITY_ALIASES.items()}
-        points = {reverse.get(name, name): [lon, lat, county]
-                  for name, (_a, lon, lat, county) in sorted(best.items())}
+        reverse = {v.lower(): k for k, v in CITY_ALIASES.items()}
+        sco = {n.lower(): n for n in (city_names or [])}
+        points, unmatched = {}, []
+        for name, (_a, lon, lat, county) in sorted(best.items()):
+            key = reverse.get(name.lower()) or sco.get(name.lower()) or name
+            if city_names and key not in sco.values():
+                unmatched.append(name)
+            points[key] = [lon, lat, county]
         if len(points) < 450:
             raise RuntimeError(f"only {len(points)} city points")
+        if city_names:
+            missing = sorted(set(city_names) - set(points))
+            if missing or unmatched:
+                log(f"  city points: no match for SCO {missing}; CDTFA-only {unmatched}")
         GEO_DIR.mkdir(parents=True, exist_ok=True)
         (GEO_DIR / "city-points.json").write_text(json.dumps({
             "source": "California Department of Tax and Fee Administration — city boundaries (centroids)",
@@ -342,6 +453,15 @@ def cmd_geo(_args=None):
         log(f"city points: {len(points)}")
     except Exception as exc:  # the map keeps the previous points file
         log(f"warning: city points not refreshed: {exc}")
+
+
+def latest_city_names() -> list[str]:
+    try:
+        idx = json.loads((DATA_DIR / "index.json").read_text())
+        fy = idx["cities"]["years"][0]
+        return [e[0] for e in json.loads((DATA_DIR / f"cities-{fy}.json").read_text())["entities"]]
+    except Exception:
+        return []
 
 
 def main(argv=None):
@@ -356,7 +476,7 @@ def main(argv=None):
     if parts:
         write_index(parts)
     if args.what in ("all", "geo"):
-        cmd_geo()
+        cmd_geo(latest_city_names())
 
 
 if __name__ == "__main__":

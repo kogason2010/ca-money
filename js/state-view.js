@@ -411,8 +411,8 @@ function headline() {
   const partial = !doc.complete;
   if (zoom.type === "all") {
     const net = doc.totals.net;
-    return [partial ? `So far in ${fy}, California state departments have recorded ${moneyWords(net)} of spending in Open FI$Cal.`
-      : `In ${fy}, California state departments recorded ${moneyWords(net)} of spending in Open FI$Cal.`,
+    return [partial ? `So far in ${fy}, Open FI$Cal shows ${moneyWords(net)} of spending by California state departments.`
+      : `In ${fy}, Open FI$Cal shows ${moneyWords(net)} of spending by California state departments.`,
     "Follow it from the funds that paid for it to the agencies and departments that spent it. A few large departments are not in Open FI$Cal; see the notes below the chart."];
   }
   if (zoom.type === "agency") {
@@ -421,7 +421,7 @@ function headline() {
       `${n} department${n === 1 ? "" : "s"} in this agency, by the funds that paid for them and what the money was spent on.`];
   }
   if (zoom.type === "fund") {
-    return [`${fundName(zoom.f)}: ${moneyWords(prep.fundNet[zoom.f])} of state spending in ${fy}.`,
+    return [`${fundName(zoom.f)}: ${moneyWords(prep.fundNet[zoom.f])} of spending in ${fy}.`,
       "Which agencies and departments this group of funds paid for."];
   }
   const x = zoom.d;
@@ -476,7 +476,7 @@ function renderText() {
   const updated = doc.source.filesUpdated ? new Date(doc.source.filesUpdated) : null;
   const fmtDate = (dt) => dt.toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" });
   below.append(el("p", { class: "small-note" },
-    `Source: Open FI$Cal monthly spending files${updated ? ` (last updated ${fmtDate(updated)})` : ""}, ${doc.totals.rows.toLocaleString("en-US")} transactions dated in ${dash(doc.fiscalYear)}. `,
+    `Source: Open FI$Cal monthly spending files${updated ? ` (last updated ${fmtDate(updated)})` : ""}, ${doc.totals.rows.toLocaleString("en-US")} transactions recorded in fiscal year ${dash(doc.fiscalYear)}. `,
     excluded >= 1 ? `Net-negative fund amounts not drawn this year: ${money(excluded)}. ` : "",
     `Processed ${fmtDate(new Date(doc.generatedAt))}.`));
 }

@@ -1,0 +1,25 @@
+name: Lab vendor survey (temporary)
+
+on:
+  push:
+    branches: [lab-survey-tmp]
+
+permissions:
+  contents: read
+
+jobs:
+  survey:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Survey vendor names
+        run: python scripts/lab_pipeline.py survey --out out/survey
+      - uses: actions/upload-artifact@v7
+        with:
+          name: lab-survey
+          path: out/survey
+          retention-days: 3

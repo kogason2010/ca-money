@@ -67,15 +67,14 @@ NEEDED = ["business_unit", "agency_name", "department_name", "fiscal_year_begin"
 # Ordered rules on the account code (State Administrative Manual chart of
 # accounts as used in FI$Cal). The first match wins.
 PURCHASE_TYPES = [
-    ("equipment", "Instruments and equipment", "Capital equipment purchases (accounts 5362…): items over the capitalization threshold, such as instruments."),
+    ("equipment", "Instruments and equipment", "Capital equipment purchases (accounts 5362…), such as instruments over the capitalization threshold."),
     ("minor_equipment", "Minor equipment", "Equipment below the capitalization threshold (accounts 5368…)."),
-    ("supplies", "Supplies and consumables", "Chemicals, laboratory supplies and other goods (accounts 5390100, 5301400 and similar)."),
-    ("service", "Maintenance, repair and support", "Maintenance and repair of equipment, including service contracts (IT hardware maintenance, equipment maintenance accounts)."),
-    ("software", "Software and IT services", "Software licenses and IT services other than hardware maintenance."),
+    ("supplies", "Supplies and consumables", "Chemicals, laboratory supplies and other goods (accounts 5390100, 5301400 and other supply accounts)."),
+    ("service", "Maintenance, repair and support", "Maintenance and repair, including service contracts (equipment and IT hardware maintenance accounts)."),
     ("contract", "Contracted services", "Consulting and professional services, such as contract laboratory testing (accounts 5340…)."),
-    ("program", "Program payments", "Payments under a program's special items of expense, such as newborn screening (accounts 5440000 and similar)."),
-    ("grants", "Grants", "Grants and subventions (accounts 5432…)."),
-    ("other", "Other", "Any other account, such as rentals, freight and penalties."),
+    ("program", "Program payments", "Payments under a program's special items of expense, such as newborn screening (accounts 544x–546x)."),
+    ("software", "Software and IT services", "Software licenses and IT services other than hardware maintenance (accounts 5346…)."),
+    ("other", "Other", "Any other account, such as grants, rentals, freight and late-payment penalties."),
 ]
 TYPE_KEYS = [t[0] for t in PURCHASE_TYPES]
 
@@ -93,8 +92,6 @@ def purchase_type(account: str, category: str = "", description: str = "") -> st
         return "software"
     if a.startswith("5340"):
         return "contract"
-    if a.startswith("5432"):
-        return "grants"
     if a.startswith(("544", "545", "546")):
         return "program"
     if a in ("5390100", "5301400") or "suppl" in d or "chemica" in d:

@@ -206,3 +206,63 @@ export function downloadCSV(filename, rows) {
   a.click();
   setTimeout(() => { URL.revokeObjectURL(url); a.remove(); }, 1000);
 }
+
+/**
+ * Horizontal bars split into colored segments, one row per item.
+ * rows: [{key, label, total, parts: {typeKey: value}, tip: [...], self}]
+ * types: [{key, label, color}] in drawing order. Negative parts can't be
+ * drawn; the printed total is the net amount, so it can be smaller than the bar.
+ */
+export function stackedBars(host, rows, types, { fmt = money, onPick, labelW = 210, rowH = 30 } = {}) {
+  host.replaceChildren();
+  if (!rows.length) { host.append(el("p", { class: "empty", text: "Nothing to show for this selection." })); return; }
+  const width = Math.max(280, host.clientWidth || 600);
+  const stacked = width < 520;
+  const lw = stacked ? 0 : labelW;
+  const rh = stacked ? rowH + 14 : rowH;
+  const valW = 74, top = 4, bh = 14;
+  const height = top + rows.length * rh + 24;
+  const pos = (r) => types.reduce((s, t) => s + Math.max(0, r.parts[t.key] || 0), 0);
+  const x = d3.scaleLinear().domain([0, d3.max(rows, pos) || 1]).nice().range([lw + (stacked ? 2 : 0), width - valW]);
+  const svg = svgEl("svg", { viewBox: `0 0 ${width} ${height}`, width, height, role: "img" });
+  host.append(svg);
+  const s = d3.select(svg);
+  const ticks = x.ticks(Math.max(2, Math.min(stacked ? 3 : 5, Math.floor((x.range()[1] - x.range()[0]) / 80))));
+  s.append("g").selectAll("line").data(ticks).join("line").attr("x1", (d) => x(d)).attr("x2", (d) => x(d))
+    .attr("y1", top).attr("y2", height - 20).attr("stroke", cssVar("--hair"));
+  s.append("g").selectAll("text").data(ticks).join("text").attr("class", "tick-label")
+    .attr("x", (d) => x(d)).attr("y", height - 5).attr("text-anchor", "middle").text((d) => fmt(d));
+  const barY = stacked ? rh - bh - 6 : (rh - bh) / 2;
+  const row = s.append("g").selectAll("g").data(rows).join("g")
+    .attr("class", (r) => `bar-row${r.self ? " active" : ""}`)
+    .attr("transform", (r, i) => `translate(0,${top + i * rh})`)
+    .attr("tabindex", onPick ? 0 : null).attr("role", onPick ? "button" : null)
+    .attr("aria-label", (r) => `${r.label}: ${fmt(r.total)}`);
+  row.append("rect").attr("class", "hit").attr("x", 0).attr("y", 0).attr("width", width).attr("height", rh).attr("rx", 6);
+  row.append("text").attr("class", (r) => `row-label${r.self ? " sel" : ""}`)
+    .attr("x", stacked ? 2 : lw - 10).attr("y", stacked ? 14 : rh / 2).attr("dy", stacked ? 0 : "0.35em")
+    .attr("text-anchor", stacked ? "start" : "end")
+    .text((r) => (stacked ? r.label : (r.label.length > Math.floor(labelW / 7.2) ? r.label.slice(0, Math.floor(labelW / 7.2) - 1).trimEnd() + "…" : r.label)));
+  row.each(function (r) {
+    const g = d3.select(this);
+    const segs = [];
+    let acc = 0;
+    for (const t of types) {
+      const v = Math.max(0, r.parts[t.key] || 0);
+      if (v > 0) { segs.push({ t, x0: x(acc), x1: x(acc + v) }); acc += v; }
+    }
+    segs.forEach((sg, i) => {
+      const last = i === segs.length - 1;
+      const x0 = sg.x0 + (i ? 1 : 0), x1 = Math.max(x0 + 0.5, sg.x1 - (last ? 0 : 1));  // 2px surface gap between segments
+      const rr = last ? Math.min(4, x1 - x0) : 0;
+      g.append("path").attr("fill", sg.t.color)
+        .attr("d", `M${x0},${barY}H${x1 - rr}Q${x1},${barY} ${x1},${barY + rr}V${barY + bh - rr}Q${x1},${barY + bh} ${x1 - rr},${barY + bh}H${x0}Z`);
+    });
+    g.append("text").attr("class", "row-value").attr("x", x(acc) + 6).attr("y", barY + bh / 2).attr("dy", "0.35em").text(fmt(r.total));
+  });
+  row.on("pointerenter focus", (e, r) => showTip(e, r.tip)).on("pointermove", moveTip).on("pointerleave blur", hideTip);
+  if (onPick) {
+    row.on("click", (e, r) => onPick(r))
+      .on("keydown", (e, r) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onPick(r); } });
+  }
+}

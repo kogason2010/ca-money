@@ -23,6 +23,7 @@
     <nav class="tabs" aria-label="Views">
       <a href="#view=state" data-view="state">State spending</a>
       <a href="#view=local" data-view="local">Cities &amp; counties</a>
+      <a href="#view=lab" data-view="lab">Analytical chemistry</a>
     </nav>
     <button class="theme-toggle" type="button" aria-label="Switch color theme" title="Switch color theme">
       <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z" fill="currentColor"/></svg>
@@ -173,6 +174,74 @@
           <li>The chart over time compares the selected place with the median of its comparison group in each year. The group is worked out again for each year from the places that reported that year, so it can change slightly. Amounts are in dollars of the day, not adjusted for inflation.</li>
           <li>The headline's change from the previous year compares day-to-day spending per resident. "After inflation" and "Adjusted for inflation" use the Department of Finance's California consumer price index, in dollars of the latest fiscal year it has published.</li>
           <li>"Download year (CSV)" saves every city or county for the selected year: population, day-to-day spending in each service area in total and per resident, capital outlay and debt service.</li>
+        </ul>
+      </details>
+    </section>
+    <!-- ======================= ANALYTICAL CHEMISTRY VIEW ======================= -->
+    <section id="lab-view" class="view" hidden>
+      <div class="lede">
+        <h1 id="lab-headline">What the state buys from analytical chemistry companies</h1>
+        <p class="sub" id="lab-sub">State departments' payments to analytical instrument makers, consumables suppliers, lab distributors and contract labs, by company and by what was bought.</p>
+      </div>
+
+      <div class="filters" role="group" aria-label="Analytical chemistry filters">
+        <label class="field">
+          <span>Fiscal year</span>
+          <select id="lab-year"></select>
+        </label>
+        <nav class="crumbs" id="lab-crumbs" aria-label="Selection"></nav>
+        <button type="button" class="ghost" id="lab-csv">Download year (CSV)</button>
+      </div>
+      <div class="chips" id="lab-segs" role="group" aria-label="Kinds of company"></div>
+
+      <p class="notice" id="lab-notice" hidden></p>
+
+      <div class="lab-grid" id="lab-grid">
+        <div class="panel lab-main">
+          <h2 id="lab-main-title">Companies, by what was bought</h2>
+          <p class="panel-sub" id="lab-main-sub"></p>
+          <div class="legend" id="lab-legend" aria-label="Purchase types"></div>
+          <div id="lab-main-chart"></div>
+        </div>
+        <div class="panel lab-types">
+          <h2>By purchase type</h2>
+          <p class="panel-sub">What the payments were for, from the account each was charged to.</p>
+          <div id="lab-types-chart"></div>
+        </div>
+        <div class="panel lab-depts" id="lab-depts">
+          <h2>Largest buyers</h2>
+          <p class="panel-sub">The departments that paid these companies the most. Click one to see what it bought.</p>
+          <div id="lab-depts-chart"></div>
+        </div>
+        <div class="panel lab-detail" id="lab-detail" hidden>
+          <h2>What's counted</h2>
+          <p class="panel-sub" id="lab-detail-sub"></p>
+          <div id="lab-detail-tables"></div>
+        </div>
+        <div class="panel lab-trend">
+          <div class="panel-head">
+            <h2>By fiscal year</h2>
+            <div id="lab-trend-tools"></div>
+          </div>
+          <p class="panel-sub" id="lab-trend-sub"></p>
+          <div id="lab-trend-chart"></div>
+          <div class="trend-table" id="lab-trend-table"></div>
+        </div>
+      </div>
+
+      <details class="about">
+        <summary>About these numbers</summary>
+        <ul id="lab-about">
+          <li>The source is Open FI$Cal's <a href="https://open.fiscal.ca.gov/monthly_vendor_transaction.html">monthly vendor transaction files</a>: the state spending transactions that carry the name of the vendor paid. The biggest buyers are the state's laboratory departments, such as Public Health, the Water Resources Control Board, the Air Resources Board, Toxic Substances Control, Food and Agriculture, and Fish and Wildlife.</li>
+          <li>Some large laboratory operators are missing. The Department of Justice, which runs the state's crime labs, isn't in Open FI$Cal, and none of the payments counted here come from the University of California or the California State University.</li>
+          <li>Vendor names are matched to companies with a reviewed list of patterns, because the same company appears under several names ("THERMO ELECTRON N AMER LLC", "THERMO SCIENTIFIC PORTABLE") and unrelated payees share words with it ("WATERSHED", "SIX SIGMA"). Each company's page lists every payee name counted for it.</li>
+          <li>The purchase type comes from the account each payment was charged to: capital equipment (accounts 5362…), minor equipment (5368…), supplies and consumables (such as 5390100, chemicals and laboratory supplies), maintenance and repair, contracted services (5340…), program payments, software and other. The files don't say which instrument was bought (an HPLC, a GC, an LC-MS…); that's only in purchase-order line items, which aren't published in bulk.</li>
+          <li>Payments to a company aren't all analytical chemistry. A distributor such as Fisher Scientific sells everything from gloves to glassware. Use the buttons above the chart to choose which kinds of company are shown.</li>
+          <li>Clinical diagnostics and life-science companies are left out, even when they share a name with an instrument maker: for example Revvity (formerly PerkinElmer's diagnostics business), Abbott's rapid diagnostics and Bio-Rad. So are engineering, building-inspection and materials-testing firms whose names suggest a laboratory.</li>
+          <li>Amounts are net: refunds and reversals reduce them. Each payment is counted in the fiscal year recorded on it, and amounts are added up to the cent. Checked in December 2026: two independent passes over the files, one adding up every vendor name and one building these summaries, agree for every company to within 2 cents over all years.</li>
+          <li>Years when far fewer departments were on FI$Cal (before 2019–20) are drawn lighter and aren't comparable with later ones.</li>
+          <li id="lab-checks"></li>
+          <li>Companies included:<ul id="lab-company-list"></ul></li>
         </ul>
       </details>
     </section>

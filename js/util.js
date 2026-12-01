@@ -117,6 +117,15 @@ export function cssVar(name) {
   return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
 }
 
+/**
+ * The Department of Finance's full name for a business unit, or null to keep
+ * Open FI$Cal's name (no match, renamed recently, or better known by the short name).
+ */
+export function officialName(names, bu) {
+  if (!names || names.renamed?.[bu] || names.keep?.[bu]) return null;
+  return names.names?.[bu] || null;
+}
+
 export function svgEl(tag, attrs = {}) {
   const n = document.createElementNS("http://www.w3.org/2000/svg", tag);
   for (const [k, v] of Object.entries(attrs)) if (v != null) n.setAttribute(k, v);

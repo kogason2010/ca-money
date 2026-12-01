@@ -88,6 +88,12 @@ jobs:
         run: python scripts/state_pipeline.py index --incoming out/state
       - name: Update city and county data
         run: python scripts/local_pipeline.py all
+      - name: Update analytical chemistry data
+        # Reads Open FI$Cal's vendor files only when one changed (or the company list did).
+        # Optional: if it fails, the previous data/lab files are kept.
+        continue-on-error: true
+        timeout-minutes: 60
+        run: python scripts/lab_pipeline.py build ${{ inputs.full_rebuild && '--full' || '' }}
       - name: Refresh official department names
         # Optional: if eBudget can't be reached, the saved names are kept.
         continue-on-error: true

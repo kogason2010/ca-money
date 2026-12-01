@@ -271,6 +271,18 @@ table.data tr.self td, table.data tr.self th { font-weight: 700; background: var
 .empty { color: var(--muted); font-size: 15px; padding: 20px 0; }
 .small-note { font-size: 13px; color: var(--muted); margin: 10px 0 0; }
 
+/* ------------------------------------------------------------ analytical chemistry */
+.lab-grid {
+  display: grid; gap: 18px; align-items: start;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-areas: "main main" "types depts" "detail detail" "trend trend";
+}
+.lab-main { grid-area: main; } .lab-types { grid-area: types; } .lab-depts { grid-area: depts; }
+.lab-detail { grid-area: detail; } .lab-trend { grid-area: trend; }
+.lab-grid:has(.lab-depts[hidden]) { grid-template-areas: "main main" "types detail" "trend trend"; }
+.lab-detail h3 { font-size: 1rem; margin: 14px 0 0; }
+#lab-csv { margin-left: auto; }
+
 /* ------------------------------------------------------------ about + footer */
 .about { margin: 26px 0 0; max-width: 82ch; }
 .about summary { cursor: pointer; font-weight: 700; font-size: 1.05rem; padding: 6px 0; }
@@ -294,6 +306,7 @@ table.data tr.self td, table.data tr.self th { font-weight: 700; background: var
 /* ------------------------------------------------------------ responsive */
 @media (max-width: 900px) {
   .local-grid { grid-template-columns: minmax(0, 1fr); grid-template-areas: "profile" "map" "trend" "rank" "lines"; }
+  .lab-grid, .lab-grid:has(.lab-depts[hidden]) { grid-template-columns: minmax(0, 1fr); grid-template-areas: "main" "types" "depts" "detail" "trend"; }
 }
 @media (max-width: 640px) {
   .topbar { flex-wrap: wrap; gap: 10px 16px; padding: 14px 16px 0; }
@@ -303,7 +316,7 @@ table.data tr.self td, table.data tr.self th { font-weight: 700; background: var
   .lede { padding: 26px 0 16px; }
   .lede .sub { font-size: 1.02rem; }
   .chart-frame, .panel { padding: 14px 12px 10px; border-radius: 12px; }
-  #state-table-toggle, #local-csv { margin-left: 0; }
+  #state-table-toggle, #local-csv, #lab-csv { margin-left: 0; }
   .field.grow { max-width: none; }
   .filters > .field, .filters > .seg { flex: 1 1 auto; }
   .chips { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 6px; margin-right: -16px; scrollbar-width: thin; }

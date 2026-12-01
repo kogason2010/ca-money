@@ -3,12 +3,13 @@ name: Lab vendor survey (temporary)
 on:
   push:
     branches: [lab-survey-tmp]
+    paths: [".github/workflows/lab-survey.yml", "scripts/lab_*.py"]
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
-  survey:
+  run:
     runs-on: ubuntu-latest
     timeout-minutes: 120
     steps:
@@ -16,10 +17,19 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
-      - name: Survey vendor names
-        run: python scripts/lab_pipeline.py survey --out out/survey
-      - uses: actions/upload-artifact@v7
-        with:
-          name: lab-survey
-          path: out/survey
-          retention-days: 3
+      - name: Survey vendor names, or build the data when the company list is ready
+        run: |
+          if grep -q '^VERSION = "0"' scripts/lab_companies.py; then
+            python scripts/lab_pipeline.py survey --out out/survey
+          else
+            python scripts/lab_pipeline.py build --full
+          fi
+      - name: Commit the results to this temporary branch only
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          mkdir -p results
+          [ -d out/survey ] && cp -r out/survey results/ || true
+          git add -f results data/lab 2>/dev/null || true
+          git commit -m "Survey/build results (temporary)" || exit 0
+          git push origin HEAD:lab-survey-tmp

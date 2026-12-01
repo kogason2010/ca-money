@@ -54,7 +54,7 @@ export function columnChart(host, points, { fmt = money } = {}) {
     .attr("y", height - bottom + 16).attr("text-anchor", "middle")
     .text((p, i) => { const t = yearTick(p.label, i, points.length, x.step(), p.emphasis); return t ? t + (p.marker || "") : ""; });
   g.on("pointerenter focus", (e, p) => showTip(e, [
-    { cls: "tt-value", text: p.value == null ? "No data" : fmt(p.value) },
+    { cls: "tt-value", text: p.value == null ? (p.missing || "No data") : fmt(p.value) },
     { cls: "tt-name", text: p.label.replace("-", "–") },
     p.note ? { cls: "tt-sub", text: p.note } : null,
     p.onClick ? { cls: "tt-sub", text: "Click to show this year" } : null,
@@ -116,25 +116,78 @@ export function lineChart(host, labels, series, { fmt = perRes, markers = {}, no
       .text((e) => truncateText(e.ser.short || e.ser.name, 16));
   }
   const cross = s.append("line").attr("y1", top).attr("y2", height - bottom).attr("stroke", cssVar("--base")).attr("opacity", 0);
-  s.append("rect").attr("x", left).attr("y", top).attr("width", width - left - right).attr("height", height - top - bottom)
-    .attr("fill", "transparent")
-    .on("pointermove", (e) => {
-      const [mx] = d3.pointer(e, svg);
-      const i = d3.minIndex(labels, (l) => Math.abs(x(l) - mx));
-      cross.attr("x1", x(labels[i])).attr("x2", x(labels[i])).attr("opacity", 1);
-      showTip(e, [{ cls: "tt-name", text: labels[i].replace("-", "–") },
-        ...series.map((ser) => ({ key: ser.color, text: `${ser.values[i] == null ? "No report" : fmt(ser.values[i])}  ${ser.name}` })),
-        notes[labels[i]] ? { cls: "tt-sub", text: notes[labels[i]] } : null,
-        onPick && labels[i] !== current ? { cls: "tt-sub", text: "Click to show this year" } : null]);
-    })
+  const tipRows = (i) => [{ cls: "tt-name", text: labels[i].replace("-", "–") },
+    ...series.map((ser) => ({ key: ser.color, text: `${ser.values[i] == null ? (ser.missing || "No report") : fmt(ser.values[i])}  ${ser.name}` })),
+    notes[labels[i]] ? { cls: "tt-sub", text: notes[labels[i]] } : null,
+    onPick && labels[i] !== current ? { cls: "tt-sub", text: "Click or press Enter to show this year" } : null];
+  const at = (i) => cross.attr("x1", x(labels[i])).attr("x2", x(labels[i])).attr("opacity", 1);
+  const nearest = (e) => { const [mx] = d3.pointer(e, svg); return d3.minIndex(labels, (l) => Math.abs(x(l) - mx)); };
+  // Keyboard: the plot is one focusable control; arrow keys move between years.
+  let ki = Math.max(0, labels.indexOf(current));
+  const keyTip = () => {
+    at(ki);
+    const r = svg.getBoundingClientRect(), scale = r.width / width;
+    showTip({ clientX: r.left + x(labels[ki]) * scale, clientY: r.top + top * scale + 20 }, tipRows(ki));
+  };
+  const plot = s.append("rect").attr("class", "plot-hit").attr("x", left).attr("y", top)
+    .attr("width", width - left - right).attr("height", height - top - bottom)
+    .attr("fill", "transparent").attr("tabindex", 0).attr("role", "group")
+    .attr("aria-label", `${series.map((x) => x.name).join(" and ")}, ${labels.length} years. Use the arrow keys to read each year.`)
+    .on("pointermove", (e) => { const i = nearest(e); at(i); showTip(e, tipRows(i)); })
     .on("pointerleave", () => { cross.attr("opacity", 0); hideTip(); })
+    .on("focus", keyTip)
+    .on("blur", () => { cross.attr("opacity", 0); hideTip(); })
+    .on("keydown", (e) => {
+      if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+        e.preventDefault();
+        ki = Math.min(labels.length - 1, Math.max(0, ki + (e.key === "ArrowRight" ? 1 : -1)));
+        keyTip();
+      } else if ((e.key === "Enter" || e.key === " ") && onPick && labels[ki] !== current) {
+        e.preventDefault(); hideTip(); onPick(labels[ki]);
+      }
+    })
     .style("cursor", onPick ? "pointer" : null)
     .on("click", (e) => {
       if (!onPick) return;
-      const [mx] = d3.pointer(e, svg);
-      const i = d3.minIndex(labels, (l) => Math.abs(x(l) - mx));
+      const i = nearest(e);
       if (labels[i] !== current) { hideTip(); onPick(labels[i]); }
     });
+}
+
+/** Converts amounts to dollars of the latest fiscal year with a published California CPI. */
+export function deflator(cpi) {
+  const vals = cpi?.california;
+  if (!vals || !Object.keys(vals).length) return null;
+  const base = Object.keys(vals).sort().at(-1);
+  return { base, factor: (fy) => (vals[fy] ? vals[base] / vals[fy] : null) };
+}
+
+/** A plain data table that mirrors a chart. columns: [{label, num}], rows: arrays of cell text. */
+export function chartTable(host, caption, columns, rows, { current } = {}) {
+  host.replaceChildren(el("div", { class: "table-wrap" }, el("table", { class: "data" },
+    el("caption", { class: "sr-only" }, caption),
+    el("thead", {}, el("tr", {}, columns.map((c) => el("th", { class: c.num ? "num" : null, scope: "col", text: c.label })))),
+    el("tbody", {}, rows.map((r) => el("tr", { class: r.key === current ? "self" : null },
+      r.cells.map((v, i) => el(i === 0 ? "th" : "td", { class: columns[i].num ? "num" : null, scope: i === 0 ? "row" : null, text: v }))))))));
+}
+
+/**
+ * Controls for an over-time panel: "As spent / Adjusted for inflation" and a table toggle.
+ * Returns the element; calls onChange({adjusted, table}) when either changes.
+ */
+export function trendTools({ adjusted, table, canAdjust = true }, onChange) {
+  const state = { adjusted, table };
+  const seg = el("div", { class: "seg small", role: "radiogroup", "aria-label": "Dollars" });
+  const opt = (label, value) => el("button", {
+    type: "button", role: "radio", "aria-checked": String(state.adjusted === value), disabled: !canAdjust && value,
+    onclick: () => { if (state.adjusted === value) return; state.adjusted = value; onChange({ ...state }); },
+  }, label);
+  seg.append(opt("As spent", false), opt("Adjusted for inflation", true));
+  const tbl = el("button", {
+    type: "button", class: "ghost small", "aria-pressed": String(state.table),
+    onclick: () => { state.table = !state.table; onChange({ ...state }); },
+  }, state.table ? "Hide table" : "Show as table");
+  return el("div", { class: "panel-tools" }, seg, tbl);
 }
 
 const truncateText = (t, n) => (t.length > n ? t.slice(0, n - 1).trimEnd() + "…" : t);

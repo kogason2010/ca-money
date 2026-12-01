@@ -54,6 +54,12 @@ for by in range(2016, 2026):
                   "through": doc["through"], "net": doc["totals"]["net"], "departments": n_dept, "periods": periods})
 years.sort(key=lambda y: -y["beginYear"])
 (out / "state" / "index.json").write_text(json.dumps({"schema": 1, "default": "2024-25", "years": years}))
+(out / "state" / "department-names.json").write_text(json.dumps({
+    "source": "synthetic", "url": "", "retrieved": "2026-11-30", "renamed": {"1001": "renamed"}, "keep": {},
+    "names": {f"{1000 + i}": f"Department of Example Services {i}" for i in range(0, 150, 3)}, "indexNames": {}}))
+# synthetic prices: about 3% a year, published through 2023-24
+(out / "cpi.json").write_text(json.dumps({"source": "synthetic", "base": "1982-84 = 100", "california": {
+    f"{by}-{(by + 1) % 100:02d}": round(250 * 1.03 ** (by - 2015), 3) for by in range(2010, 2024)}}))
 
 # ---------------------------------------------------------------- local
 (out / "local").mkdir(parents=True, exist_ok=True)

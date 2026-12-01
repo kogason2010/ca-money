@@ -3,7 +3,7 @@ import {
   $, el, svgEl, money, perRes, pct, count, dash, median, truncate,
   showTip, moveTip, hideTip, readHash, writeHash, loadJSON, cssVar,
 } from "./util.js";
-import { lineChart, downloadCSV } from "./charts.js";
+import { lineChart, downloadCSV, chartTable, trendTools, deflator } from "./charts.js";
 
 const DATA = "data/local/";
 const GEO = "data/geo/";
@@ -19,6 +19,8 @@ let doc = null;          // current year file
 let rows = [];           // entities with derived numbers
 let state = { kind: "cities", fy: null, e: null, s: "police", cmp: "county" };
 let mounted = false;
+let cpi = null;          // California CPI by fiscal year, optional
+let trendOpts = { adjusted: false, table: false };
 
 const groups = () => index[state.kind].groups;
 const groupLabel = (k) => (k === "total" ? "All services" : groups().find((g) => g.key === k)?.label || k);
@@ -397,8 +399,16 @@ async function renderTrend(sel) {
   const host = $("#trend-local");
   const token = ++trendToken;
   const svc = groupLabel(state.s);
+  const defl = deflator(cpi);
+  const adjusted = trendOpts.adjusted && !!defl;
+  $("#local-change").textContent = "";
   $("#trend-local-title").textContent = sel ? `${svc} per resident over time` : "Over time";
-  if (!sel) { host.replaceChildren(); $("#trend-local-sub").textContent = ""; return; }
+  $("#trend-local-tools").replaceChildren(sel ? trendTools({ adjusted, table: trendOpts.table, canAdjust: !!defl }, (o) => {
+    trendOpts = o;
+    writeState();
+    renderTrend(selected());
+  }) : "");
+  if (!sel) { host.replaceChildren(); $("#trend-local-table").replaceChildren(); $("#trend-local-sub").textContent = ""; return; }
   const kind = state.kind;
   if (!allLocal[kind]) host.replaceChildren(el("p", { class: "empty", text: "Loading other years…" }));
   let years;
@@ -408,29 +418,51 @@ async function renderTrend(sel) {
   }
   if (token !== trendToken || kind !== state.kind) return;
   const labels = index[kind].years.slice().reverse();
-  const mine = [], med = [], markers = {}, notes = {};
+  const mine = [], med = [], markers = {}, notes = {}, totals = [];
   let groupSizes = [];
   for (const fy of labels) {
     const { doc: d, rows: rs } = years.get(fy);
     const me = rs.find((r) => r.name === sel.name);
-    mine.push(me ? me.per[state.s] ?? null : null);
+    const f = adjusted ? defl.factor(fy) : 1;
+    const adj = (v) => (v == null || f == null ? null : v * f);
+    mine.push(adj(me ? me.per[state.s] ?? null : null));
+    totals.push(me ? me.per.total : null);
     const set = me ? peers(me, rs) : [];
     const rest = others(me, set);
     groupSizes.push(rest.length);
-    med.push(rest.length >= 2 ? median(rest.map((r) => r.per[state.s])) : null);
+    med.push(adj(rest.length >= 2 ? median(rest.map((r) => r.per[state.s])) : null));
     const fix = (d.corrections || []).find((c) => c.entity === sel.name);
     if (fix) { markers[fy] = "*"; notes[fy] = `Population corrected: the report lists ${count(fix.reportedPopulation)}, ${fix.swappedWith}'s population.`; }
     else if (!me) notes[fy] = `No report from ${placeName(sel)} this year.`;
+    if (adjusted && f == null && me) notes[fy] = [notes[fy], "No California consumer price index for this year yet."].filter(Boolean).join(" ");
   }
-  const series = [{ name: placeName(sel), short: sel.name, color: cssVar("--s1"), values: mine }];
+  // Change in day-to-day spending per resident from the previous year, for the headline.
+  const i = labels.indexOf(state.fy);
+  if (i > 0 && totals[i] != null && totals[i - 1] > 0) {
+    const c = cpi?.california || {};
+    const nominal = totals[i] / totals[i - 1] - 1;
+    const real = c[labels[i]] && c[labels[i - 1]] ? (totals[i] / c[labels[i]]) / (totals[i - 1] / c[labels[i - 1]]) - 1 : null;
+    const dir = (v) => `${(Math.abs(v) * 100).toFixed(1)}% ${v >= 0 ? "more" : "less"}`;
+    $("#local-change").textContent = `Per resident, that's ${dir(nominal)} than in ${dash(labels[i - 1])} (${perRes(totals[i - 1])})`
+      + (real != null ? `, or ${dir(real)} after inflation.` : ".");
+  }
+  const series = [{ name: placeName(sel), short: sel.name, color: cssVar("--s1"), values: mine, missing: adjusted ? "Not adjusted yet" : "No report" }];
   if (med.some((v) => v != null)) {
     series.push({ name: `Median for ${compareText()}`, short: "Median", color: cssVar("--ink-2"), dashed: true, values: med });
   }
   lineChart(host, labels, series, { markers, notes, current: state.fy, onPick: (fy) => set_({ fy }) });
+  if (trendOpts.table) {
+    const unit = adjusted ? ` (${dash(defl.base)} dollars)` : "";
+    chartTable($("#trend-local-table"), `${svc} per resident over time`,
+      [{ label: "Fiscal year" }, { label: `${sel.name}${unit}`, num: true }, ...(series[1] ? [{ label: `Median${unit}`, num: true }] : []), { label: "Note" }],
+      labels.map((fy, k) => ({ key: fy, cells: [dash(fy) + (markers[fy] || ""), perRes(mine[k]), ...(series[1] ? [perRes(med[k])] : []), notes[fy] || ""] })).reverse(),
+      { current: state.fy });
+  } else $("#trend-local-table").replaceChildren();
   const lo = d3.min(groupSizes.filter((n) => n > 0)), hi = d3.max(groupSizes);
   $("#trend-local-sub").textContent = `${placeName(sel)} each year, against the median for ${compareText()} that year`
     + (lo && hi && lo !== hi && state.cmp !== "all" ? ` (${lo} to ${hi} places, as reports came in)` : "")
-    + ". Dollars of the day, not adjusted for inflation. Click a year to show it."
+    + (adjusted ? `. In ${dash(defl.base)} dollars, using the California consumer price index.` : ". As spent, not adjusted for inflation.")
+    + " Click a year to show it."
     + (Object.keys(markers).length ? " * Population corrected that year." : "");
 }
 
@@ -525,7 +557,11 @@ function render() {
   renderLines(sel);
   renderTrend(sel);
   renderSource();
-  writeHash({ view: "local", kind: state.kind, fy: state.fy, e: state.e, s: state.s, cmp: state.cmp });
+  writeState();
+}
+
+function writeState() {
+  writeHash({ view: "local", kind: state.kind, fy: state.fy, e: state.e, s: state.s, cmp: state.cmp, adj: trendOpts.adjusted ? "1" : null });
 }
 
 async function load() {
@@ -554,7 +590,7 @@ export async function showLocal() {
   if (!mounted) {
     mounted = true;
     try {
-      [index] = await Promise.all([loadJSON(DATA + "index.json"), loadGeo()]);
+      [index, , cpi] = await Promise.all([loadJSON(DATA + "index.json"), loadGeo(), loadJSON("data/cpi.json").catch(() => null)]);
     } catch (e) {
       $("#local-headline").textContent = "City and county data is not available yet.";
       $("#local-sub").textContent = "The monthly update job has not finished its first run. Check back after it completes.";
@@ -579,6 +615,7 @@ export async function showLocal() {
   }
   if (!index) return;
   const kind = h.kind === "counties" ? "counties" : "cities";
+  trendOpts.adjusted = h.adj === "1" && !!cpi;
   state = {
     kind, fy: h.fy || null, e: h.e || null,
     s: h.s || "total", cmp: h.cmp || COMPARE[kind][0][0],

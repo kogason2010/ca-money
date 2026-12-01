@@ -3,6 +3,7 @@ import {
   $, el, svgEl, money, perRes, pct, count, dash, median, truncate,
   showTip, moveTip, hideTip, readHash, writeHash, loadJSON, cssVar,
 } from "./util.js";
+import { lineChart, downloadCSV } from "./charts.js";
 
 const DATA = "data/local/";
 const GEO = "data/geo/";
@@ -54,9 +55,9 @@ async function loadGeo() {
 
 function selected() { return rows.find((r) => r.name === state.e) || null; }
 
-function peers(sel) {
+function peers(sel, list = rows) {
   if (!sel) return [];
-  const others = rows.filter((r) => r.per.total != null);
+  const others = list.filter((r) => r.per.total != null);
   if (state.kind === "cities") {
     if (state.cmp === "county") return others.filter((r) => r.county === sel.county);
     if (state.cmp === "near") {
@@ -379,6 +380,96 @@ function renderLines(sel) {
   host.append(el("div", { class: "table-wrap" }, table));
 }
 
+// ---------------------------------------------------------------- over time
+const allLocal = {};
+function loadAllLocal(kind) {
+  if (!allLocal[kind]) {
+    allLocal[kind] = Promise.all(index[kind].years.map((fy) => loadJSON(`${DATA}${kind}-${fy}.json`)
+      .then((d) => [fy, { doc: d, rows: deriveRows(d) }])))
+      .then((pairs) => new Map(pairs))
+      .catch((e) => { delete allLocal[kind]; throw e; });
+  }
+  return allLocal[kind];
+}
+
+let trendToken = 0;
+async function renderTrend(sel) {
+  const host = $("#trend-local");
+  const token = ++trendToken;
+  const svc = groupLabel(state.s);
+  $("#trend-local-title").textContent = sel ? `${svc} per resident over time` : "Over time";
+  if (!sel) { host.replaceChildren(); $("#trend-local-sub").textContent = ""; return; }
+  const kind = state.kind;
+  if (!allLocal[kind]) host.replaceChildren(el("p", { class: "empty", text: "Loading other years…" }));
+  let years;
+  try { years = await loadAllLocal(kind); } catch (e) {
+    if (token === trendToken) host.replaceChildren(el("p", { class: "empty", text: "Other years couldn't be loaded. Reload the page to try again." }));
+    return;
+  }
+  if (token !== trendToken || kind !== state.kind) return;
+  const labels = index[kind].years.slice().reverse();
+  const mine = [], med = [], markers = {}, notes = {};
+  let groupSizes = [];
+  for (const fy of labels) {
+    const { doc: d, rows: rs } = years.get(fy);
+    const me = rs.find((r) => r.name === sel.name);
+    mine.push(me ? me.per[state.s] ?? null : null);
+    const set = me ? peers(me, rs) : [];
+    const rest = others(me, set);
+    groupSizes.push(rest.length);
+    med.push(rest.length >= 2 ? median(rest.map((r) => r.per[state.s])) : null);
+    const fix = (d.corrections || []).find((c) => c.entity === sel.name);
+    if (fix) { markers[fy] = "*"; notes[fy] = `Population corrected: the report lists ${count(fix.reportedPopulation)}, ${fix.swappedWith}'s population.`; }
+    else if (!me) notes[fy] = `No report from ${placeName(sel)} this year.`;
+  }
+  const series = [{ name: placeName(sel), short: sel.name, color: cssVar("--s1"), values: mine }];
+  if (med.some((v) => v != null)) {
+    series.push({ name: `Median for ${compareText()}`, short: "Median", color: cssVar("--ink-2"), dashed: true, values: med });
+  }
+  lineChart(host, labels, series, { markers, notes, current: state.fy, onPick: (fy) => set_({ fy }) });
+  const lo = d3.min(groupSizes.filter((n) => n > 0)), hi = d3.max(groupSizes);
+  $("#trend-local-sub").textContent = `${placeName(sel)} each year, against the median for ${compareText()} that year`
+    + (lo && hi && lo !== hi && state.cmp !== "all" ? ` (${lo} to ${hi} places, as reports came in)` : "")
+    + ". Dollars of the day, not adjusted for inflation. Click a year to show it."
+    + (Object.keys(markers).length ? " * Population corrected that year." : "");
+}
+
+/** The comparison choice in words, without counts (they vary by year). */
+function compareText() {
+  const sel = selected();
+  if (state.kind === "cities") {
+    if (state.cmp === "county") return `other cities in ${sel?.county} County`;
+    if (state.cmp === "near") return "the nearest cities";
+    return "cities closest in population";
+  }
+  if (state.cmp === "neighbors") return "neighboring counties";
+  if (state.cmp === "all") return "all other counties";
+  return "counties closest in population";
+}
+
+// ---------------------------------------------------------------- download
+function downloadYear() {
+  const gs = groups();
+  const header = ["fiscal_year", state.kind === "cities" ? "city" : "county"];
+  if (state.kind === "cities") header.push("county");
+  header.push("population", "population_note", "current_expenditures", "current_per_resident");
+  for (const g of gs) header.push(`${g.key}`, `${g.key}_per_resident`);
+  header.push("capital_outlay", "debt_service");
+  const fixes = new Map((doc.corrections || []).map((c) => [c.entity, c]));
+  const dollars = (v) => (v == null ? "" : (Math.round(v * 100) / 100).toFixed(2));
+  const out = rows.slice().sort((a, b) => a.name.localeCompare(b.name)).map((r) => {
+    const fix = fixes.get(r.name);
+    const line = [doc.fiscalYear, r.name];
+    if (state.kind === "cities") line.push(r.county);
+    line.push(r.pop, fix ? `corrected: report lists ${fix.reportedPopulation} (${fix.swappedWith})` : "",
+      dollars(r.total), dollars(r.per.total));
+    for (const g of gs) line.push(dollars(r.values[g.key] ?? 0), dollars(r.per[g.key]));
+    line.push(dollars(r.capital || 0), dollars(r.debt || 0));
+    return line;
+  });
+  downloadCSV(`california-${state.kind}-${doc.fiscalYear}.csv`, [header, ...out]);
+}
+
 function renderChips() {
   let chips = $("#service-chips");
   if (!chips) {
@@ -412,8 +503,14 @@ function renderSource() {
   }
   const src = index[state.kind].source || {};
   const updated = src.updatedAt ? new Date(src.updatedAt + "T12:00:00").toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" }) : null;
-  const check = (index[state.kind].checks || []).find((c) => c.entities && c.matched === c.entities);
-  const checkText = check ? ` Check: the report lines add up to the State Controller's published total expenditures for all ${check.entities} ${state.kind} in ${dash(check.fiscalYear)}.` : "";
+  const checks = (index[state.kind].checks || []).filter((c) => c.entities);
+  const passed = checks.filter((c) => c.matched === c.entities);
+  const failed = checks.filter((c) => c.matched !== c.entities);
+  let checkText = "";
+  if (passed.length) checkText += ` Check: the report lines add up to the State Controller's separately published totals for all ${passed[0].entities} ${state.kind} in ${passed.map((c) => dash(c.fiscalYear)).join(" and ")}.`;
+  for (const c of failed) checkText += ` Check: ${c.matched} of ${c.entities} ${state.kind} match the published totals in ${dash(c.fiscalYear)}${c.mismatched?.length ? ` (not: ${c.mismatched.slice(0, 5).map((m) => (Array.isArray(m) ? m[0] : m.entity || m)).join(", ")}${c.mismatched.length > 5 ? "…" : ""})` : ""}.`;
+  const fixes = new Set((index[state.kind].corrections || []).map((c) => `${c.entity}|${c.fiscalYear}`)).size;
+  if (fixes) checkText += ` ${fixes} population figure${fixes === 1 ? " was" : "s were"} corrected (see About these numbers).`;
   note.textContent = `Source: ${src.name || "State Controller's Office"} (${src.publisher || "By the Numbers"})${updated ? `, dataset updated ${updated}` : ""}. Figures are as each government reported them.${checkText}`;
 }
 
@@ -426,6 +523,7 @@ function render() {
   renderMap(sel, set);
   renderRank(sel, set);
   renderLines(sel);
+  renderTrend(sel);
   renderSource();
   writeHash({ view: "local", kind: state.kind, fy: state.fy, e: state.e, s: state.s, cmp: state.cmp });
 }
@@ -474,6 +572,7 @@ export async function showLocal() {
     input.addEventListener("keydown", (e) => { if (e.key === "Enter") pick(); });
     $("#local-year").addEventListener("change", (e) => set_({ fy: e.target.value }));
     $("#compare-set").addEventListener("change", (e) => set_({ cmp: e.target.value }));
+    $("#local-csv").addEventListener("click", downloadYear);
     let t;
     window.addEventListener("resize", () => { clearTimeout(t); t = setTimeout(() => { if (!$("#local-view").hidden && doc) render(); }, 150); });
     window.addEventListener("themechange", () => { if (!$("#local-view").hidden && doc) render(); });

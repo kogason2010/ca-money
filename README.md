@@ -4,14 +4,15 @@
 
 An interactive look at public spending in California, built from official open data and refreshed automatically every month.
 
-- **State spending.** A Sankey diagram follows state money from fund groups (General Fund, special funds, federal funds…) to agencies and departments. Click any band to zoom in: an agency shows its departments and what they spent the money on, and a department shows its funding and spending types. Every view can be shown as a table, and every zoom level has its own shareable link.
-- **Cities and counties.** Pick a city or county to see its day-to-day spending per resident on police, fire, streets, parks, libraries and other services. You can compare it with the same county, the nearest cities, or places of similar size, on a map and in ranked charts.
+- **State spending.** A Sankey diagram follows state money from fund groups (General Fund, special funds, federal funds…) to agencies and departments. Click any band to zoom in: an agency shows its departments and what they spent the money on, and a department shows its funding and spending types. Every view can be shown as a table, and every zoom level has its own shareable link. A column chart under the diagram shows the same fund, agency or department in every fiscal year, and any year can be downloaded as a CSV file.
+- **Cities and counties.** Pick a city or county to see its day-to-day spending per resident on police, fire, streets, parks, libraries and other services. You can compare it with the same county, the nearest cities, or places of similar size, on a map and in ranked charts, and follow it against its comparison group year by year. Every year can be downloaded as a CSV file.
 
 ## Data sources
 
 | What | Source | Published by |
 | --- | --- | --- |
 | State expenditures | [Open FI$Cal monthly spending transaction files](https://open.fiscal.ca.gov/download-expenditures.html) | California Department of FI$Cal |
+| Full department names | [eBudget department index](https://ebudget.ca.gov/budget/e/2026-27/DepartmentIndex) | California Department of Finance |
 | City spending | [City Financial Transactions Report, Expenditures](https://bythenumbers.sco.ca.gov/) (dataset `ju3w-4gxp`) | California State Controller's Office |
 | County spending | [County Financial Transactions Report, Expenditures](https://bythenumbers.sco.ca.gov/) (dataset `uctr-c2j8`) | California State Controller's Office |
 | City locations | City boundary layer (centroids) | California Department of Tax and Fee Administration |
@@ -26,6 +27,8 @@ An interactive look at public spending in California, built from official open d
   - **Exact sums.** Amounts are added exactly and stored in cents.
   - **Reconciliation.** These totals were checked against Open FI$Cal's own report (see "Reconciliation" below).
 - **State amounts are net.** Refunds, reversals and negative entries such as internal cost recovery reduce the totals, and labels show net amounts. The Sankey can't draw a negative band, so where a fund's net amount for a department is negative it's left out of the drawing, and the amount left out is shown under the chart. In agency and department views, spending types with a net negative amount appear as a grey "Negative entries" band flowing in, drawn at their exact total.
+- **Department names.** Open FI$Cal cuts names to 30 characters ("State Dept Hlth Care Services"). [`scripts/department_names.py`](scripts/department_names.py) takes full names from the Department of Finance's eBudget department index, matched on the same four-digit business-unit code, and writes them in reading order ("State Department of Health Care Services"). 149 of the 188 Open FI$Cal business units match. The rest (mostly individual CSU campuses, the state special schools and joint-powers building authorities, which the index doesn't list separately) keep the Open FI$Cal name. Departments renamed recently (`RENAMED`) keep their Open FI$Cal name so older years aren't labeled with a name they didn't have, and a few better known by their short name (`KEEP`, such as First 5 California) keep it too. Tooltips show the other name, and the CSV download has both.
+- **Over time.** The fiscal-year charts add up the same transactions for each year, in dollars of the day (not adjusted for inflation). Years that aren't complete, or that have under 75% as many departments as the latest complete year, are drawn lighter. On the city and county page, the comparison group is worked out again for each year from the places that reported that year.
 - **Spending types** are the state's account categories (`account_type_1`). Their descriptions on the site are based on the [State Administrative Manual, section 7670](https://www.dgs.ca.gov/Resources/SAM/TOC/7600/7670).
 - **City and county amounts.**
   - **What's counted.** These are governmental-fund current expenditures, meaning day-to-day services. City-run enterprises (water, electric, airports, hospitals…) are left out, and capital outlay and debt service are reported separately.
@@ -42,7 +45,7 @@ An interactive look at public spending in California, built from official open d
 
 1. **plan.** Runs the offline tests. It then finds every Open FI$Cal monthly file, checking the published list and probing the file names, and compares each file's date and size with the last run. If nothing changed, the state step is skipped. If anything changed, every file is read again, because a file can hold other years' transactions. Choose *full rebuild* on a manual run to force a read.
 2. **state.** One job per file-year streams that year's monthly CSV files (up to ~1 GB each) and adds them up by each transaction's own fiscal year, fund group, department and spending type.
-3. **publish.** Merges the partial results. If any file-year failed, it keeps the previous state data rather than publish a partial total. It writes `data/state/fy*.json`, refreshes city and county data from the State Controller's API (server-side sums, last 10 years) and commits any changes.
+3. **publish.** Merges the partial results. If any file-year failed, it keeps the previous state data rather than publish a partial total. It writes `data/state/fy*.json`, refreshes city and county data from the State Controller's API (server-side sums, last 10 years), refreshes the department names (optional; the saved file is kept if eBudget can't be reached) and commits any changes.
 
 Everything is plain Python standard library. There are no dependencies to install.
 
@@ -84,8 +87,8 @@ vendor/, fonts/             D3, d3-sankey, topojson-client, Public Sans
 data/state/                 one summary per fiscal year + index.json
 data/local/                 cities-YYYY-YY.json, counties-YYYY-YY.json + index.json
 data/geo/                   California counties (TopoJSON) and city points
-scripts/                    state_pipeline.py, local_pipeline.py
-tests/                      offline tests, synthetic data generator, screenshot scripts
+scripts/                    state_pipeline.py, local_pipeline.py, department_names.py
+tests/                      offline tests, synthetic data generator, browser checks and screenshot scripts
 ```
 
 ## Running locally
@@ -93,6 +96,7 @@ tests/                      offline tests, synthetic data generator, screenshot 
 ```sh
 python -m http.server 8000          # then open http://localhost:8000
 python -m unittest discover tests   # pipeline tests (no network)
+python tests/features.py http://localhost:8000/   # browser checks (needs Playwright)
 
 # refresh data yourself (needs internet)
 python scripts/local_pipeline.py all

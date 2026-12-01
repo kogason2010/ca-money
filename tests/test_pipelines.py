@@ -6,6 +6,7 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
+import department_names as dn  # noqa: E402
 import local_pipeline as lp  # noqa: E402
 import state_pipeline as sp  # noqa: E402
 
@@ -178,6 +179,38 @@ class LocalPipelineTests(unittest.TestCase):
         self.assertEqual(next(e for e in docs["2017-18"]["entities"] if e[0] == "Paradise")[2], 26572)
         self.assertEqual(next(e for e in docs["2017-18"]["entities"] if e[0] == "Vernon")[2], 207)
         self.assertEqual(len(docs["2020-21"]["corrections"]), 2)
+
+class DepartmentNameTests(unittest.TestCase):
+    def test_reading_order(self):
+        self.assertEqual(dn.reading_order("Aging, California Department of"), "California Department of Aging")
+        self.assertEqual(dn.reading_order("Health Care Services, State Department of"), "State Department of Health Care Services")
+        self.assertEqual(dn.reading_order("California Highway Patrol, Department of the"), "Department of the California Highway Patrol")
+        self.assertEqual(dn.reading_order("Governors of the California Community Colleges, Board of"),
+                         "Board of Governors of the California Community Colleges")
+        self.assertEqual(dn.reading_order("Pilot Commissioners for the Bays of San Francisco, San Pablo, and Suisun, Board of"),
+                         "Board of Pilot Commissioners for the Bays of San Francisco, San Pablo, and Suisun")
+        self.assertEqual(dn.reading_order("State-Local Realignment, 1991"), "State-Local Realignment, 1991")
+        self.assertEqual(dn.reading_order("Judicial Branch"), "Judicial Branch")
+
+    def test_build_keeps_four_digit_codes(self):
+        doc = dn.build([{"orgCd": "4260", "webIndexName": "Health Care Services, State Department of"},
+                        {"orgCd": "", "webIndexName": "x"}], "2026-27")
+        self.assertEqual(doc["names"], {"4260": "State Department of Health Care Services"})
+        self.assertIn("0650", doc["renamed"])
+        self.assertIn("4250", doc["keep"])
+        self.assertFalse(set(doc["renamed"]) & set(doc["keep"]))
+
+    def test_unchanged_ignores_retrieval_date(self):
+        import tempfile
+        doc = dn.build([{"orgCd": "4260", "webIndexName": "Health Care Services, State Department of"}], "2026-27")
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "names.json"
+            self.assertFalse(dn.unchanged(doc, path))
+            path.write_text(json.dumps({**doc, "retrieved": "2000-01-01"}))
+            self.assertTrue(dn.unchanged(doc, path))
+            path.write_text(json.dumps({**doc, "names": {}}))
+            self.assertFalse(dn.unchanged(doc, path))
+
 
 if __name__ == "__main__":
     unittest.main()

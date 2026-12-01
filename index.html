@@ -44,6 +44,7 @@
         </label>
         <nav class="crumbs" id="state-crumbs" aria-label="Zoom level"></nav>
         <button type="button" class="ghost" id="state-table-toggle" aria-pressed="false">Show as table</button>
+        <button type="button" class="ghost" id="state-csv">Download year (CSV)</button>
       </div>
 
       <p class="notice" id="state-notice" hidden></p>
@@ -55,6 +56,12 @@
         </div>
         <p class="hint">Click or press Enter on a fund, agency or department to zoom in. Hover for amounts.</p>
         <div class="table-wrap" id="state-table" hidden></div>
+      </div>
+
+      <div class="panel trend" id="state-trend">
+        <h2 id="trend-title">State spending by fiscal year</h2>
+        <p class="panel-sub" id="trend-sub"></p>
+        <div id="trend-chart"></div>
       </div>
 
       <div class="below" id="state-below"></div>
@@ -69,7 +76,10 @@
           <li>Every monthly file Open FI$Cal has posted is read, including recent ones that are not yet on its download list. Each transaction is counted in the fiscal year recorded on it, and amounts are added up to the cent. Checked in November 2026, the totals match Open FI$Cal's own Spending Annual Summary to the dollar for five of eleven years. In the other six, that report places a few year-end entries in a neighboring year based on their accounting date, so the year totals differ by $56,000 to $14 million, less than 0.1% of the year.</li>
           <li>Amounts are net: refunds, reversals and negative entries such as internal cost recovery reduce the totals, and labels show these net amounts. A chart can't draw a negative band, so a fund's net-negative amount for a department is left out of the drawing (the total left out is listed under the chart), and in agency and department views negative spending types are drawn as a "Negative entries" band flowing in.</li>
           <li>Spending types are the state's account categories. Hover over one for its definition, based on the State Administrative Manual (section 7670).</li>
-          <li>Names of funds, agencies and departments are shown as Open FI$Cal abbreviates them, with a few abbreviations spelled out.</li>
+          <li>Open FI$Cal shortens names to 30 characters. Department names are shown in full from the Department of Finance's department index, matched by the four-digit business-unit code; hover over a department to see the Open FI$Cal name. Chart labels drop a leading "Department of" to save space. Departments without a match (such as individual CSU campuses), departments renamed recently (such as the Office of Planning and Research, now the Governor's Office of Land Use and Climate Innovation) and a few better known by their short name keep the Open FI$Cal name. Fund and agency names are shown as Open FI$Cal writes them, with a few abbreviations spelled out.</li>
+          <li>The chart by fiscal year adds up the same transactions for each year. Amounts are in dollars of the day, not adjusted for inflation, and years with far fewer departments in Open FI$Cal, or that aren't finished, are drawn lighter.</li>
+          <li>"Download year (CSV)" saves every flow for the selected year, to the cent: fund group, agency, business unit, both department names, spending type and net amount. Adding up the amount column gives the year's total.</li>
+          <li id="state-checks"></li>
         </ul>
       </details>
     </section>
@@ -99,6 +109,7 @@
           <span>Compare with</span>
           <select id="compare-set"></select>
         </label>
+        <button type="button" class="ghost" id="local-csv">Download year (CSV)</button>
       </div>
 
       <div class="local-grid">
@@ -112,6 +123,11 @@
           <p class="panel-sub" id="map-sub"></p>
           <div id="map-chart"></div>
           <div class="ramp" id="map-legend"></div>
+        </div>
+        <div class="panel trend-local">
+          <h2 id="trend-local-title">Over time</h2>
+          <p class="panel-sub" id="trend-local-sub"></p>
+          <div id="trend-local"></div>
         </div>
         <div class="panel rank">
           <h2 id="rank-title">Compared with neighbors</h2>
@@ -135,6 +151,8 @@
           <li>One correction: in the State Controller's reports for 2017–18 and 2020–21 through 2023–24, Mountain View and Mt. Shasta have each other's populations (about 3,200 and 83,000), which would put Mountain View near $70,000 per resident. The State Controller's own per-capita figures carry the same swap. This site swaps the two populations back for those years and says so on both cities' pages.</li>
           <li>Each service area adds up specific report lines; "What's in each total" lists them for the selected place.</li>
           <li>Only years that use the State Controller's current report layout are shown; earlier reports group spending differently and are left out rather than compared unevenly.</li>
+          <li>The chart over time compares the selected place with the median of its comparison group in each year. The group is worked out again for each year from the places that reported that year, so it can change slightly. Amounts are in dollars of the day, not adjusted for inflation.</li>
+          <li>"Download year (CSV)" saves every city or county for the selected year: population, day-to-day spending in each service area in total and per resident, capital outlay and debt service.</li>
         </ul>
       </details>
     </section>

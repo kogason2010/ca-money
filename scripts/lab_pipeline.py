@@ -314,7 +314,9 @@ def cmd_build(args):
         "source": {"name": "Open FI$Cal monthly vendor transaction files", "url": SOURCE_PAGE,
                    "filesUpdated": max(f["lastModified"] for f in files)},
         "segments": lc.SEGMENTS,
-        "companyInfo": {c: {k: v for k, v in info.items() if k != "patterns"} for c, info in lc.COMPANIES.items()},
+        # only companies with payments in some year (the list in lab_companies.py is longer)
+        "companyInfo": {c: {k: v for k, v in info.items() if k != "patterns"} for c, info in lc.COMPANIES.items()
+                        if any(c == k[1] for b in years.values() for k in b["flows"])},
         "purchaseTypes": [list(t) for t in PURCHASE_TYPES],
         "stats": counts,
         "sourceFiles": {f["file"]: [f["lastModified"], f["size"]] for f in files},

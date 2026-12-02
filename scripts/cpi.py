@@ -11,15 +11,15 @@ Only the Python standard library is used. Failures leave the old file alone.
 """
 from __future__ import annotations
 
-import io
 import json
 import re
 import sys
 import urllib.request
-import zipfile
 from datetime import datetime, timezone
 from pathlib import Path
-from xml.etree import ElementTree as ET
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import xlsx  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "data" / "cpi.json"
@@ -27,48 +27,13 @@ URL = "https://dof.ca.gov/media/docs/forecasting/economics/economic-indicators/i
 PAGE = "https://dof.ca.gov/Forecasting/Economics/economic-indicators/inflation/"
 USER_AGENT = "ca-money-pipeline (+https://github.com/kogason2010/ca-money)"
 FIRST_YEAR = 2010
-NS = {"m": "http://schemas.openxmlformats.org/spreadsheetml/2006/main"}
 
 
 def read_sheet(data: bytes) -> list[list[str]]:
-    """The first worksheet as rows of strings (shared strings resolved)."""
-    z = zipfile.ZipFile(io.BytesIO(data))
-    strings = []
-    if "xl/sharedStrings.xml" in z.namelist():
-        for si in ET.fromstring(z.read("xl/sharedStrings.xml")).findall("m:si", NS):
-            strings.append("".join(t.text or "" for t in si.iter(f"{{{NS['m']}}}t")))
-    rows = []
-    for row in ET.fromstring(z.read("xl/worksheets/sheet1.xml")).iter(f"{{{NS['m']}}}row"):
-        cells = {}
-        for c in row.findall("m:c", NS):
-            col = re.match(r"[A-Z]+", c.get("r")).group(0)
-            v = c.find("m:v", NS)
-            val = v.text if v is not None else ""
-            if c.get("t") == "s" and val:
-                val = strings[int(val)]
-            elif c.get("t") == "inlineStr":
-                val = "".join(t.text or "" for t in c.iter(f"{{{NS['m']}}}t"))
-            cells[col] = val
-        if cells:
-            width = max(col_index(k) for k in cells) + 1
-            rows.append([cells.get(col_name(i), "") for i in range(width)])
-    return rows
+    return xlsx.read_sheet(data, 0)
 
 
-def col_index(name: str) -> int:
-    n = 0
-    for ch in name:
-        n = n * 26 + ord(ch) - 64
-    return n - 1
-
-
-def col_name(i: int) -> str:
-    s = ""
-    i += 1
-    while i:
-        i, r = divmod(i - 1, 26)
-        s = chr(65 + r) + s
-    return s
+col_index, col_name = xlsx.col_index, xlsx.col_name
 
 
 def parse(rows: list[list[str]]) -> dict:

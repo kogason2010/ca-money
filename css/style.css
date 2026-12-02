@@ -90,6 +90,7 @@ a:hover { text-decoration-thickness: 2px; }
 }
 .tabs a:hover { background: var(--accent-wash); color: var(--ink); }
 .tabs a[aria-current="page"] { background: var(--ink); color: var(--page); }
+.tabs .short { display: none; }
 .theme-toggle {
   margin-left: auto; border: 1px solid var(--hair); background: transparent; color: var(--ink-2);
   width: 36px; height: 36px; border-radius: 999px; display: grid; place-items: center; cursor: pointer;
@@ -275,11 +276,18 @@ table.data tr.self td, table.data tr.self th { font-weight: 700; background: var
 .lab-grid {
   display: grid; gap: 18px; align-items: start;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  grid-template-areas: "main main" "types depts" "detail detail" "trend trend";
+  grid-template-areas: "main main" "types depts" "detail detail" "trend trend" "years years";
 }
 .lab-main { grid-area: main; } .lab-types { grid-area: types; } .lab-depts { grid-area: depts; }
 .lab-detail { grid-area: detail; } .lab-trend { grid-area: trend; }
-.lab-grid:has(.lab-depts[hidden]) { grid-template-areas: "main main" "types detail" "trend trend"; }
+.lab-grid:has(.lab-depts[hidden]) { grid-template-areas: "main main" "types detail" "trend trend" "years years"; }
+.lab-years { grid-area: years; }
+.years-table th, .years-table td { padding: 6px 8px; font-size: 13px; }
+.years-table thead th.cur { color: var(--ink); }
+.years-table thead th.faint { opacity: 0.6; }
+.years-table td.bar-cell { background: linear-gradient(to right, color-mix(in srgb, var(--s1) 24%, transparent) var(--w), transparent var(--w)); }
+.years-table td.bar-cell.cur { box-shadow: inset 0 0 0 1px var(--hair); font-weight: 650; }
+.years-table tbody th { font-weight: 550; white-space: nowrap; }
 .lab-detail h3 { font-size: 1rem; margin: 14px 0 0; }
 #lab-csv { margin-left: auto; }
 
@@ -306,12 +314,14 @@ table.data tr.self td, table.data tr.self th { font-weight: 700; background: var
 /* ------------------------------------------------------------ responsive */
 @media (max-width: 900px) {
   .local-grid { grid-template-columns: minmax(0, 1fr); grid-template-areas: "profile" "map" "trend" "rank" "lines"; }
-  .lab-grid, .lab-grid:has(.lab-depts[hidden]) { grid-template-columns: minmax(0, 1fr); grid-template-areas: "main" "types" "depts" "detail" "trend"; }
+  .lab-grid, .lab-grid:has(.lab-depts[hidden]) { grid-template-columns: minmax(0, 1fr); grid-template-areas: "main" "types" "depts" "detail" "trend" "years"; }
 }
 @media (max-width: 640px) {
   .topbar { flex-wrap: wrap; gap: 10px 16px; padding: 14px 16px 0; }
   .tabs { order: 3; width: 100%; }
   .tabs a { flex: 1; text-align: center; }
+  .tabs .long { display: none; }
+  .tabs .short { display: inline; }
   main { padding: 0 16px; }
   .lede { padding: 26px 0 16px; }
   .lede .sub { font-size: 1.02rem; }

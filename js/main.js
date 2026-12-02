@@ -1,5 +1,5 @@
 // Routing between the views, theme toggle.
-import { readHash } from "./util.js";
+import { readHash, loadJSON } from "./util.js";
 import { showState } from "./state-view.js";
 import { showLocal } from "./local-view.js";
 import { showLab } from "./lab-view.js";
@@ -16,6 +16,7 @@ async function route() {
   document.title = view === "local" ? "City and county spending per resident · Where California's money goes"
     : view === "lab" ? "Analytical chemistry purchases · Where California's money goes"
       : "Where California's money goes";
+  updateFooter(view);
   try {
     if (view === "local") await showLocal();
     else if (view === "lab") await showLab();
@@ -26,6 +27,18 @@ async function route() {
     if (h) h.textContent = "Something went wrong loading this data.";
     const sub = document.querySelector(`#${view}-view .sub`);
     if (sub) sub.textContent = `${err.message}. Try reloading the page.`;
+  }
+}
+
+// Footer: when this view's data was last processed.
+async function updateFooter(view) {
+  const foot = document.getElementById("foot-updated");
+  try {
+    const idx = await loadJSON(`data/${view}/index.json`);
+    const when = new Date(idx.generatedAt).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" });
+    foot.textContent = `This page's data was last processed on ${when}.`;
+  } catch (e) {
+    foot.textContent = "";
   }
 }
 

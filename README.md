@@ -47,7 +47,7 @@ An interactive look at public spending in California, built from official open d
   - **Comparison medians** leave out the place being compared.
   - **Years shown.** Only years that use the Controller's current report layout are shown (cities from 2017-18, counties from 2016-17).
   - **San Francisco** is a combined city and county that reports as a city, so its city figures include county services.
-  - **Population errors.** One known population error in the source (a Mountain View / Mt. Shasta swap) is corrected, as described under "City and county checks".
+  - **Population errors.** Two population swaps in the source are corrected: Mountain View / Mt. Shasta and Imperial / Imperial Beach. Every population is also checked against the Department of Finance's official estimates. Both are described under "City and county checks".
 - **Service areas** group the Controller's report lines under the Controller's own section names. The mapping is defined in [`scripts/local_pipeline.py`](scripts/local_pipeline.py) (`CITY_GROUPS`, `COUNTY_GROUPS`), and the site lists the lines behind each total for the selected place.
 
 ## How it updates
@@ -87,8 +87,23 @@ On 26 November 2026, `data/state/` was compared with the *Spending Annual Summar
 
 - **Report lines add up.** For every city (482, in 2023-24 and 2019-20) and every county (57, in 2023-24), the sum of all report lines equals the State Controller's published *total expenditures* exactly. So the data has no subtotal rows that would double-count. Each data run repeats this check for the three most recent years the Controller has published, and the result is stored in `data/local/index.json` (`checks`).
 - **Population correction.** The State Controller's reports swap Mountain View's and Mt. Shasta's populations in 2017-18 and 2020-21 through 2023-24 (about 3,200 vs 83,000). On those figures Mountain View would show roughly $70,000 per resident; the Controller's own per-capita dataset carries the same error. The pipeline undoes a swap only when two places' per-resident spending is implausible in opposite directions (over 10x and under 1/10 of the statewide median), exchanging the populations makes both plausible, and each corrected population matches that place's figure in an unaffected year. Corrections are listed in each year's file and on the city's page.
+- **Check against the Department of Finance.** [`scripts/population_check.py`](scripts/population_check.py) compares every population with the Department of Finance's [E-4 estimates](https://dof.ca.gov/forecasting/demographics/estimates/) (cached in `data/local/dof-population.json`).
+  - **Alignment.** It uses January 1 of the year the fiscal year ends, the closest match. From 2020-21 on, 98% of cities and nearly all counties are within 3%.
+  - **Swaps.** It undoes swaps the plausibility rule can't see. Two places are swapped back when each is more than 10% off its own estimate and within 3% of the other's.
+  - **Imperial and Imperial Beach.** This found a second swap: Imperial and Imperial Beach (about 20,000 and 26,000) in 2018-19, 2020-21 and 2022-23. The Controller's per-capita dataset shows it too: Imperial's population alternates 19,372 → 27,448 → 19,907 → 26,448 → 21,513 → 25,864 → 22,141 for 2017-18 to 2023-24.
+  - **Other large differences.** Places more than 10% from the estimate (from 2020-21 on; for example Paradise and, in 2023-24, Oroville) get a note on their page rather than a change.
+  - **Years before 2020-21.** These aren't flagged. The Department of Finance has revised them to the 2020 Census, and only 54-59% of cities are within 3% of the revised figures.
 
 City figures were spot-checked against direct queries of the State Controller's API. For example, Pasadena's 2024-25 police spending is $112,027,030 for 140,631 residents, or $797 per resident.
+
+## Checks on pull requests
+
+[`.github/workflows/checks.yml`](.github/workflows/checks.yml) runs on every pull request. It never commits. It runs:
+
+- the pipeline tests;
+- the browser checks in `tests/features.py`, against the real data and against synthetic data;
+- the click-through script;
+- screenshots at desktop and phone sizes, uploaded as an artifact.
 
 ## Repository layout
 
@@ -96,11 +111,11 @@ City figures were spot-checked against direct queries of the State Controller's 
 index.html, css/, js/       the site (vanilla JS + D3, no build step)
 vendor/, fonts/             D3, d3-sankey, topojson-client, Public Sans
 data/state/                 one summary per fiscal year + index.json
-data/local/                 cities-YYYY-YY.json, counties-YYYY-YY.json + index.json
+data/local/                 cities-YYYY-YY.json, counties-YYYY-YY.json + index.json, dof-population.json (cached DOF estimates)
 data/geo/                   California counties (TopoJSON) and city points
 data/lab/                   analytical chemistry payments, one summary per fiscal year + index.json
 data/cpi.json               California CPI by fiscal year
-scripts/                    state_pipeline.py, local_pipeline.py, department_names.py, cpi.py,
+scripts/                    state_pipeline.py, local_pipeline.py, population_check.py, department_names.py, cpi.py, xlsx.py,
                             lab_pipeline.py + lab_companies.py (analytical chemistry)
 tests/                      offline tests, synthetic data generator, browser checks and screenshot scripts
 ```

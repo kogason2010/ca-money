@@ -7,6 +7,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
 import cpi  # noqa: E402
+import population_check as popc  # noqa: E402
 import lab_companies as lc  # noqa: E402
 import lab_pipeline as lab  # noqa: E402
 import department_names as dn  # noqa: E402
@@ -301,6 +302,59 @@ class LabTests(unittest.TestCase):
         self.assertFalse(lab.plan_changed(files, index))
         self.assertTrue(lab.plan_changed(files, {**index, "companiesVersion": "old"}))
         self.assertTrue(lab.plan_changed([{**files[0], "size": 2}], index))
+
+
+class PopulationCheckTests(unittest.TestCase):
+    def e4(self):
+        rows = [["Table 2: E-4 Population Estimates"], ["State/County/City", "4/1/2020", "1/1/2023", "1/1/2024"],
+                ["California"], ["Incorporated State Total", 1, 2, 3], ["Imperial County"],
+                ["Imperial", 18000, 21800, 22000], ["Imperial Beach", 26000, 26200, 26100], ["Balance Of County", 5, 5, 5],
+                ["San Diego County"], ["El Paso De Robles (Paso Robles)", 31000, 31500, 31600], ["Mount Shasta", 3200, 3210, 3220],
+                ["Released on May 1, 2026"]]
+        counties = [["Table 1: E-4"], ["State/County", "4/1/2020", "1/1/2023", "1/1/2024"], ["California", 1, 2, 3],
+                    ["Imperial            ", 180000, 179000, 180500]]
+        import zipfile
+        one, two = make_xlsx(counties), make_xlsx(rows)
+        buf = io.BytesIO()
+        with zipfile.ZipFile(buf, "w") as z:   # two sheets with names, like DOF's workbook
+            z.writestr("xl/workbook.xml", '<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" '
+                       'xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets>'
+                       '<sheet name="Table 1 County State" sheetId="1" r:id="rId1"/><sheet name="Table 2 City County" sheetId="2" r:id="rId2"/>'
+                       '</sheets></workbook>')
+            z.writestr("xl/_rels/workbook.xml.rels", '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'
+                       '<Relationship Id="rId1" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Target="worksheets/sheet2.xml"/></Relationships>')
+            z.writestr("xl/worksheets/sheet1.xml", zipfile.ZipFile(io.BytesIO(one)).read("xl/worksheets/sheet1.xml"))
+            z.writestr("xl/worksheets/sheet2.xml", zipfile.ZipFile(io.BytesIO(two)).read("xl/worksheets/sheet1.xml"))
+        return buf.getvalue()
+
+    def test_parse_names_and_years(self):
+        dof = popc.parse_e4(self.e4())
+        self.assertEqual(dof["city"]["imperial"], {2023: 21800, 2024: 22000})   # only January 1 columns
+        self.assertIn("paso robles", dof["city"])                                # both names of a renamed city
+        self.assertIn("el paso de robles", dof["city"])
+        self.assertNotIn("balance of county", dof["city"])
+        self.assertEqual(dof["county"]["imperial"][2024], 180500)
+        self.assertEqual(popc.norm("Mt. Shasta"), "mount shasta")
+
+    def test_swap_found_and_undone_once(self):
+        dof = {"city": {k: {str(y): v for y, v in d.items()} for k, d in popc.parse_e4(self.e4())["city"].items()}}
+        docs = {"2023-24": {"entities": [["Imperial", "Imperial", 26050, [1], 0, 0, []],
+                                         ["Imperial Beach", "San Diego", 21950, [1], 0, 0, []],
+                                         ["El Paso De Robles", "San Luis Obispo", 31700, [1], 0, 0, []]]}}
+        fixes = popc.fix_swaps(docs, dof, "cities")
+        self.assertEqual([(c["entity"], c["usedPopulation"]) for c in fixes], [("Imperial", 21950), ("Imperial Beach", 26050)])
+        self.assertEqual(docs["2023-24"]["entities"][0][2], 21950)
+        self.assertEqual(popc.fix_swaps(docs, dof, "cities"), [])               # nothing left to fix
+        check = popc.check(docs, dof, "cities")
+        self.assertEqual(check["years"]["2023-24"]["within3"], 3)
+        self.assertEqual(check["outliers"], [])
+
+    def test_large_differences_listed_only_for_the_current_series(self):
+        dof = {"city": {"paradise": {"2020": 4000, "2025": 9686}}}
+        docs = {"2019-20": {"entities": [["Paradise", "Butte", 5000, [1], 0, 0, []]]},
+                "2024-25": {"entities": [["Paradise", "Butte", 11088, [1], 0, 0, []]]}}
+        check = popc.check(docs, dof, "cities")
+        self.assertEqual([o["fiscalYear"] for o in check["outliers"]], ["2024-25"])
 
 
 class WriteJsonTests(unittest.TestCase):

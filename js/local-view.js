@@ -110,9 +110,18 @@ function renderText(sel, set) {
   const peersOnly = others(sel, set);
   const med = median(peersOnly.map((r) => r.per.total));
   const fix = (doc.corrections || []).find((c) => c.entity === sel.name);
+  const endYear = Number(doc.fiscalYear.slice(0, 4)) + 1;
   const parts = [fix
     ? `Population ${count(sel.pop)}. The State Controller's ${fy} report lists ${count(fix.reportedPopulation)}, which is ${fix.swappedWith}'s population (the two are swapped in that report), so this site uses ${count(fix.usedPopulation)}.`
+      + (fix.dofEstimate ? ` The Department of Finance's estimate for January 1, ${endYear} is ${count(fix.dofEstimate)}.` : "")
     : `Population ${count(sel.pop)}, as estimated in the same report.`];
+  const odd = (index[state.kind].populationCheck?.outliers || []).find((o) => o.entity === sel.name && o.fiscalYear === doc.fiscalYear);
+  if (odd) {
+    const fewer = odd.dofEstimate < odd.population;
+    const vsReport = Math.round((Math.abs(odd.population - odd.dofEstimate) / odd.population) * 100);
+    const perResident = Math.round(Math.abs(odd.population / odd.dofEstimate - 1) * 100);
+    parts.push(`The Department of Finance estimates ${count(odd.dofEstimate)} for ${odd.dofDate}, ${vsReport}% ${fewer ? "fewer" : "more"} than the report lists; with that figure, per-resident amounts would be ${perResident}% ${fewer ? "higher" : "lower"}.`);
+  }
   if (med != null && peersOnly.length >= 2) parts.push(`The median for ${compareLabel(sel, set)} was ${perRes(med)}.`);
   if (sel.capital || sel.debt) {
     parts.push(`Not included above: ${perRes(sel.capital / sel.pop)} per resident on capital projects and ${perRes(sel.debt / sel.pop)} on debt service.`);
@@ -541,6 +550,10 @@ function renderSource() {
   let checkText = "";
   if (passed.length) checkText += ` Check: the report lines add up to the State Controller's separately published totals for all ${passed[0].entities} ${state.kind} in ${passed.map((c) => dash(c.fiscalYear)).join(" and ")}.`;
   for (const c of failed) checkText += ` Check: ${c.matched} of ${c.entities} ${state.kind} match the published totals in ${dash(c.fiscalYear)}${c.mismatched?.length ? ` (not: ${c.mismatched.slice(0, 5).map((m) => (Array.isArray(m) ? m[0] : m.entity || m)).join(", ")}${c.mismatched.length > 5 ? "…" : ""})` : ""}.`;
+  const pc = index[state.kind].populationCheck?.years?.[state.fy];
+  if (pc && pc.compared) {
+    checkText += ` Populations: ${Math.round((pc.within3 / pc.compared) * 100)}% of the ${pc.compared} ${state.kind} are within 3% of the Department of Finance's estimates for ${dash(state.fy)}.`;
+  }
   const fixes = new Set((index[state.kind].corrections || []).map((c) => `${c.entity}|${c.fiscalYear}`)).size;
   if (fixes) checkText += ` ${fixes} population figure${fixes === 1 ? " was" : "s were"} corrected (see About these numbers).`;
   note.textContent = `Source: ${src.name || "State Controller's Office"} (${src.publisher || "By the Numbers"})${updated ? `, dataset updated ${updated}` : ""}. Figures are as each government reported them.${checkText}`;

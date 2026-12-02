@@ -1,21 +1,24 @@
-// Routing between the two views, theme toggle.
+// Routing between the views, theme toggle.
 import { readHash } from "./util.js";
 import { showState } from "./state-view.js";
 import { showLocal } from "./local-view.js";
+import { showLab } from "./lab-view.js";
+
+const VIEWS = ["state", "local", "lab"];
 
 async function route() {
-  const view = readHash().view === "local" ? "local" : "state";
-  document.getElementById("state-view").hidden = view !== "state";
-  document.getElementById("local-view").hidden = view !== "local";
+  const view = VIEWS.includes(readHash().view) ? readHash().view : "state";
+  for (const v of VIEWS) document.getElementById(`${v}-view`).hidden = view !== v;
   document.querySelectorAll(".tabs a").forEach((a) => {
     if (a.dataset.view === view) a.setAttribute("aria-current", "page");
     else a.removeAttribute("aria-current");
   });
-  document.title = view === "local"
-    ? "City and county spending per resident · Where California's money goes"
-    : "Where California's money goes";
+  document.title = view === "local" ? "City and county spending per resident · Where California's money goes"
+    : view === "lab" ? "Analytical chemistry purchases · Where California's money goes"
+      : "Where California's money goes";
   try {
     if (view === "local") await showLocal();
+    else if (view === "lab") await showLab();
     else await showState();
   } catch (err) {
     console.error(err);

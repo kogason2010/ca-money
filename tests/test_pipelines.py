@@ -7,6 +7,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
 import cpi  # noqa: E402
+import lab_companies as lc  # noqa: E402
+import lab_pipeline as lab  # noqa: E402
 import department_names as dn  # noqa: E402
 import local_pipeline as lp  # noqa: E402
 import state_pipeline as sp  # noqa: E402
@@ -213,6 +215,92 @@ class CpiTests(unittest.TestCase):
     def test_column_names(self):
         self.assertEqual([cpi.col_index(c) for c in ("A", "Z", "AA", "AB")], [0, 25, 26, 27])
         self.assertEqual([cpi.col_name(i) for i in (0, 25, 26)], ["A", "Z", "AA"])
+
+
+class LabTests(unittest.TestCase):
+    def test_vendor_names_match_the_right_company(self):
+        m = lc.Matcher()
+        cases = {
+            "THERMO ELECTRON N AMER LLC": "Thermo Fisher Scientific",
+            "THERMO SCIENTIFIC PORTABLE": "Thermo Fisher Scientific",
+            "FISHER SCIENTIFIC COMPANY LLC": "Fisher Scientific (Thermo Fisher)",
+            "AB SCIEX LLC": "SCIEX",
+            "PERKINELMER US LLC": "PerkinElmer",
+            "PERKIN ELMER INFORMATICS INC": "PerkinElmer",
+            "METTLER TOLEDO RAININ LLC": "Mettler-Toledo",
+            "FRUIT GROWERS LABORATORY INC": "FGL Environmental",
+            "WATERS TECHNOLOGIES CORP": "Waters",
+            "AGILENT TECHNOLOGIES INC": "Agilent Technologies",
+            "TELEDYNE ADVANCED POLLUTION": "Teledyne",
+            "VWR INTERNATIONAL LLC": "VWR (Avantor)",
+        }
+        for name, company in cases.items():
+            self.assertEqual(m(name), company, name)
+
+    def test_unrelated_payees_are_not_matched(self):
+        m = lc.Matcher()
+        for name in ["WATERSHED CONSERVATION AUTH", "THE ALICE WATERS INSTITUTE", "SIX SIGMA US", "SIGMA HEALTHSENSE INC",
+                     "ELEMENTAL CONSTRUCTION INC", "WESTERN WATERS INC", "COLUMBIA TELECOM CORP", "HEADWATERS ENVIRONMENTAL INC",
+                     "COUNTY OF FRESNO", "SPEXTRUM PLUMBING", "THERMAL ENGINEERING CO",
+                     # clinical and life science, left out on purpose
+                     "REVVITY HEALTH SCIENCES INC", "PERKINELMER HEALTH SCIENCES", "EUROFINS VIRACOR INC", "LIFE TECHNOLOGIES CORP",
+                     "SHIMADZU MEDICAL SYSTEM USA", "ABBOTT RAPID DX N AMER LLC", "BIO-RAD LABORATORIES INC",
+                     # look alike, but aren't
+                     "METTLER COUNTY WATER DISTRICT", "SGS CONSTRUCTION INC", "ILLUMINATION INSTITUTE", "ECOTECH PEST MANAGEMENT INC",
+                     "LACHATTE RYANS", "TELEDYNE FLIR COMMERCIAL SYS", "TWINING INC", "FORENSIC ANALYTICAL CONSULTING"]:
+            self.assertIsNone(m(name), name)
+
+    def test_every_company_has_a_known_segment_and_valid_patterns(self):
+        import re
+        for name, info in lc.COMPANIES.items():
+            self.assertIn(info["segment"], lc.SEGMENTS, name)
+            for pat in info["patterns"]:
+                self.assertTrue(pat.startswith("^"), f"{name}: unanchored pattern {pat}")
+                re.compile(pat)
+
+    def test_purchase_types(self):
+        pt = lab.purchase_type
+        self.assertEqual(pt("5362285", "Capital Asset Purchases", "Miscellaneous Machinery"), "equipment")
+        self.assertEqual(pt("5368095", "Non-Capital Asset Purchases", "Miscellaneous Equipment"), "minor_equipment")
+        self.assertEqual(pt("5390100", "Other Items of Expense", "Chemica/Drugs/Medic & Lab Supp"), "supplies")
+        self.assertEqual(pt("5346320", "Information Technology", "IT Services - Hardware Maint"), "service")
+        self.assertEqual(pt("5340580", "Consulting & Professional Svcs", "Consult & Prof Svcs Extern Oth"), "contract")
+        self.assertEqual(pt("5440000", "Other Special Items of Expense", "Local Administration"), "program")
+        self.assertEqual(pt("5390400", "Other Items of Expense", "Late Pymt Penalties - GC 927"), "other")
+        self.assertEqual(len(lab.PURCHASE_TYPES), 8)
+
+    def test_cents_round_half_away_from_zero(self):
+        self.assertEqual([lab.cents(v) for v in (5, 4, -5, -4, 100000505, -10005)], [1, 0, -1, 0, 10000051, -1001])
+
+    def test_aggregate_and_build(self):
+        header = ("business_unit,agency_name,department_name,document_id,related_document,accounting_date,fiscal_year_begin,"
+                  "accounting_period,VENDOR_NAME,account,account_type,account_category,account_sub_category,account_description,"
+                  "fund_code,monetary_amount\n")
+        def row(bu, fy, per, vendor, acct, cat, desc, amt):
+            return f'"{bu}","Environmental Protection","Dept {bu}","x","","2025-01-01","{fy}","{per}","{vendor}","{acct}","t","{cat}","s","{desc}","0001","{amt}"\n'
+        text = header + "".join([
+            row("3960", 2024, 5, "AGILENT TECHNOLOGIES INC", "5362285", "Capital Asset Purchases", "Miscellaneous Machinery", "1000.005"),
+            row("3960", 2024, 12, "AGILENT TECHNOLOGIES INC", "5390100", "Other Items of Expense", "Chemica/Drugs/Medic & Lab Supp", "-10.00"),
+            row("3900", 2024, 12, "WATERSHED COUNCIL", "5390100", "Other Items of Expense", "x", "999"),
+            row("3900", 2023, 7, "RESTEK CORP", "5390100", "Other Items of Expense", "Chemica/Drugs/Medic & Lab Supp", "50"),
+        ])
+        years, counts = {}, {"rows": 0, "matched": 0, "skipped": 0}
+        lab.aggregate(lab.rows_of(io.StringIO(text)), years, lc.Matcher(), counts)
+        self.assertEqual(counts, {"rows": 4, "matched": 3, "skipped": 0})
+        self.assertEqual(sorted(years), [2023, 2024])            # each row in its own fiscal year
+        doc = lab.build_year(2024, years[2024])
+        self.assertTrue(doc["complete"])
+        self.assertEqual(doc["companies"], [["Agilent Technologies", "instruments"]])
+        self.assertEqual(doc["totals"]["cents"], 100001 - 1000)
+        self.assertEqual(sorted(f[2] for f in doc["flows"]), [lab.TYPE_KEYS.index("equipment"), lab.TYPE_KEYS.index("supplies")])
+        self.assertEqual(doc["vendors"], [[0, "AGILENT TECHNOLOGIES INC", 99001]])
+
+    def test_plan_rereads_when_files_or_company_list_change(self):
+        files = [{"file": "Vendor_FY24P01.csv", "lastModified": "a", "size": 1}]
+        index = {"schema": lab.SCHEMA, "companiesVersion": lc.VERSION, "sourceFiles": {"Vendor_FY24P01.csv": ["a", 1]}}
+        self.assertFalse(lab.plan_changed(files, index))
+        self.assertTrue(lab.plan_changed(files, {**index, "companiesVersion": "old"}))
+        self.assertTrue(lab.plan_changed([{**files[0], "size": 2}], index))
 
 
 class WriteJsonTests(unittest.TestCase):

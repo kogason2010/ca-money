@@ -5,6 +5,7 @@
 An interactive look at public spending in California, built from official open data and refreshed automatically every month.
 
 - **State spending.** A Sankey diagram follows state money from fund groups (General Fund, special funds, federal funds…) to agencies and departments. Click any band to zoom in: an agency shows its departments and what they spent the money on, and a department shows its funding and spending types. Every view can be shown as a table, and every zoom level has its own shareable link. A column chart under the diagram shows the same fund, agency or department in every fiscal year, as spent or adjusted for inflation, and as a table. The headline says how the year compares with the last when the two are comparable. A search box finds any fund, agency or department, and any year can be downloaded as a CSV file.
+- **Analytical chemistry.** What state departments pay analytical instrument makers, column and standards suppliers, lab distributors and contract labs, broken down by company and by what was bought (instruments, consumables, maintenance, contracted testing…), with the departments that bought it and every vendor name counted.
 - **Cities and counties.** Pick a city or county to see its day-to-day spending per resident on police, fire, streets, parks, libraries and other services. You can compare it with the same county, the nearest cities, or places of similar size, on a map and in ranked charts, and follow it against its comparison group year by year. Every year can be downloaded as a CSV file.
 
 ## Data sources
@@ -12,6 +13,7 @@ An interactive look at public spending in California, built from official open d
 | What | Source | Published by |
 | --- | --- | --- |
 | State expenditures | [Open FI$Cal monthly spending transaction files](https://open.fiscal.ca.gov/download-expenditures.html) | California Department of FI$Cal |
+| Payments to lab companies | [Open FI$Cal monthly vendor transaction files](https://open.fiscal.ca.gov/monthly_vendor_transaction.html) | California Department of FI$Cal |
 | Full department names | [eBudget department index](https://ebudget.ca.gov/budget/e/2026-27/DepartmentIndex) | California Department of Finance |
 | Inflation | [California CPI-U, fiscal-year averages](https://dof.ca.gov/Forecasting/Economics/economic-indicators/inflation/) | California Department of Finance |
 | City spending | [City Financial Transactions Report, Expenditures](https://bythenumbers.sco.ca.gov/) (dataset `ju3w-4gxp`) | California State Controller's Office |
@@ -32,6 +34,12 @@ An interactive look at public spending in California, built from official open d
 - **Over time.** The fiscal-year charts add up the same transactions for each year, in dollars of the day (not adjusted for inflation). Years that aren't complete, or that have under 75% as many departments as the latest complete year, are drawn lighter. On the city and county page, the comparison group is worked out again for each year from the places that reported that year.
 - **Inflation.** [`scripts/cpi.py`](scripts/cpi.py) reads the Department of Finance's California CPI-U fiscal-year averages (a population-weighted average of the BLS indexes for Los Angeles, Riverside, San Diego and San Francisco). Adjusted amounts are in dollars of the latest fiscal year in that file. Its forecast rows are never used, so years after that are left out of the adjusted view until their index is published.
 - **Change from the previous year.** On the state page, a year is compared with the one before only when both are complete and departments holding more than 1% of either year's amount appear in both. Otherwise the change would mostly measure departments joining Open FI$Cal, so the site says it isn't compared. On the city and county page, the headline compares day-to-day spending per resident.
+- **Analytical chemistry.** [`scripts/lab_pipeline.py`](scripts/lab_pipeline.py) streams Open FI$Cal's vendor files (122 monthly files, about 27 million payments) and keeps payments to the companies in [`scripts/lab_companies.py`](scripts/lab_companies.py).
+  - **Matching.** Vendor names are matched with anchored, reviewed patterns, written from a survey of all 123,917 vendor names. For example, `^WATERS (TECHNOLOGIES|CORP)` excludes "WATERSHED …" and "THE ALICE WATERS INSTITUTE", and `^METTLER[- ]TOLEDO` excludes "METTLER COUNTY WATER DISTRICT". Clinical diagnostics and life-science businesses are excluded explicitly (Revvity, PerkinElmer Health Sciences, Eurofins Viracor, Life Technologies, Shimadzu Medical). So are engineering and building-inspection firms with lab-like names. Each company's page lists every vendor name counted for it.
+  - **Purchase type.** This comes from the account code: 5362… capital equipment, 5368… minor equipment, 5390100 and other supply accounts, maintenance and repair, 5340… contracted services, 544x–546x program payments, 5346… software, and everything else as "other".
+  - **No instrument type.** The vendor files don't say which instrument was bought; that's only in purchase-order line items, which aren't published in bulk.
+  - **Check.** In December 2026, an independent pass that adds up every vendor name matched these summaries for every company to within 2 cents over all years.
+  - **Coverage.** The Department of Justice (crime labs) isn't in Open FI$Cal, and none of the counted payments come from UC or CSU.
 - **Spending types** are the state's account categories (`account_type_1`). Their descriptions on the site are based on the [State Administrative Manual, section 7670](https://www.dgs.ca.gov/Resources/SAM/TOC/7600/7670).
 - **City and county amounts.**
   - **What's counted.** These are governmental-fund current expenditures, meaning day-to-day services. City-run enterprises (water, electric, airports, hospitals…) are left out, and capital outlay and debt service are reported separately.
@@ -48,7 +56,7 @@ An interactive look at public spending in California, built from official open d
 
 1. **plan.** Runs the offline tests. It then finds every Open FI$Cal monthly file, checking the published list and probing the file names, and compares each file's date and size with the last run. If nothing changed, the state step is skipped. If anything changed, every file is read again, because a file can hold other years' transactions. Choose *full rebuild* on a manual run to force a read.
 2. **state.** One job per file-year streams that year's monthly CSV files (up to ~1 GB each) and adds them up by each transaction's own fiscal year, fund group, department and spending type.
-3. **publish.** Merges the partial results. If any file-year failed, it keeps the previous state data rather than publish a partial total. It writes `data/state/fy*.json`, refreshes city and county data from the State Controller's API (server-side sums, last 10 years), refreshes the department names and the California CPI (both optional; the saved files are kept if their sites can't be reached) and commits any changes. Files whose only change would be a timestamp aren't rewritten.
+3. **publish.** Merges the partial results. If any file-year failed, it keeps the previous state data rather than publish a partial total. It writes `data/state/fy*.json`, refreshes city and county data from the State Controller's API (server-side sums, last 10 years), reads Open FI$Cal's vendor files for the analytical chemistry view when any of them (or the company list) changed, refreshes the department names and the California CPI (all three optional; the saved files are kept if their sites can't be reached) and commits any changes. Files whose only change would be a timestamp aren't rewritten.
 
 Everything is plain Python standard library. There are no dependencies to install.
 
@@ -90,8 +98,10 @@ vendor/, fonts/             D3, d3-sankey, topojson-client, Public Sans
 data/state/                 one summary per fiscal year + index.json
 data/local/                 cities-YYYY-YY.json, counties-YYYY-YY.json + index.json
 data/geo/                   California counties (TopoJSON) and city points
+data/lab/                   analytical chemistry payments, one summary per fiscal year + index.json
 data/cpi.json               California CPI by fiscal year
-scripts/                    state_pipeline.py, local_pipeline.py, department_names.py, cpi.py
+scripts/                    state_pipeline.py, local_pipeline.py, department_names.py, cpi.py,
+                            lab_pipeline.py + lab_companies.py (analytical chemistry)
 tests/                      offline tests, synthetic data generator, browser checks and screenshot scripts
 ```
 
@@ -105,6 +115,8 @@ python tests/features.py http://localhost:8000/   # browser checks (needs Playwr
 # refresh data yourself (needs internet)
 python scripts/local_pipeline.py all
 python scripts/state_pipeline.py fetch --year 2024 && python scripts/state_pipeline.py index
+python scripts/lab_pipeline.py build --full      # analytical chemistry (about 15 minutes)
+python scripts/lab_pipeline.py survey            # every vendor name, to review lab_companies.py
 ```
 
 Third-party code keeps its own license: D3, d3-sankey, topojson-client and us-atlas (ISC), and Public Sans (SIL Open Font License, see `fonts/`).

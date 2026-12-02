@@ -109,4 +109,56 @@ for kind in ("cities", "counties"):
                  "source": {"name": "synthetic"}}
     idx_path.write_text(json.dumps(idx))
 (out / "geo" / "city-points.json").write_text(json.dumps({"points": points}))
+
+# ---------------------------------------------------------------- lab (analytical chemistry)
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
+import lab_pipeline as lab  # noqa: E402
+
+(out / "lab").mkdir(parents=True, exist_ok=True)
+segments = {"instruments": {"label": "Instrument makers", "note": "synthetic"},
+            "consumables": {"label": "Columns, standards and reagents", "note": "synthetic"},
+            "distributors": {"label": "Lab distributors", "note": "synthetic"},
+            "labs": {"label": "Contract labs", "note": "synthetic"},
+            "clinical": {"label": "Clinical and life science", "note": "synthetic", "default": False}}
+companies = [(f"Example Instruments {i}", "instruments") for i in range(14)] + \
+            [(f"Example Standards {i}", "consumables") for i in range(5)] + \
+            [(f"Example Distributor {i}", "distributors") for i in range(3)] + \
+            [(f"Example Lab {i}", "labs") for i in range(8)] + [(f"Example Diagnostics {i}", "clinical") for i in range(3)]
+lab_depts = [[f"{3900 + i}", f"Example Lab Department {i}", agencies[i % len(agencies)]] for i in range(16)]
+entries = []
+for by in range(2016, 2026):
+    n_d = 5 if by < 2019 else 16
+    flows, vendors, accounts = [], [], []
+    for ci, (c, seg) in enumerate(companies):
+        for di in range(n_d):
+            if rng.random() < 0.35:
+                for t in range(len(lab.TYPE_KEYS)):
+                    if rng.random() < 0.3:
+                        v = round(math.exp(rng.gauss(10, 1.5)) * 100) * (-1 if rng.random() < 0.03 else 1)
+                        flows.append([di, ci, t, v])
+        tot = sum(f[3] for f in flows if f[1] == ci)
+        vendors.append([ci, c.upper() + " INC", tot])
+        accounts.append([ci, "5390100", "Chemica/Drugs/Medic & Lab Supp", 2, tot])
+    periods = list(range(1, 13)) if by < 2025 else list(range(1, 6))
+    used = sorted({f[1] for f in flows})
+    remap = {c: i for i, c in enumerate(used)}
+    flows = [[f[0], remap[f[1]], f[2], f[3]] for f in flows]
+    vendors = [[remap[v[0]], v[1], v[2]] for v in vendors if v[0] in remap]
+    accounts = [[remap[a[0]], *a[1:]] for a in accounts if a[0] in remap]
+    fy = f"{by}-{(by + 1) % 100:02d}"
+    ldoc = {"schema": 1, "unit": "cents", "fiscalYear": fy, "beginYear": by, "periods": periods, "complete": len(periods) == 12,
+            "through": "June" if len(periods) == 12 else "November 2025", "generatedAt": "2026-12-01T00:00:00Z",
+            "companies": [list(companies[c]) for c in used], "departments": lab_depts[:n_d],
+            "flows": flows, "vendors": vendors, "accounts": accounts,
+            "totals": {"cents": sum(f[3] for f in flows), "rows": len(flows) * 7}}
+    (out / "lab" / f"fy{fy}.json").write_text(json.dumps(ldoc))
+    entries.append({"fiscalYear": fy, "beginYear": by, "file": f"fy{fy}.json", "complete": ldoc["complete"], "through": ldoc["through"],
+                    "cents": ldoc["totals"]["cents"], "companies": len(used), "departments": n_d})
+entries.sort(key=lambda e: -e["beginYear"])
+(out / "lab" / "index.json").write_text(json.dumps({
+    "schema": 1, "companiesVersion": "test", "generatedAt": "2026-12-01T00:00:00Z", "default": "2024-25",
+    "source": {"name": "synthetic", "url": "", "filesUpdated": ""}, "segments": segments,
+    "companyInfo": {c: {"segment": seg, "note": "synthetic company"} for c, seg in companies},
+    "purchaseTypes": [list(t) for t in lab.PURCHASE_TYPES], "stats": {"rows": 1000, "matched": 100, "skipped": 0},
+    "sourceFiles": {"Vendor_FY24P01.csv": ["x", 1]}, "years": entries}))
 print("synthetic data written to", out)

@@ -210,6 +210,45 @@ with sync_playwright() as p:
     mv = next((r for r in rows if r["city"] == "Mountain View"), None)
     if mv and corrected and years[0] in corrected:
         check(mv["population_note"].startswith("corrected"), "corrected population is flagged in the CSV")
+    # --- analytical chemistry view
+    try:
+        lab_index = get_json("data/lab/index.json")
+    except Exception:
+        lab_index = None
+    if lab_index:
+        page.goto(base + "#view=lab")
+        page.wait_for_selector("#lab-main-chart svg")
+        page.wait_for_timeout(500)
+        lfy = lab_index["default"]
+        ldoc = get_json(f"data/lab/fy{lfy}.json")
+        segs_on = {k for k, v in lab_index["segments"].items() if v.get("default", True)}
+        on_cents = sum(f[3] for f in ldoc["flows"] if ldoc["companies"][f[1]][1] in segs_on)
+        check(page.locator("#lab-headline").inner_text().startswith(("In ", "So far in ")), "analytical chemistry headline renders")
+        with page.expect_download() as dl:
+            page.click("#lab-csv")
+        rows = list(csv.DictReader(io.StringIO(open(dl.value.path(), encoding="utf-8").read())))
+        check(sum(Decimal(r["amount"]) for r in rows) * 100 == ldoc["totals"]["cents"], "analytical chemistry CSV adds up to the year's total")
+        bars = page.locator("#lab-main-chart .bar-row")
+        n_companies = len({f[1] for f in ldoc["flows"] if ldoc["companies"][f[1]][1] in segs_on})
+        check(bars.count() == min(20, n_companies), f"company chart shows the top companies ({bars.count()} of {n_companies})")
+        # open the largest company and check the vendor-name table adds up
+        first = bars.first.get_attribute("aria-label").split(":")[0]
+        bars.first.click()
+        page.wait_for_timeout(600)
+        check(f"c={urllib.parse.quote_plus(first)}" in page.evaluate("location.hash"), f"clicking a company opens it ({first})")
+        ci = next(i for i, c in enumerate(ldoc["companies"]) if c[0] == first)
+        names = [v[1] for v in ldoc["vendors"] if v[0] == ci]
+        shown = page.evaluate("() => [...document.querySelectorAll('#lab-detail-tables table')[0].querySelectorAll('tbody td:first-child')].map((td) => td.textContent)")
+        check(sorted(shown) == sorted(names), f"company page lists every vendor name counted ({len(names)})")
+        # turning a kind of company off removes its companies
+        page.goto(base + "#view=lab")
+        page.wait_for_selector("#lab-main-chart svg")
+        page.locator("#lab-segs button", has_text="Contract labs").click()
+        page.wait_for_timeout(500)
+        labels = page.evaluate("() => [...document.querySelectorAll('#lab-main-chart .bar-row')].map((r) => r.getAttribute('aria-label').split(':')[0])")
+        lab_names = {c[0] for c in ldoc["companies"] if c[1] == "labs"}
+        check(not (set(labels) & lab_names) and "segs=" in page.evaluate("location.hash"), "turning off contract labs hides them")
+
     page.close()
     b.close()
 

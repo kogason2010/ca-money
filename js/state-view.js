@@ -1,7 +1,7 @@
 // State spending: a zoomable Sankey from fund groups to agencies to departments.
 import {
   $, el, money, moneyWords, pct, dash, truncate, showTip, moveTip, hideTip,
-  readHash, writeHash, loadJSON, cssVar,
+  readHash, writeHash, loadJSON, cssVar, officialName as officialNameOf,
 } from "./util.js";
 import { columnChart, downloadCSV, chartTable, trendTools, deflator } from "./charts.js";
 
@@ -48,10 +48,7 @@ const fundName = (f) => FUND_LABEL[doc.funds[f]] || doc.funds[f];
 const agencyName = (a) => AGENCY_LABEL[doc.agencies[a]] || doc.agencies[a];
 // Departments: the Department of Finance's official name where the business
 // unit matches, otherwise Open FI$Cal's (abbreviated) name.
-function officialName(bu) {
-  if (!names || names.renamed?.[bu] || names.keep?.[bu]) return null;
-  return names.names?.[bu] || null;
-}
+const officialName = (bu) => officialNameOf(names, bu);
 const deptNameOf = (dep) => officialName(dep[0]) || dep[1];
 const deptName = (x) => deptNameOf(doc.departments[x]);
 // Chart labels have little room, so the leading "Department of" of a full

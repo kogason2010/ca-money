@@ -1,7 +1,7 @@
 {
- "schema": 1,
+ "schema": 2,
  "companiesVersion": "2",
- "generatedAt": "2026-12-01T16:53:35Z",
+ "generatedAt": "2026-12-05T05:19:20Z",
  "default": "2025-26",
  "source": {
   "name": "Open FI$Cal monthly vendor transaction files",
@@ -346,7 +346,7 @@
   [
    "software",
    "Software and IT services",
-   "Software licenses and IT services other than hardware maintenance (accounts 5346…)."
+   "Software purchases, software maintenance and other IT services (including accounts 5362510, 5368930 and 5346340)."
   ],
   [
    "other",

@@ -5,7 +5,7 @@
 An interactive look at public spending in California, built from official open data and refreshed automatically every month.
 
 - **State spending.** A Sankey diagram follows state money from fund groups (General Fund, special funds, federal funds…) to agencies and departments. Click any band to zoom in: an agency shows its departments and what they spent the money on, and a department shows its funding and spending types. Every view can be shown as a table, and every zoom level has its own shareable link. A column chart under the diagram shows the same fund, agency or department in every fiscal year, as spent or adjusted for inflation, and as a table. The headline says how the year compares with the last when the two are comparable. A search box finds any fund, agency or department, and any year can be downloaded as a CSV file.
-- **Analytical chemistry.** What state departments pay analytical instrument makers, column and standards suppliers, lab distributors and contract labs, broken down by company and by what was bought (instruments, consumables, maintenance, contracted testing…), with the departments that bought it and every vendor name counted.
+- **Analytical chemistry.** What state departments pay analytical instrument makers, column and standards suppliers, lab distributors and contract labs, broken down by company and by the expense category recorded by the paying department, with the departments that bought it and every vendor name counted.
 - **Cities and counties.** Pick a city or county to see its day-to-day spending per resident on police, fire, streets, parks, libraries and other services. You can compare it with the same county, the nearest cities, or places of similar size, on a map and in ranked charts, and follow it against its comparison group year by year. Every year can be downloaded as a CSV file.
 
 ## Data sources
@@ -36,7 +36,7 @@ An interactive look at public spending in California, built from official open d
 - **Change from the previous year.** On the state page, a year is compared with the one before only when both are complete and departments holding more than 1% of either year's amount appear in both. Otherwise the change would mostly measure departments joining Open FI$Cal, so the site says it isn't compared. On the city and county page, the headline compares day-to-day spending per resident.
 - **Analytical chemistry.** [`scripts/lab_pipeline.py`](scripts/lab_pipeline.py) streams Open FI$Cal's vendor files (122 monthly files, about 27 million payments) and keeps payments to the companies in [`scripts/lab_companies.py`](scripts/lab_companies.py).
   - **Matching.** Vendor names are matched with anchored, reviewed patterns, written from a survey of all 123,917 vendor names. For example, `^WATERS (TECHNOLOGIES|CORP)` excludes "WATERSHED …" and "THE ALICE WATERS INSTITUTE", and `^METTLER[- ]TOLEDO` excludes "METTLER COUNTY WATER DISTRICT". Clinical diagnostics and life-science businesses are excluded explicitly (Revvity, PerkinElmer Health Sciences, Eurofins Viracor, Life Technologies, Shimadzu Medical). So are engineering and building-inspection firms with lab-like names. Each company's page lists every vendor name counted for it.
-  - **Purchase type.** This comes from the account code: 5362… capital equipment, 5368… minor equipment, 5390100 and other supply accounts, maintenance and repair, 5340… contracted services, 544x–546x program payments, 5346… software, and everything else as "other".
+  - **Purchase type.** This comes from the account code: 5362… capital equipment, 5368… minor equipment, 5390100 and other supply accounts, maintenance and repair, 5340… contracted services, 544x–546x program payments, 5346… software, and everything else as "other". Software purchases (5362510 and 5368930) and software maintenance (5346340) are classified as software before applying broader equipment and maintenance rules. The [Department of Finance account listing](https://dof.ca.gov/media/docs/accounting/fiscal-resources-for-accounting/GLAccountBalanceReconciliation-CIST_ABOR.pdf#page=9) identifies all three. A lab year is marked complete when all 12 monthly vendor files are present, including months without a matched payment.
   - **No instrument type.** The vendor files don't say which instrument was bought; that's only in purchase-order line items, which aren't published in bulk.
   - **Check.** In December 2026, an independent pass that adds up every vendor name matched these summaries for every company to within 2 cents over all years.
   - **Coverage.** The Department of Justice (crime labs) isn't in Open FI$Cal, and none of the counted payments come from UC or CSU.
@@ -129,7 +129,7 @@ python tests/features.py http://localhost:8000/   # browser checks (needs Playwr
 
 # refresh data yourself (needs internet)
 python scripts/local_pipeline.py all
-python scripts/state_pipeline.py fetch --year 2024 && python scripts/state_pipeline.py index
+# State totals require every file-year. Use the Update data workflow for a rebuild.
 python scripts/lab_pipeline.py build --full      # analytical chemistry (about 15 minutes)
 python scripts/lab_pipeline.py survey            # every vendor name, to review lab_companies.py
 ```

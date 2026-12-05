@@ -19,6 +19,7 @@ from __future__ import annotations
 
 import argparse
 import json
+from decimal import Decimal, InvalidOperation
 import sys
 import time
 import urllib.parse
@@ -350,13 +351,28 @@ def reconcile_totals(kind: str, end_years: list[int], limit: int = 3) -> list[di
             ours = get_json(SODA.format(id=ds["id"]), {
                 "$select": f"entity_name,sum({ds['value']}) as v", "$where": f"fiscal_year={y}",
                 "$group": "entity_name", "$limit": 2000})
-            mine = {r["entity_name"].strip(): to_number(r.get("v")) for r in ours}
-            bad = [r["entity_name"] for r in published
-                   if abs(mine.get(r["entity_name"].strip(), float("nan")) - to_number(r.get("total_expenditures"))) > 1]
-            checks.append({"fiscalYear": fy_label_from_end(y), "entities": len(published),
-                           "matched": len(published) - len(bad), "mismatched": bad[:20]})
-            log(f"  check {kind} {fy_label_from_end(y)}: {len(published) - len(bad)} of {len(published)}"
-                f" match the published total expenditures{'; mismatched ' + str(bad[:10]) if bad else ''}")
+            def amounts(records, field):
+                totals = {}
+                for record in records:
+                    name = record["entity_name"].strip()
+                    if name in totals:
+                        raise ValueError(f"duplicate total for {name}")
+                    try:
+                        value = Decimal(str(record.get(field)))
+                    except InvalidOperation:
+                        value = None
+                    totals[name] = value if value is not None and value.is_finite() else None
+                return totals
+
+            reported = amounts(published, "total_expenditures")
+            calculated = amounts(ours, "v")
+            names = reported.keys() | calculated.keys()
+            bad = sorted(name for name in names if reported.get(name) is None
+                         or calculated.get(name) != reported[name])
+            matched = len(names) - len(bad)
+            checks.append({"fiscalYear": fy_label_from_end(y), "entities": len(names),
+                           "matched": matched, "mismatched": bad[:20]})
+            log(f"  check {kind} {fy_label_from_end(y)}: {matched} of {len(names)} match")
         except Exception as exc:
             log(f"  check {kind} {y}: could not run ({exc})")
     return checks

@@ -36,8 +36,11 @@ import argparse
 import csv
 import gzip
 import io
+from http.client import HTTPException
 import json
 import re
+import shutil
+import tempfile
 import sys
 import time
 from collections import defaultdict
@@ -46,14 +49,14 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from state_pipeline import BLOB, fy_label, head, log, now_iso, period_month, request  # noqa: E402
+from state_pipeline import BLOB, _http_date, fy_label, head, log, now_iso, period_month, request  # noqa: E402
 import lab_companies as lc  # noqa: E402
 
 FILE_URL = BLOB + "MonthlyVendorTransactionFiles/Vendor_FY{yy:02d}P{pp:02d}.csv"
 SOURCE_PAGE = "https://open.fiscal.ca.gov/monthly_vendor_transaction.html"
 ROOT = Path(__file__).resolve().parent.parent
 DATA_DIR = ROOT / "data" / "lab"
-SCHEMA = 1
+SCHEMA = 2
 FIRST_FILE_YEAR = 2016
 
 csv.field_size_limit(1 << 24)
@@ -73,7 +76,7 @@ PURCHASE_TYPES = [
     ("service", "Maintenance, repair and support", "Maintenance and repair, including service contracts (equipment and IT hardware maintenance accounts)."),
     ("contract", "Contracted services", "Consulting and professional services, such as contract laboratory testing (accounts 5340…)."),
     ("program", "Program payments", "Payments under a program's special items of expense, such as newborn screening (accounts 544x–546x)."),
-    ("software", "Software and IT services", "Software licenses and IT services other than hardware maintenance (accounts 5346…)."),
+    ("software", "Software and IT services", "Software purchases, software maintenance and other IT services (including accounts 5362510, 5368930 and 5346340)."),
     ("other", "Other", "Any other account, such as grants, rentals, freight and late-payment penalties."),
 ]
 TYPE_KEYS = [t[0] for t in PURCHASE_TYPES]
@@ -82,6 +85,9 @@ TYPE_KEYS = [t[0] for t in PURCHASE_TYPES]
 def purchase_type(account: str, category: str = "", description: str = "") -> str:
     a = account.strip()
     d = f"{category} {description}".lower()
+    # These software accounts sit inside broader equipment and maintenance families.
+    if a in ("5362510", "5368930", "5346340"):
+        return "software"
     if a.startswith("5362"):
         return "equipment"
     if a.startswith("5368"):
@@ -139,19 +145,28 @@ def discover_files(probe=head) -> list[dict]:
 
 
 def stream(f: dict, handle_rows, attempts: int = 3):
-    for attempt in range(1, attempts + 1):
-        started = time.time()
-        try:
-            with request(f["url"]) as resp:
-                text = io.TextIOWrapper(resp, encoding="utf-8-sig", errors="replace", newline="")
-                n = handle_rows(rows_of(text))
-            log(f"  {f['file']}: {n:,} rows in {time.time() - started:.0f}s")
-            return n
-        except Exception as exc:
-            log(f"  {f['file']}: attempt {attempt} failed: {exc}")
-            if attempt == attempts:
-                raise
-            time.sleep(15 * attempt)
+    # Both handlers update shared totals. Finish and validate the download
+    # before passing any rows to a handler so retries cannot replay payments.
+    with tempfile.TemporaryFile() as downloaded:
+        for attempt in range(1, attempts + 1):
+            downloaded.seek(0)
+            downloaded.truncate()
+            try:
+                with request(f["url"]) as resp:
+                    shutil.copyfileobj(resp, downloaded, length=1024 * 1024)
+                if f.get("size") and downloaded.tell() != f["size"]:
+                    raise OSError(f"unexpected size for {f['file']}")
+                break
+            except (OSError, HTTPException) as exc:
+                log(f"  {f['file']}: download attempt {attempt} failed: {exc}")
+                if attempt == attempts:
+                    raise
+                time.sleep(15 * attempt)
+        downloaded.seek(0)
+        with io.TextIOWrapper(downloaded, encoding="utf-8-sig", newline="") as source:
+            n = handle_rows(rows_of(source))
+        log(f"  {f['file']}: {n:,} rows")
+        return n
 
 
 # ----------------------------------------------------------------- survey
@@ -192,7 +207,7 @@ def cmd_survey(args):
 # ------------------------------------------------------------------ build
 def new_year():
     return {"flows": defaultdict(int), "vendors": defaultdict(int), "accounts": defaultdict(int),
-            "depts": {}, "periods": set(), "rows": 0}
+            "depts": {}, "rows": 0}
 
 
 def aggregate(rows, years: dict, matcher, counts: dict) -> int:
@@ -206,7 +221,6 @@ def aggregate(rows, years: dict, matcher, counts: dict) -> int:
         try:
             fy = int(r[ix["fiscal_year_begin"]])
             amt = to_milli(r[ix["monetary_amount"]])
-            period = int(r[ix["accounting_period"]] or 0)
         except ValueError:
             counts["skipped"] += 1
             continue
@@ -220,7 +234,6 @@ def aggregate(rows, years: dict, matcher, counts: dict) -> int:
         b["vendors"][(company, r[ix["vendor_name"]].strip().upper())] += amt
         b["accounts"][(company, acct, r[ix["account_description"]].strip(), ptype)] += amt
         b["depts"][bu] = (r[ix["department_name"]].strip(), r[ix["agency_name"]].strip())
-        b["periods"].add(period)
         b["rows"] += 1
         counts["matched"] += 1
     counts["rows"] += n
@@ -232,7 +245,7 @@ def cents(milli: int) -> int:
     return (milli + 5) // 10 if milli >= 0 else -((-milli + 5) // 10)
 
 
-def build_year(fy: int, b: dict) -> dict:
+def build_year(fy: int, b: dict, file_periods: set[int]) -> dict:
     companies = sorted({k[1] for k in b["flows"]}, key=lambda c: lc.ORDER.get(c, 999))
     cidx = {c: i for i, c in enumerate(companies)}
     bus = sorted(b["depts"])
@@ -242,8 +255,8 @@ def build_year(fy: int, b: dict) -> dict:
     vendors = sorted(([cidx[c], name, cents(v)] for (c, name), v in b["vendors"].items()), key=lambda x: (x[0], -abs(x[2])))
     accounts = sorted(([cidx[c], acct, desc, TYPE_KEYS.index(t), cents(v)] for (c, acct, desc, t), v in b["accounts"].items() if cents(v)),
                       key=lambda x: (x[0], -abs(x[4])))
-    periods = sorted(p for p in b["periods"] if 1 <= p <= 12)
-    complete = periods[-1:] == [12] if periods else False
+    periods = sorted(file_periods)
+    complete = periods == list(range(1, 13))
     return {
         "schema": SCHEMA, "unit": "cents", "fiscalYear": fy_label(fy), "beginYear": fy,
         "periods": periods, "complete": complete,
@@ -300,7 +313,7 @@ def cmd_build(args):
         if fy not in file_years:
             log(f"  note: {years[fy]['rows']} rows dated fiscal year {fy} are outside the files' years; left out")
             continue
-        doc = build_year(fy, years[fy])
+        doc = build_year(fy, years[fy], {f["period"] for f in files if f["fileYear"] == fy})
         name = f"fy{doc['fiscalYear']}.json"
         write_json(DATA_DIR / name, doc, separators=(",", ":"))
         entries.append({"fiscalYear": doc["fiscalYear"], "beginYear": fy, "file": name, "complete": doc["complete"],
@@ -312,7 +325,7 @@ def cmd_build(args):
         "schema": SCHEMA, "companiesVersion": lc.VERSION, "generatedAt": now_iso(),
         "default": (complete[0] if complete else entries[0])["fiscalYear"],
         "source": {"name": "Open FI$Cal monthly vendor transaction files", "url": SOURCE_PAGE,
-                   "filesUpdated": max(f["lastModified"] for f in files)},
+                   "filesUpdated": max((f["lastModified"] for f in files), key=_http_date)},
         "segments": lc.SEGMENTS,
         # only companies with payments in some year (the list in lab_companies.py is longer)
         "companyInfo": {c: {k: v for k, v in info.items() if k != "patterns"} for c, info in lc.COMPANIES.items()

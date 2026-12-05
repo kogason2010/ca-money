@@ -3,6 +3,7 @@ import io
 import json
 import sys
 import unittest
+from unittest.mock import patch
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
@@ -110,6 +111,16 @@ class StatePipelineTests(unittest.TestCase):
 
 
 class LocalPipelineTests(unittest.TestCase):
+    def test_reconciliation_requires_both_totals_and_exact_amounts(self):
+        published = [{"entity_name": k, "total_expenditures": v} for k, v in
+                     [("match", "0"), ("missing", "0"), ("different", "100"), ("null", None)]]
+        calculated = [{"entity_name": k, "v": v} for k, v in
+                      [("match", "0.00"), ("extra", "10"), ("different", "99.99"), ("null", "0")]]
+        with patch.object(lp, "get_json", side_effect=[published, calculated]):
+            check, = lp.reconcile_totals("cities", [2024])
+        self.assertEqual((check["entities"], check["matched"]), (5, 1))
+        self.assertEqual(check["mismatched"], ["different", "extra", "missing", "null"])
+
     def test_city_buckets(self):
         b = lambda cat, s1, line: lp.bucket_for("cities", cat, s1, line)  # noqa: E731
         gg = "General Government and Public Safety"
@@ -268,7 +279,26 @@ class LabTests(unittest.TestCase):
         self.assertEqual(pt("5340580", "Consulting & Professional Svcs", "Consult & Prof Svcs Extern Oth"), "contract")
         self.assertEqual(pt("5440000", "Other Special Items of Expense", "Local Administration"), "program")
         self.assertEqual(pt("5390400", "Other Items of Expense", "Late Pymt Penalties - GC 927"), "other")
+        for account in ("5362510", "5368930", "5346340"):
+            self.assertEqual(pt(account, "", "Software Maintenance"), "software")
         self.assertEqual(len(lab.PURCHASE_TYPES), 8)
+
+    def test_short_download_retries_before_processing_any_payments(self):
+        header = ",".join(lab.NEEDED) + "\n"
+        record = ",".join(["1"] * len(lab.NEEDED)) + "\n"
+        prefix = (header + record).encode()
+        complete = prefix + record.encode()
+        file = {"url": "test", "file": "sample", "size": len(complete)}
+        seen = []
+
+        def consume(rows):
+            seen.extend(rows)
+            return len(seen)
+
+        with patch.object(lab, "request", side_effect=[io.BytesIO(prefix), io.BytesIO(complete)]), \
+                patch.object(lab.time, "sleep"):
+            self.assertEqual(lab.stream(file, consume), 2)
+        self.assertEqual(len(seen), 2)
 
     def test_cents_round_half_away_from_zero(self):
         self.assertEqual([lab.cents(v) for v in (5, 4, -5, -4, 100000505, -10005)], [1, 0, -1, 0, 10000051, -1001])
@@ -289,7 +319,9 @@ class LabTests(unittest.TestCase):
         lab.aggregate(lab.rows_of(io.StringIO(text)), years, lc.Matcher(), counts)
         self.assertEqual(counts, {"rows": 4, "matched": 3, "skipped": 0})
         self.assertEqual(sorted(years), [2023, 2024])            # each row in its own fiscal year
-        doc = lab.build_year(2024, years[2024])
+        partial = lab.build_year(2024, years[2024], {5, 12})
+        self.assertFalse(partial["complete"])
+        doc = lab.build_year(2024, years[2024], set(range(1, 13)))
         self.assertTrue(doc["complete"])
         self.assertEqual(doc["companies"], [["Agilent Technologies", "instruments"]])
         self.assertEqual(doc["totals"]["cents"], 100001 - 1000)

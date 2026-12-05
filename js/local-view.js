@@ -548,7 +548,7 @@ function renderSource() {
   const passed = checks.filter((c) => c.matched === c.entities);
   const failed = checks.filter((c) => c.matched !== c.entities);
   let checkText = "";
-  if (passed.length) checkText += ` Check: the report lines add up to the State Controller's separately published totals for all ${passed[0].entities} ${state.kind} in ${passed.map((c) => dash(c.fiscalYear)).join(" and ")}.`;
+  for (const c of passed) checkText += ` In ${dash(c.fiscalYear)}, the report lines match the separately published totals for all ${c.entities} ${state.kind}.`;
   for (const c of failed) checkText += ` Check: ${c.matched} of ${c.entities} ${state.kind} match the published totals in ${dash(c.fiscalYear)}${c.mismatched?.length ? ` (not: ${c.mismatched.slice(0, 5).map((m) => (Array.isArray(m) ? m[0] : m.entity || m)).join(", ")}${c.mismatched.length > 5 ? "…" : ""})` : ""}.`;
   const pc = index[state.kind].populationCheck?.years?.[state.fy];
   if (pc && pc.compared) {

@@ -1,5 +1,5 @@
 // Analytical chemistry: what state departments pay analytical-instrument and
-// laboratory companies, by company and by what was bought.
+// laboratory companies, by company and by expense category.
 import {
   $, el, money, moneyWords, pct, dash, readHash, writeHash, loadJSON, cssVar, officialName,
 } from "./util.js";
@@ -92,16 +92,16 @@ function headline(flows) {
   if (state.c) {
     const n = new Set(flows.map((f) => f[0])).size;
     return [`${state.c}: ${moneyWords(total)} from state departments in ${fy}.`,
-      `${companyNote(state.c)} Paid by ${n} department${n === 1 ? "" : "s"}, by what was bought.`.trim()];
+      `${companyNote(state.c)} Paid by ${n} department${n === 1 ? "" : "s"}, by expense category.`.trim()];
   }
   if (dn) {
     const n = new Set(flows.map((f) => f[1])).size;
     return [`${dn}: ${moneyWords(total)} to analytical chemistry companies in ${fy}.`,
-      `${n} compan${n === 1 ? "y" : "ies"}, by what was bought. Part of ${agencyName(di)}.`];
+      `${n} compan${n === 1 ? "y" : "ies"}, by expense category. Part of ${agencyName(di)}.`];
   }
   const n = new Set(flows.map((f) => f[1])).size;
   return [`${soFar} ${fy}, California state departments paid ${moneyWords(total)} to analytical instrument and laboratory companies.`,
-    `${n} companies, from instrument makers to contract labs, by what was bought: instruments, consumables, service and more. From Open FI$Cal's vendor payments; see the notes below for what's counted.`];
+    `${n} companies, matched in the selected categories. Payments are grouped by the accounting code used by the paying department. From Open FI$Cal's vendor payments; see the notes below for what's counted.`];
 }
 
 function companyNote(c) {
@@ -125,7 +125,7 @@ function renderText(flows) {
     crumbs.append(el("button", { type: "button", "aria-current": last ? "true" : null, onclick: last ? null : () => set_(t.s) }, t.label));
   });
   const notes = [];
-  if (!doc.complete) notes.push(`${dash(doc.fiscalYear)} isn't complete: these figures cover July ${doc.beginYear} through ${doc.through}, and recent months can still change.`);
+  if (!doc.complete) notes.push(`${dash(doc.fiscalYear)} isn't complete: the latest available monthly file is ${doc.through}, and recent months can still change.`);
   if (lowCoverage(doc.fiscalYear)) notes.push(coverageNote(doc.fiscalYear));
   const notice = $("#lab-notice");
   notice.textContent = notes.join(" ");
@@ -139,8 +139,8 @@ function renderMain(flows) {
   let rows, title, sub, onPick;
   if (state.c) {
     const groups = group(flows, 0);
-    title = di >= 0 ? `What ${deptName(di)} bought from ${state.c}` : `Who paid ${state.c}`;
-    sub = `Departments, by what was bought, in ${dash(doc.fiscalYear)}. Click a department to see only its purchases.`;
+    title = di >= 0 ? `Payments from ${deptName(di)} to ${state.c}` : `Who paid ${state.c}`;
+    sub = `Departments, by expense category, in ${dash(doc.fiscalYear)}. Click a department to see only its purchases.`;
     rows = groups.map((g) => ({
       key: doc.departments[g.key][0], label: deptName(g.key), total: g.total, parts: g.parts, self: di === g.key,
       tip: [{ cls: "tt-value", text: money(g.total) }, { cls: "tt-name", text: deptName(g.key) },
@@ -149,7 +149,7 @@ function renderMain(flows) {
     onPick = (r) => set_({ d: r.key });
   } else {
     const groups = group(flows, 1);
-    title = di >= 0 ? `What ${deptName(di)} bought, by company` : "Companies, by what was bought";
+    title = di >= 0 ? `Payments from ${deptName(di)}, by company` : "Companies, by expense category";
     sub = `Net payments in ${dash(doc.fiscalYear)}. Click a company to see who bought from it.`;
     rows = groups.map((g) => ({
       key: companyName(g.key), label: companyName(g.key), total: g.total, parts: g.parts,
@@ -183,7 +183,7 @@ function renderTypes(flows) {
   const rows = types().filter((t) => Math.abs(totals[t.key] || 0) >= 0.5).map((t) => ({
     key: t.key, label: t.label, total: totals[t.key], parts: { [t.key]: totals[t.key] },
     tip: [{ cls: "tt-value", text: money(totals[t.key]) }, { cls: "tt-name", text: t.label },
-      { cls: "tt-sub", text: `${pct(totals[t.key] / all)} of ${money(all)}` }, { cls: "tt-sub", text: t.note }],
+      { cls: "tt-sub", text: all === 0 ? "Net payments across categories total zero." : `${pct(totals[t.key] / all)} of ${money(all)}` }, { cls: "tt-sub", text: t.note }],
   })).sort((a, b) => b.total - a.total);
   stackedBars(host, rows, types(), { labelW: 200, rowH: 28 });
 }
@@ -262,7 +262,7 @@ async function renderTrend() {
     const v = fl.length ? fl.reduce((s, f) => s + (f[4] ?? Math.round(f[3] * 100)), 0) / 100 : (state.c && companyIdx(d, state.c) < 0 ? null : 0);
     const f = defl?.factor(y.fiscalYear);
     const notes = [];
-    if (!y.complete) notes.push(`July ${y.beginYear} through ${y.through} only.`);
+    if (!y.complete) notes.push(`Latest available month: ${y.through}.`);
     if (low(y)) notes.push(coverageNote(y.fiscalYear));
     if (adjusted && v != null && f == null) notes.push("No California consumer price index for this year yet.");
     return { y, v, real: v != null && f != null ? v * f : null, notes };

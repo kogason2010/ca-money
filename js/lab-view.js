@@ -88,7 +88,7 @@ function headline(flows) {
   const soFar = doc.complete ? "In" : "So far in";
   const di = state.d ? deptIdx(doc, state.d) : -1;
   const dn = di >= 0 ? deptName(di) : null;
-  if (state.c && dn) return [`${dn} paid ${state.c} ${moneyWords(total)} in ${fy}.`, companyNote(state.c)];
+  if (state.c && dn) return [`${dn}: ${moneyWords(total)} in net payments to ${state.c} in ${fy}.`, companyNote(state.c)];
   if (state.c) {
     const n = new Set(flows.map((f) => f[0])).size;
     return [`${state.c}: ${moneyWords(total)} from state departments in ${fy}.`,
@@ -167,7 +167,7 @@ function renderMain(flows) {
       showAll ? `Show the top ${LIMIT}` : `Show all ${rows.length}`));
   }
   if (rows.some((r) => types().some((t) => (r.parts[t.key] || 0) < -0.5))) {
-    host.append(el("p", { class: "small-note", text: "Some purchase types net to a negative amount (refunds or reversals). Bars can't draw negative amounts, so a few printed totals are smaller than their bars." }));
+    host.append(el("p", { class: "small-note", text: "Refunds and reversals can make an expense category negative. Those segments extend left of zero. Each row shows the net total." }));
   }
   // legend with totals for the current selection
   const legend = $("#lab-legend");
@@ -327,9 +327,9 @@ function renderYears(docs) {
   }
   const rows = [...byCompany.values()].sort((a, b) => b.total - a.total);
   const shown = showAllYears ? rows : rows.slice(0, 15);
-  const max = Math.max(1, ...shown.flatMap((r) => Object.values(r.cents)));
+  const max = Math.max(1, ...shown.flatMap((r) => Object.values(r.cents).map(Math.abs)));
   const di = state.d ? deptIdx(doc, state.d) : -1;
-  $("#lab-years-sub").textContent = `${di >= 0 ? `What ${deptName(di)} paid each company` : "Net payments to each company"} in each fiscal year, as spent. Bar length compares every cell in the table. Click a company to open it.`;
+  $("#lab-years-sub").textContent = `${di >= 0 ? `What ${deptName(di)} paid each company` : "Net payments to each company"} in each fiscal year, as spent. Bar length shows the size of each amount, including net refunds. Click a company to open it.`;
   const head = el("tr", {}, el("th", { scope: "col", text: "Company" }),
     ...years.map((y) => el("th", { scope: "col", class: `num${y.fiscalYear === doc.fiscalYear ? " cur" : ""}${lowCoverage(y.fiscalYear) || !y.complete ? " faint" : ""}`,
       title: !y.complete ? `July ${y.beginYear} through ${y.through} only` : lowCoverage(y.fiscalYear) ? "Far fewer departments on FI$Cal" : null },
@@ -338,7 +338,7 @@ function renderYears(docs) {
     el("th", { scope: "row" }, el("button", { type: "button", class: "link", onclick: () => set_({ c: r.name }) }, r.name)),
     ...years.map((y) => {
       const v = r.cents[y.fiscalYear];
-      const w = v > 0 ? Math.max(2, Math.round((v / max) * 100)) : 0;
+      const w = v ? Math.max(2, Math.round(Math.abs(v) / max * 100)) : 0;
       return el("td", { class: `num bar-cell${y.fiscalYear === doc.fiscalYear ? " cur" : ""}`, style: `--w:${w}%`,
         title: v == null ? "No payments" : `${r.name}, ${dash(y.fiscalYear)}: ${money(v / 100, { digits: 2 })}` },
       v == null ? "" : money(v / 100));

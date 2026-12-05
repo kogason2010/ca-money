@@ -210,6 +210,25 @@ with sync_playwright() as p:
     mv = next((r for r in rows if r["city"] == "Mountain View"), None)
     if mv and corrected and years[0] in corrected:
         check(mv["population_note"].startswith("corrected"), "corrected population is flagged in the CSV")
+    # --- population corrections and the check against the Department of Finance
+    pcheck = lidx["cities"].get("populationCheck")
+    dof_fixes = [c for c in lidx["cities"].get("corrections", []) if c.get("basis") == "dof"]
+    if dof_fixes:
+        c = dof_fixes[0]
+        page.goto(base + f"#view=local&kind=cities&e={urllib.parse.quote_plus(c['entity'])}&fy={c['fiscalYear']}")
+        page.wait_for_selector("#profile-chart svg")
+        page.wait_for_timeout(300)
+        sub = page.locator("#local-sub").inner_text()
+        check(f"{c['usedPopulation']:,}" in sub and "Department of Finance" in sub and c["swappedWith"] in sub,
+              f"{c['entity']} {c['fiscalYear']} explains the corrected population")
+    if pcheck and pcheck.get("outliers"):
+        o = pcheck["outliers"][-1]
+        page.goto(base + f"#view=local&kind=cities&e={urllib.parse.quote_plus(o['entity'])}&fy={o['fiscalYear']}")
+        page.wait_for_selector("#profile-chart svg")
+        page.wait_for_timeout(300)
+        check(f"{o['dofEstimate']:,}" in page.locator("#local-sub").inner_text(), f"{o['entity']} {o['fiscalYear']} notes the DOF estimate")
+        check("Department of Finance" in page.locator("#local-source").inner_text(), "source note gives the population check")
+
     # --- analytical chemistry view
     try:
         lab_index = get_json("data/lab/index.json")
@@ -248,6 +267,15 @@ with sync_playwright() as p:
         labels = page.evaluate("() => [...document.querySelectorAll('#lab-main-chart .bar-row')].map((r) => r.getAttribute('aria-label').split(':')[0])")
         lab_names = {c[0] for c in ldoc["companies"] if c[1] == "labs"}
         check(not (set(labels) & lab_names) and "segs=" in page.evaluate("location.hash"), "turning off contract labs hides them")
+        page.goto(base + "#view=lab")
+        page.wait_for_selector("#lab-years table")
+        rows = page.locator("#lab-years tbody tr")
+        check(1 <= rows.count() <= 15, f"companies-over-time table lists up to 15 companies ({rows.count()})")
+        first = page.locator("#lab-years tbody th button").first
+        name = first.inner_text()
+        first.click()
+        page.wait_for_timeout(500)
+        check(page.locator("#lab-headline").inner_text().startswith(name), f"a company in the table opens ({name})")
 
     page.close()
     b.close()

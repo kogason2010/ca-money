@@ -4,7 +4,17 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Where California's money goes</title>
-  <meta name="description" content="Follow California state spending from funds to agencies to departments, and compare what your city or county spends per resident.">
+  <meta name="description" content="Follow California state spending from funds to agencies to departments, compare what your city or county spends per resident, and see what state labs pay analytical chemistry companies.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Where California's money goes">
+  <meta property="og:title" content="Where California's money goes">
+  <meta property="og:description" content="State spending from funds to departments, city and county spending per resident, and state payments to analytical chemistry companies. Official open data, updated monthly.">
+  <meta property="og:url" content="https://kogason2010.github.io/ca-money/">
+  <meta property="og:image" content="https://kogason2010.github.io/ca-money/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A flow diagram of California state spending from fund groups to agencies and departments.">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preload" href="fonts/public-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/style.css">
@@ -21,9 +31,9 @@
       <span>CA Money</span>
     </a>
     <nav class="tabs" aria-label="Views">
-      <a href="#view=state" data-view="state">State spending</a>
-      <a href="#view=local" data-view="local">Cities &amp; counties</a>
-      <a href="#view=lab" data-view="lab">Analytical chemistry</a>
+      <a href="#view=state" data-view="state"><span class="long">State spending</span><span class="short" aria-hidden="true">State</span></a>
+      <a href="#view=local" data-view="local"><span class="long">Cities &amp; counties</span><span class="short" aria-hidden="true">Cities</span></a>
+      <a href="#view=lab" data-view="lab"><span class="long">Analytical chemistry</span><span class="short" aria-hidden="true">Chemistry</span></a>
     </nav>
     <button class="theme-toggle" type="button" aria-label="Switch color theme" title="Switch color theme">
       <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z" fill="currentColor"/></svg>
@@ -168,7 +178,8 @@
           <li>Totals here are day-to-day spending on services from governmental funds ("current expenditures"). They leave out city-run businesses run as enterprise funds, such as water, electric, transit, airport and hospital systems, so a city that runs its buses or utilities as an enterprise shows little or nothing for them here. Capital projects and debt payments are shown separately.</li>
           <li>Who provides a service varies. A city with little or no fire, library or sewer spending may be served by a county department or a special district, which report separately. Many cities also contract with their county sheriff for police.</li>
           <li>Per-resident amounts divide spending by the population estimate in the same report. In cities with very few residents (and large businesses) per-resident figures can be extreme.</li>
-          <li>One correction: in the State Controller's reports for 2017–18 and 2020–21 through 2023–24, Mountain View and Mt. Shasta have each other's populations (about 3,200 and 83,000), which would put Mountain View near $70,000 per resident. The State Controller's own per-capita figures carry the same swap. This site swaps the two populations back for those years and says so on both cities' pages.</li>
+          <li>Two population corrections. In the State Controller's reports, Mountain View and Mt. Shasta have each other's populations in 2017–18 and 2020–21 through 2023–24 (about 83,000 and 3,200), which would put Mountain View near $70,000 per resident. Imperial and Imperial Beach have each other's in 2018–19, 2020–21 and 2022–23 (about 20,000 and 26,000). The Controller's own per-capita dataset carries both swaps. This site swaps the populations back for those years and says so on each city's page.</li>
+          <li>Populations are checked against the Department of Finance's official <a href="https://dof.ca.gov/forecasting/demographics/estimates/">E-4 estimates</a> for January 1 of the year the fiscal year ends. From 2020–21 on, 98% of cities and nearly every county are within 3%; a place more than 10% off, such as Paradise, gets a note on its page. Earlier years differ more because the Department of Finance has since revised them to the 2020 Census, so they aren't flagged.</li>
           <li>Each service area adds up specific report lines; "What's in each total" lists them for the selected place.</li>
           <li>Only years that use the State Controller's current report layout are shown; earlier reports group spending differently and are left out rather than compared unevenly.</li>
           <li>The chart over time compares the selected place with the median of its comparison group in each year. The group is worked out again for each year from the places that reported that year, so it can change slightly. Amounts are in dollars of the day, not adjusted for inflation.</li>
@@ -182,6 +193,7 @@
       <div class="lede">
         <h1 id="lab-headline">What the state buys from analytical chemistry companies</h1>
         <p class="sub" id="lab-sub">State departments' payments to analytical instrument makers, consumables suppliers, lab distributors and contract labs, by company and by what was bought.</p>
+        <p class="sub change" id="lab-change" aria-live="polite"></p>
       </div>
 
       <div class="filters" role="group" aria-label="Analytical chemistry filters">
@@ -218,6 +230,11 @@
           <p class="panel-sub" id="lab-detail-sub"></p>
           <div id="lab-detail-tables"></div>
         </div>
+        <div class="panel lab-years" id="lab-years">
+          <h2>Companies over time</h2>
+          <p class="panel-sub" id="lab-years-sub"></p>
+          <div id="lab-years-table"></div>
+        </div>
         <div class="panel lab-trend">
           <div class="panel-head">
             <h2>By fiscal year</h2>
@@ -248,7 +265,8 @@
   </main>
 
   <footer class="foot">
-    <p id="foot-sources">Data: Open FI$Cal (California Department of FI$Cal) and By the Numbers (California State Controller's Office). Updated monthly by an automated job.</p>
+    <p id="foot-sources">Data: Open FI$Cal (California Department of FI$Cal), By the Numbers (California State Controller's Office) and the California Department of Finance. Checked for new files every month by an automated job.</p>
+    <p id="foot-updated"></p>
     <p><a href="https://github.com/kogason2010/ca-money">Source code and data on GitHub</a></p>
   </footer>
 

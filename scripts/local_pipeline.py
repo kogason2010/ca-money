@@ -27,6 +27,9 @@ from collections import defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import population_check  # noqa: E402
+
 ROOT = Path(__file__).resolve().parent.parent
 DATA_DIR = ROOT / "data" / "local"
 GEO_DIR = ROOT / "data" / "geo"
@@ -283,6 +286,8 @@ def fix_population_swaps(docs: dict[str, dict]) -> list[dict]:
       * each exchanged population is within 25% of that place's own
         population in another year that isn't suspect.
     Returns the corrections made (also stored in each year's file).
+    Swaps between places of similar size are found by population_check.fix_swaps,
+    which compares with the Department of Finance's estimates.
     """
     def per_res(e, pop):
         return sum(e[3]) / pop if pop > 0 else None
@@ -387,6 +392,11 @@ def run_kind(kind: str) -> dict:
     if not docs:
         raise RuntimeError(f"{kind}: no usable years — not updating")
     corrections = fix_population_swaps(docs)
+    dof = population_check.load_estimates()
+    pop_check = None
+    if dof:
+        corrections += population_check.fix_swaps(docs, dof, kind)
+        pop_check = population_check.check(docs, dof, kind)
     for fy, doc in docs.items():
         path = DATA_DIR / f"{kind}-{fy}.json"
         write_json(path, doc, separators=(",", ":"))
@@ -400,7 +410,28 @@ def run_kind(kind: str) -> dict:
         "source": dataset_meta(kind),
         "corrections": corrections,
         "checks": reconcile_totals(kind, [int(fy[:4]) + 1 for fy in docs]),
+        "populationCheck": pop_check,
     }
+
+
+def cmd_populations(fetch: bool = True):
+    """Re-check the saved city and county files against DOF's estimates (no State Controller download)."""
+    dof = population_check.load_estimates(fetch)
+    if not dof:
+        sys.exit("no DOF estimates available")
+    index = json.loads((DATA_DIR / "index.json").read_text())
+    for kind in ("cities", "counties"):
+        docs = {}
+        for path in sorted(DATA_DIR.glob(f"{kind}-*.json")):
+            doc = json.loads(path.read_text())
+            docs[doc["fiscalYear"]] = doc
+        added = population_check.fix_swaps(docs, dof, kind)
+        for fy, doc in docs.items():
+            write_json(DATA_DIR / f"{kind}-{fy}.json", doc, separators=(",", ":"))
+        part = index[kind]
+        part["corrections"] = part.get("corrections", []) + added
+        part["populationCheck"] = population_check.check(docs, dof, kind)
+    write_index({"cities": index["cities"], "counties": index["counties"]})
 
 
 def write_json(path: Path, doc: dict, **dump_kw) -> bool:
@@ -480,7 +511,8 @@ def latest_city_names() -> list[str]:
 
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("what", choices=["all", "cities", "counties", "geo"])
+    p.add_argument("what", choices=["all", "cities", "counties", "geo", "populations"])
+    p.add_argument("--offline", action="store_true", help="populations: use the saved DOF estimates")
     args = p.parse_args(argv)
     parts = {}
     if args.what in ("all", "cities"):
@@ -491,6 +523,8 @@ def main(argv=None):
         write_index(parts)
     if args.what in ("all", "geo"):
         cmd_geo(latest_city_names())
+    if args.what == "populations":
+        cmd_populations(fetch=not args.offline)
 
 
 if __name__ == "__main__":

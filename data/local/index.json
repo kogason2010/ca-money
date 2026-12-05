@@ -164,6 +164,60 @@
     "swappedWith": "Mountain View",
     "reportedPopulation": 86535,
     "usedPopulation": 3203
+   },
+   {
+    "fiscalYear": "2018-19",
+    "entity": "Imperial",
+    "swappedWith": "Imperial Beach",
+    "reportedPopulation": 27448,
+    "usedPopulation": 19929,
+    "basis": "dof",
+    "dofEstimate": 19622
+   },
+   {
+    "fiscalYear": "2018-19",
+    "entity": "Imperial Beach",
+    "swappedWith": "Imperial",
+    "reportedPopulation": 19929,
+    "usedPopulation": 27448,
+    "basis": "dof",
+    "dofEstimate": 26737
+   },
+   {
+    "fiscalYear": "2020-21",
+    "entity": "Imperial",
+    "swappedWith": "Imperial Beach",
+    "reportedPopulation": 26448,
+    "usedPopulation": 20755,
+    "basis": "dof",
+    "dofEstimate": 20756
+   },
+   {
+    "fiscalYear": "2020-21",
+    "entity": "Imperial Beach",
+    "swappedWith": "Imperial",
+    "reportedPopulation": 20755,
+    "usedPopulation": 26448,
+    "basis": "dof",
+    "dofEstimate": 26458
+   },
+   {
+    "fiscalYear": "2022-23",
+    "entity": "Imperial",
+    "swappedWith": "Imperial Beach",
+    "reportedPopulation": 25864,
+    "usedPopulation": 21496,
+    "basis": "dof",
+    "dofEstimate": 21771
+   },
+   {
+    "fiscalYear": "2022-23",
+    "entity": "Imperial Beach",
+    "swappedWith": "Imperial",
+    "reportedPopulation": 21496,
+    "usedPopulation": 25864,
+    "basis": "dof",
+    "dofEstimate": 26195
    }
   ],
   "checks": [
@@ -179,7 +233,115 @@
     "matched": 482,
     "mismatched": []
    }
-  ]
+  ],
+  "populationCheck": {
+   "source": "California Department of Finance, E-4 population estimates (January 1)",
+   "page": "https://dof.ca.gov/forecasting/demographics/estimates/",
+   "files": [
+    {
+     "lastModified": "Fri, 01 May 2026 23:00:45 GMT",
+     "title": "E-4 Population Estimates for Cities, Counties, and the State, 2021-2026, with 2020 Census Benchmark",
+     "url": "https://dof.ca.gov/media/docs/forecasting/Demographics/estimates/e-4-population-estimates-for-cities-counties-and-the-state-2021-2026-with-2020-census-benchmark/E-4_2026_InternetVersion.xlsx"
+    },
+    {
+     "lastModified": "Fri, 13 Jun 2025 21:05:39 GMT",
+     "title": "E-4 Population Estimates for Cities, Counties, and the State, 2011-2020, with 2010 and 2020 Census Benchmarks",
+     "url": "https://dof.ca.gov/media/docs/forecasting/Demographics/estimates/e-4-population-estimates-for-cities-counties-and-the-state-2011-2020-with-2010-and-2020-census-benchmark/E-4_2010-2020-Internet-Version.xlsx"
+    }
+   ],
+   "rule": "January 1 estimate of the year the fiscal year ends",
+   "far": 0.1,
+   "close": 0.03,
+   "listedFrom": "2020-21",
+   "years": {
+    "2017-18": {
+     "compared": 482,
+     "within1": 108,
+     "within3": 283,
+     "within10": 466
+    },
+    "2018-19": {
+     "compared": 482,
+     "within1": 102,
+     "within3": 264,
+     "within10": 453
+    },
+    "2019-20": {
+     "compared": 482,
+     "within1": 94,
+     "within3": 260,
+     "within10": 455
+    },
+    "2020-21": {
+     "compared": 482,
+     "within1": 421,
+     "within3": 473,
+     "within10": 482
+    },
+    "2021-22": {
+     "compared": 480,
+     "within1": 409,
+     "within3": 470,
+     "within10": 479
+    },
+    "2022-23": {
+     "compared": 481,
+     "within1": 344,
+     "within3": 472,
+     "within10": 480
+    },
+    "2023-24": {
+     "compared": 482,
+     "within1": 260,
+     "within3": 470,
+     "within10": 480
+    },
+    "2024-25": {
+     "compared": 483,
+     "within1": 396,
+     "within3": 475,
+     "within10": 482
+    }
+   },
+   "outliers": [
+    {
+     "fiscalYear": "2021-22",
+     "entity": "Paradise",
+     "population": 7705,
+     "dofEstimate": 6990,
+     "dofDate": "January 1, 2022"
+    },
+    {
+     "fiscalYear": "2022-23",
+     "entity": "Paradise",
+     "population": 9142,
+     "dofEstimate": 8147,
+     "dofDate": "January 1, 2023"
+    },
+    {
+     "fiscalYear": "2023-24",
+     "entity": "Oroville",
+     "population": 18129,
+     "dofEstimate": 20271,
+     "dofDate": "January 1, 2024"
+    },
+    {
+     "fiscalYear": "2023-24",
+     "entity": "Paradise",
+     "population": 10691,
+     "dofEstimate": 8889,
+     "dofDate": "January 1, 2024"
+    },
+    {
+     "fiscalYear": "2024-25",
+     "entity": "Paradise",
+     "population": 11088,
+     "dofEstimate": 9686,
+     "dofDate": "January 1, 2025"
+    }
+   ],
+   "unmatched": []
+  }
  },
  "counties": {
   "years": [
@@ -279,7 +441,85 @@
     "matched": 57,
     "mismatched": []
    }
-  ]
+  ],
+  "populationCheck": {
+   "source": "California Department of Finance, E-4 population estimates (January 1)",
+   "page": "https://dof.ca.gov/forecasting/demographics/estimates/",
+   "files": [
+    {
+     "lastModified": "Fri, 01 May 2026 23:00:45 GMT",
+     "title": "E-4 Population Estimates for Cities, Counties, and the State, 2021-2026, with 2020 Census Benchmark",
+     "url": "https://dof.ca.gov/media/docs/forecasting/Demographics/estimates/e-4-population-estimates-for-cities-counties-and-the-state-2021-2026-with-2020-census-benchmark/E-4_2026_InternetVersion.xlsx"
+    },
+    {
+     "lastModified": "Fri, 13 Jun 2025 21:05:39 GMT",
+     "title": "E-4 Population Estimates for Cities, Counties, and the State, 2011-2020, with 2010 and 2020 Census Benchmarks",
+     "url": "https://dof.ca.gov/media/docs/forecasting/Demographics/estimates/e-4-population-estimates-for-cities-counties-and-the-state-2011-2020-with-2010-and-2020-census-benchmark/E-4_2010-2020-Internet-Version.xlsx"
+    }
+   ],
+   "rule": "January 1 estimate of the year the fiscal year ends",
+   "far": 0.1,
+   "close": 0.03,
+   "listedFrom": "2020-21",
+   "years": {
+    "2016-17": {
+     "compared": 57,
+     "within1": 23,
+     "within3": 47,
+     "within10": 56
+    },
+    "2017-18": {
+     "compared": 57,
+     "within1": 14,
+     "within3": 45,
+     "within10": 56
+    },
+    "2018-19": {
+     "compared": 57,
+     "within1": 18,
+     "within3": 46,
+     "within10": 56
+    },
+    "2019-20": {
+     "compared": 56,
+     "within1": 20,
+     "within3": 45,
+     "within10": 54
+    },
+    "2020-21": {
+     "compared": 56,
+     "within1": 55,
+     "within3": 56,
+     "within10": 56
+    },
+    "2021-22": {
+     "compared": 56,
+     "within1": 46,
+     "within3": 56,
+     "within10": 56
+    },
+    "2022-23": {
+     "compared": 57,
+     "within1": 52,
+     "within3": 57,
+     "within10": 57
+    },
+    "2023-24": {
+     "compared": 57,
+     "within1": 39,
+     "within3": 57,
+     "within10": 57
+    },
+    "2024-25": {
+     "compared": 57,
+     "within1": 47,
+     "within3": 56,
+     "within10": 57
+    }
+   },
+   "outliers": [],
+   "unmatched": []
+  }
  },
- "generatedAt": "2026-12-01T07:13:41Z"
+ "generatedAt": "2026-12-02T00:51:20Z"
 }

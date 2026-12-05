@@ -253,6 +253,8 @@ async function renderTrend() {
     return;
   }
   if (token !== trendToken) return;
+  renderChange(docs);
+  renderYears(docs);
   const low = (y) => lowCoverage(y.fiscalYear);
   const rows = index.years.slice().reverse().map((y) => {
     const d = docs.get(y.fiscalYear);
@@ -282,6 +284,72 @@ async function renderTrend() {
     ? `Net payments for this selection in each fiscal year, in ${dash(defl.base)} dollars, using the California consumer price index.`
     : "Net payments for this selection in each fiscal year, as spent (not adjusted for inflation).")
     + " Lighter columns are years that aren't complete or had far fewer departments on FI$Cal. Click a column to show that year.";
+}
+
+/** Change from the previous fiscal year, when both years are complete and comparable. */
+function renderChange(docs) {
+  const box = $("#lab-change");
+  box.textContent = "";
+  const cur = index.years.find((y) => y.fiscalYear === doc.fiscalYear);
+  const prev = index.years.find((y) => y.beginYear === doc.beginYear - 1);
+  if (!cur?.complete || !prev?.complete) return;
+  if (lowCoverage(prev.fiscalYear) || lowCoverage(cur.fiscalYear)) {
+    box.textContent = `Not compared with ${dash(prev.fiscalYear)}, because far fewer departments were on FI$Cal then.`;
+    return;
+  }
+  const sum = (d) => filtered(d).reduce((s, f) => s + (f[4] ?? Math.round(f[3] * 100)), 0) / 100;
+  const a = sum(docs.get(cur.fiscalYear)), b = sum(docs.get(prev.fiscalYear));
+  if (!(a > 0 && b > 0)) return;
+  const c = cpi?.california || {};
+  const real = c[cur.fiscalYear] && c[prev.fiscalYear] ? (a / c[cur.fiscalYear]) / (b / c[prev.fiscalYear]) - 1 : null;
+  const dir = (v) => `${(Math.abs(v) * 100).toFixed(1)}% ${v >= 0 ? "more" : "less"}`;
+  box.textContent = `That's ${dir(a / b - 1)} than in ${dash(prev.fiscalYear)} (${moneyWords(b)})` + (real != null ? `, or ${dir(real)} after inflation.` : ".");
+}
+
+let showAllYears = false;
+/** Companies (or, on a company's page, nothing) by fiscal year, as a table with in-cell bars. */
+function renderYears(docs) {
+  const panel = $("#lab-years");
+  panel.hidden = !!state.c;
+  if (state.c) return;
+  const years = index.years.slice().reverse();
+  const byCompany = new Map();
+  for (const y of years) {
+    const d = docs.get(y.fiscalYear);
+    for (const f of filtered(d, { c: null })) {
+      const name = d.companies[f[1]][0];
+      let row = byCompany.get(name);
+      if (!row) byCompany.set(name, row = { name, seg: d.companies[f[1]][1], cents: {}, total: 0 });
+      const v = f[4] ?? Math.round(f[3] * 100);
+      row.cents[y.fiscalYear] = (row.cents[y.fiscalYear] || 0) + v;
+      row.total += v;
+    }
+  }
+  const rows = [...byCompany.values()].sort((a, b) => b.total - a.total);
+  const shown = showAllYears ? rows : rows.slice(0, 15);
+  const max = Math.max(1, ...shown.flatMap((r) => Object.values(r.cents)));
+  const di = state.d ? deptIdx(doc, state.d) : -1;
+  $("#lab-years-sub").textContent = `${di >= 0 ? `What ${deptName(di)} paid each company` : "Net payments to each company"} in each fiscal year, as spent. Bar length compares every cell in the table. Click a company to open it.`;
+  const head = el("tr", {}, el("th", { scope: "col", text: "Company" }),
+    ...years.map((y) => el("th", { scope: "col", class: `num${y.fiscalYear === doc.fiscalYear ? " cur" : ""}${lowCoverage(y.fiscalYear) || !y.complete ? " faint" : ""}`,
+      title: !y.complete ? `July ${y.beginYear} through ${y.through} only` : lowCoverage(y.fiscalYear) ? "Far fewer departments on FI$Cal" : null },
+    `’${y.fiscalYear.slice(2, 4)}–${y.fiscalYear.slice(5, 7)}`)));
+  const body = shown.map((r) => el("tr", {},
+    el("th", { scope: "row" }, el("button", { type: "button", class: "link", onclick: () => set_({ c: r.name }) }, r.name)),
+    ...years.map((y) => {
+      const v = r.cents[y.fiscalYear];
+      const w = v > 0 ? Math.max(2, Math.round((v / max) * 100)) : 0;
+      return el("td", { class: `num bar-cell${y.fiscalYear === doc.fiscalYear ? " cur" : ""}`, style: `--w:${w}%`,
+        title: v == null ? "No payments" : `${r.name}, ${dash(y.fiscalYear)}: ${money(v / 100, { digits: 2 })}` },
+      v == null ? "" : money(v / 100));
+    })));
+  const host = $("#lab-years-table");
+  host.replaceChildren(el("div", { class: "table-wrap" }, el("table", { class: "data years-table" },
+    el("caption", { class: "sr-only" }, "Payments to each company by fiscal year"), el("thead", {}, head), el("tbody", {}, body))));
+  if (rows.length > 15) {
+    host.append(el("button", { type: "button", class: "ghost small", onclick: () => { showAllYears = !showAllYears; renderYears(docs); } },
+      showAllYears ? "Show the top 15" : `Show all ${rows.length}`));
+  }
 }
 
 // ---------------------------------------------------------------- download
@@ -354,7 +422,7 @@ async function load() {
 
 async function set_(patch) {
   const fyChanged = patch.fy && patch.fy !== state.fy;
-  if ("c" in patch || "d" in patch || patch.segs) showAll = false;
+  if ("c" in patch || "d" in patch || patch.segs) { showAll = false; showAllYears = false; }
   state = { ...state, ...patch };
   if (fyChanged) await load();
   writeState({ push: true });

@@ -51,6 +51,33 @@ with sync_playwright() as p:
         check(total * 100 == doc["totals"]["netCents"], f"state CSV amounts add up to the year's net total ({total})")
     check(all(r["business_unit"] and r["department"] for r in rows), "every CSV row has a business unit and department")
 
+    # Test signed values independently of which fiscal year is the current default.
+    signed = page.evaluate("""async () => {
+        const {moneyWords, pct} = await import('./js/util.js');
+        const {stackedBars, lineChart} = await import('./js/charts.js');
+        const host = document.createElement('div');
+        const types = ['equipment', 'service', 'other'].map(key => ({key, color: 'blue'}));
+        stackedBars(host, [{label: 'Example', total: -20,
+            parts: {equipment: 10, service: -25, other: -5}, tip: []}], types);
+        const segments = [...host.querySelectorAll('.bar-segment')].map(rect => ({
+            x: Number(rect.getAttribute('x')), w: Number(rect.getAttribute('width'))
+        }));
+        const [credit, debit, secondDebit] = segments;
+        const near = (a, b) => Math.abs(a - b) < 0.0001;
+        lineChart(host, ['2022-23', '2023-24'], [{name: 'Example', color: 'blue', values: [-20, 10]}]);
+        const [low, high] = [...host.querySelectorAll('circle')].map(c => Number(c.getAttribute('cy')));
+        return {
+            headline: moneyWords(-920), zero: pct(0), share: pct(-0.25),
+            diverging: near(debit.x + debit.w, credit.x) && near(secondDebit.x + secondDebit.w, debit.x)
+                && near(debit.w, credit.w * 2.5) && near(secondDebit.w, credit.w / 2),
+            inPlot: low <= 200 && high >= 16 && low > high
+        };
+    }""")
+    check(signed["headline"] == "−$920" and signed["zero"] == "0%" and signed["share"] == "−25%",
+          "headlines and percentage shares preserve direction and zero")
+    check(signed["diverging"], "negative payment segments stack left of zero at their true widths")
+    check(signed["inPlot"], "both positive and negative per-resident trend points fit inside the plot")
+
     # --- state: over-time chart has one column per year, current year emphasized
     page.wait_for_selector("#trend-chart svg")
     cols = page.locator("#trend-chart .bar-row")
@@ -210,6 +237,19 @@ with sync_playwright() as p:
     mv = next((r for r in rows if r["city"] == "Mountain View"), None)
     if mv and corrected and years[0] in corrected:
         check(mv["population_note"].startswith("corrected"), "corrected population is flagged in the CSV")
+    # A reported zero is common in the libraries category. All cities at zero
+    # in the same county must get the same rank, regardless of display order.
+    if "libraries" in ldoc["groups"]:
+        col = ldoc["groups"].index("libraries")
+        peers = [e for e in ldoc["entities"] if e[1] == "Los Angeles" and e[2] > 0]
+        zeros = [e for e in peers if e[3][col] == 0]
+        if len(zeros) > 1:
+            rank = 1 + sum(e[3][col] > 0 for e in peers)
+            city = urllib.parse.quote_plus(zeros[-1][0])
+            page.goto(base + f"#view=local&kind=cities&e={city}&s=libraries&cmp=county&fy={years[0]}")
+            page.wait_for_function("document.querySelector('#rank-sub').textContent.includes('tied for ')")
+            check(f"tied for {rank}" in page.locator("#rank-sub").inner_text(),
+                  "cities with zero reported library spending share their competition rank")
     # --- population corrections and the check against the Department of Finance
     pcheck = lidx["cities"].get("populationCheck")
     dof_fixes = [c for c in lidx["cities"].get("corrections", []) if c.get("basis") == "dof"]

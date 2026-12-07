@@ -277,6 +277,43 @@ with sync_playwright() as p:
         page.wait_for_timeout(500)
         check(page.locator("#lab-headline").inner_text().startswith(name), f"a company in the table opens ({name})")
 
+    # Simulate a reporting gap and missing map point independently of which
+    # snapshot CI serves. Fresh page loads also exercise bookmarked selections.
+    gap_page = b.new_page()
+    gap_page.on("pageerror", lambda e: errors.append(f"pageerror: {e}"))
+    latest, earlier = years[:2]
+    earlier_path = f"data/local/cities-{earlier}.json"
+    earlier_doc = get_json(earlier_path)
+    latest_names = {e[0] for e in get_json(f"data/local/cities-{latest}.json")["entities"]}
+    city = next(e[0] for e in earlier_doc["entities"] if e[0] in latest_names)
+    earlier_doc["entities"] = [e for e in earlier_doc["entities"] if e[0] != city]
+    gap_page.route("**/" + earlier_path, lambda route: route.fulfill(json=earlier_doc))
+    points = get_json("data/geo/city-points.json")
+    points["points"] = {k: v for k, v in points["points"].items() if k.lower() != city.lower()}
+    gap_page.route("**/data/geo/city-points.json", lambda route: route.fulfill(json=points))
+    target = urllib.parse.urlencode({"view": "local", "kind": "cities", "e": city, "fy": latest, "cmp": "near"})
+    gap_page.goto(base + "#" + target)
+    gap_page.wait_for_selector("#rank-chart .bar-row")
+    check(gap_page.locator("#rank-chart .bar-row").count() == 1
+          and "map location is unavailable" in gap_page.locator("#local-sub").inner_text(),
+          "a missing city location does not substitute county peers for nearest cities")
+    gap_page.select_option("#local-year", earlier)
+    gap_page.wait_for_function("document.querySelector('#local-headline').textContent.startsWith('No spending record')")
+    gap_page.wait_for_selector("#trend-local svg")
+    check(city in gap_page.locator("#local-headline").inner_text()
+          and gap_page.locator("#entity-input").input_value() == city
+          and gap_page.locator("#profile-chart .bar-row").count() == 0,
+          "changing to a missing year keeps the city and clears annual spending")
+    gap_page.reload()
+    gap_page.wait_for_selector("#trend-local svg")
+    check(city in gap_page.locator("#local-headline").inner_text()
+          and city in gap_page.locator("#trend-local-sub").inner_text(),
+          "a bookmarked reporting gap still shows the selected city's history")
+    gap_page.select_option("#local-year", latest)
+    gap_page.wait_for_selector("#profile-chart .bar-row")
+    check(city in gap_page.locator("#local-headline").inner_text(), "returning to a reporting year restores the same city")
+    gap_page.close()
+
     page.close()
     b.close()
 

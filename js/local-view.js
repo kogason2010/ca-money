@@ -594,7 +594,15 @@ async function load() {
   if (state.kind !== kind || state.fy !== fy) return false;
   doc = result;
   rows = deriveRows(doc);
-  if (!state.e) state.e = rows.some((r) => r.name === DEFAULT_ENTITY[state.kind]) ? DEFAULT_ENTITY[state.kind] : rows[0]?.name;
+  // Preserve a known place through a gap. An unrecognized bookmark still
+  // opens the default place, as it did before historical selections existed.
+  if (state.e && !rows.some((r) => r.name === state.e)) {
+    const requested = state.e;
+    const history = await loadAllLocal(kind);
+    if (state.kind !== kind || state.fy !== fy || state.e !== requested) return false;
+    if (![...history.values()].some((year) => year.rows.some((r) => r.name === requested))) state.e = null;
+  }
+  if (!state.e) state.e = rows.some((r) => r.name === DEFAULT_ENTITY[kind]) ? DEFAULT_ENTITY[kind] : rows[0]?.name;
   if (state.s !== "total" && !doc.groups.includes(state.s)) state.s = doc.groups[0];
   if (!COMPARE[state.kind].some(([k]) => k === state.cmp)) state.cmp = COMPARE[state.kind][0][0];
   return true;

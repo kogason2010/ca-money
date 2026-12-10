@@ -4,6 +4,8 @@ on:
   pull_request:
     paths:
       - "scripts/instrument_orders.py"
+      - "scripts/lab_companies.py"
+      - "data/lab/instrument-orders.json"
       - ".github/workflows/instrument-orders.yml"
 permissions:
   contents: read
@@ -23,15 +25,8 @@ jobs:
           exit 1
       - name: Build supplier and instrument family breakdown
         run: python scripts/instrument_orders.py "$RUNNER_TEMP/orders.csv" /tmp/instrument-orders.json
-      - name: Report the reproducible snapshot
-        run: |
-          python - <<'PY'
-          import base64, gzip
-          from pathlib import Path
-          content = base64.b64encode(gzip.compress(Path('/tmp/instrument-orders.json').read_bytes(), mtime=0)).decode()
-          for start in range(0, len(content), 2000):
-              print("snapshot-part", start, content[start:start+2000])
-          PY
+      - name: Check the published snapshot against the regenerated data
+        run: cmp /tmp/instrument-orders.json data/lab/instrument-orders.json
       - uses: actions/upload-artifact@v7
         with:
           name: instrument-orders

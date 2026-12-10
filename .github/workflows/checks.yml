@@ -44,6 +44,9 @@ jobs:
       - name: Page checks on the real data
         run: python tests/features.py http://127.0.0.1:8000/
 
+      - name: Check instrument purchase-order and payment matrices
+        run: python tests/instrument_orders_browser.py http://127.0.0.1:8000/
+
       - name: Page checks on synthetic data
         run: python tests/features.py http://127.0.0.1:8001/
 

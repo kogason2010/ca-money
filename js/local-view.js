@@ -144,7 +144,8 @@ function hbar({ host, data, valueKey, highlight, medianValue, onPick, rowH = 30,
   const top = 6, height = top + data.length * rh + 26;
   let max = d3.max(data, (d) => Math.max(valueKey(d) || 0, showTicks ? d.tick || 0 : 0)) || 1;
   if (clipAt && clipAt < max) max = clipAt;  // extreme outliers run off the end, marked with a break
-  const x = d3.scaleLinear().domain([0, Math.max(max, medianValue || 0)]).nice().range([lw + (stacked ? 2 : 0), width - valW]);
+  const min = Math.min(0, medianValue ?? 0, ...data.map((d) => Math.min(valueKey(d) ?? 0, showTicks ? d.tick ?? 0 : 0)));
+  const x = d3.scaleLinear().domain([min, Math.max(max, medianValue || 0)]).nice().range([lw + (stacked ? 2 : 0), width - valW]);
   const svg = svgEl("svg", { viewBox: `0 0 ${width} ${height}`, width, height, role: "img" });
   host.append(svg);
   const s = d3.select(svg);
@@ -175,9 +176,10 @@ function hbar({ host, data, valueKey, highlight, medianValue, onPick, rowH = 30,
   row.append("path")
     .attr("fill", (d) => (blue || d.self ? cssVar("--s1") : cssVar("--dim-bar")))
     .attr("d", (d) => {
-      const x0 = x(0), x1 = Math.max(x0, x(Math.min(valueKey(d) || 0, x.domain()[1]))), y0 = barY, r = Math.min(4, x1 - x0);
-      if (x1 - x0 < 0.5) return "";
-      return `M${x0},${y0}H${x1 - r}Q${x1},${y0} ${x1},${y0 + r}V${y0 + bh - r}Q${x1},${y0 + bh} ${x1 - r},${y0 + bh}H${x0}Z`;
+      const x0 = x(0), x1 = x(Math.min(valueKey(d) || 0, x.domain()[1])), y0 = barY;
+      if (x1 === x0) return "";
+      const r = Math.min(4, Math.abs(x1 - x0)), end = x1 - Math.sign(x1 - x0) * r;
+      return `M${x0},${y0}H${end}Q${x1},${y0} ${x1},${y0 + r}V${y0 + bh - r}Q${x1},${y0 + bh} ${end},${y0 + bh}H${x0}Z`;
     });
   if (showTicks) {
     row.filter((d) => d.tick != null).append("line").attr("class", "median-tick")
@@ -188,7 +190,7 @@ function hbar({ host, data, valueKey, highlight, medianValue, onPick, rowH = 30,
   row.filter(clipped).append("path").attr("class", "break")
     .attr("d", () => { const bx = x.range()[1] - 14; return `M${bx},${barY + bh + 2}l5,${-bh - 4}M${bx + 5},${barY + bh + 2}l5,${-bh - 4}`; });
   row.append("text").attr("class", "row-value")
-    .attr("x", (d) => (clipped(d) ? x.range()[1] + 6 : x(valueKey(d) || 0) + 6)).attr("y", barY + bh / 2).attr("dy", "0.35em")
+    .attr("x", (d) => (clipped(d) ? x.range()[1] + 6 : x(Math.max(0, valueKey(d) || 0)) + 6)).attr("y", barY + bh / 2).attr("dy", "0.35em")
     .text((d) => (valueKey(d) == null ? "—" : fmt(valueKey(d))));
   if (medianValue != null) {
     s.append("line").attr("class", "median-line").attr("x1", x(medianValue)).attr("x2", x(medianValue))
@@ -241,7 +243,13 @@ function renderRank(sel, set) {
     const start = Math.max(0, Math.min(ranked.length - LIMIT, me - Math.floor(LIMIT / 2)));
     shown = ranked.slice(start, start + LIMIT);
   }
-  const position = me >= 0 && ranked.length > 2 ? ` ${placeName(sel)} is ${ordinal(me + 1)} highest of these ${ranked.length}.` : "";
+  let position = "";
+  if (me >= 0 && ranked.length > 2) {
+    const value = ranked[me].per[state.s];
+    const first = ranked.findIndex((r) => r.per[state.s] === value);
+    const tied = ranked[first + 1]?.per[state.s] === value;
+    position = ` ${placeName(sel)} is ${tied ? "tied for " : ""}${ordinal(first + 1)} highest of these ${ranked.length}.`;
+  }
   const windowNote = shown.length < ranked.length ? ` Showing the ${shown.length} closest in rank.` : "";
   const medText = med != null && others(sel, set).length >= 2 ? ` The thin line is the median for ${groupText} (${perRes(med)}).` : "";
   $("#rank-sub").textContent = `Per resident, ${dash(doc.fiscalYear)}.${medText}${position}${windowNote}${ranked.length > 1 ? ` Click a bar to switch to that ${noun()}.` : ""}`;
@@ -288,7 +296,7 @@ function renderMap(sel, set) {
   host.append(svg);
   const s = d3.select(svg);
 
-  const vals = rows.map((r) => r.per[state.s]).filter((v) => v != null && v > 0);
+  const vals = rows.map((r) => r.per[state.s]).filter(Number.isFinite);
   const scale = d3.scaleQuantile().domain(vals).range(seqColors());
   const peerNames = new Set(set.map((r) => r.name));
   const byName = new Map(rows.map((r) => [r.name, r]));
@@ -297,7 +305,7 @@ function renderMap(sel, set) {
     s.append("g").selectAll("path").data(geo.counties.features).join("path")
       .attr("d", path)
       .attr("class", (f) => `county choro${f.properties.name === sel?.name ? " sel" : peerNames.has(f.properties.name) ? " peer" : ""}`)
-      .style("fill", (f) => { const r = byName.get(f.properties.name); const v = r?.per[state.s]; return v > 0 ? scale(v) : cssVar("--raised"); })
+      .style("fill", (f) => { const r = byName.get(f.properties.name); const v = r?.per[state.s]; return Number.isFinite(v) ? scale(v) : cssVar("--raised"); })
       .on("pointerenter", (e, f) => showTip(e, entityTip(byName.get(f.properties.name), f.properties.name)))
       .on("pointermove", moveTip).on("pointerleave", hideTip)
       .on("click", (e, f) => byName.has(f.properties.name) && set_({ e: f.properties.name }));
@@ -316,7 +324,7 @@ function renderMap(sel, set) {
     s.append("g").selectAll("circle").data(pts).join("circle")
       .attr("class", (p) => `dot${peerNames.has(p.r.name) && p.r.name !== sel?.name ? " peer" : ""}`)
       .attr("cx", (p) => p.px).attr("cy", (p) => p.py).attr("r", (p) => rad(p.r.pop))
-      .attr("fill", (p) => { const v = p.r.per[state.s]; return v > 0 ? scale(v) : cssVar("--hair"); });
+      .attr("fill", (p) => { const v = p.r.per[state.s]; return Number.isFinite(v) ? scale(v) : cssVar("--hair"); });
     const me = pts.find((p) => p.r.name === sel?.name);
     if (me) {
       s.append("circle").attr("class", "dot-sel").attr("cx", me.px).attr("cy", me.py).attr("r", rad(me.r.pop) + 4);
@@ -345,12 +353,12 @@ function renderMap(sel, set) {
   // legend
   const legend = $("#map-legend");
   legend.replaceChildren();
-  const q = scale.quantiles();
+  const q = vals.length ? scale.quantiles() : [];
   legend.append(el("span", { text: "Per resident:" }),
     el("span", { class: "steps", "aria-hidden": "true" }, seqColors().map((c) => el("span", { style: `background:${c}` }))),
-    el("span", { text: q.length ? `five equal-count groups, split at ${q.map(perRes).join(", ")}` : "" }),
+    el("span", { text: q.length ? `quintile thresholds at ${q.map(perRes).join(", ")}` : "" }),
     el("span", { class: "steps", "aria-hidden": "true" }, el("span", { style: `background:${state.kind === "counties" ? cssVar("--raised") : cssVar("--hair")};width:14px;box-shadow:0 0 0 1px ${cssVar("--base")} inset` })),
-    el("span", { text: "none reported" }));
+    el("span", { text: "no per-resident figure" }));
 }
 
 function entityTip(r, fallbackName) {

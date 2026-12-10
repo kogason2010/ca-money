@@ -78,7 +78,8 @@ export function lineChart(host, labels, series, { fmt = perRes, markers = {}, no
   const legend = el("div", { class: "legend" }, series.map((s) =>
     el("span", { class: "key" }, el("span", { class: `sw line${s.dashed ? " dashed" : ""}`, style: `--c:${s.color}` }), s.name)));
   host.append(legend);
-  const y = d3.scaleLinear().domain([0, d3.max(all)]).nice().range([height - bottom, top]);
+  const min = Math.min(0, d3.min(all)), max = Math.max(0, d3.max(all));
+  const y = d3.scaleLinear().domain([min, min === max ? 1 : max]).nice().range([height - bottom, top]);
   const x = d3.scalePoint().domain(labels).range([left, width - right]).padding(0.3);
   const svg = svgEl("svg", { viewBox: `0 0 ${width} ${height}`, width, height, role: "img" });
   host.append(svg);
@@ -210,8 +211,8 @@ export function downloadCSV(filename, rows) {
 /**
  * Horizontal bars split into colored segments, one row per item.
  * rows: [{key, label, total, parts: {typeKey: value}, tip: [...], self}]
- * types: [{key, label, color}] in drawing order. Negative parts can't be
- * drawn; the printed total is the net amount, so it can be smaller than the bar.
+ * types: [{key, label, color}] in drawing order. Negative parts stack left of zero,
+ * positive parts stack right, and the row label gives the net amount.
  */
 export function stackedBars(host, rows, types, { fmt = money, onPick, labelW = 210, rowH = 30 } = {}) {
   host.replaceChildren();
@@ -222,8 +223,13 @@ export function stackedBars(host, rows, types, { fmt = money, onPick, labelW = 2
   const rh = stacked ? rowH + 14 : rowH;
   const valW = 74, top = 4, bh = 14;
   const height = top + rows.length * rh + 24;
-  const pos = (r) => types.reduce((s, t) => s + Math.max(0, r.parts[t.key] || 0), 0);
-  const x = d3.scaleLinear().domain([0, d3.max(rows, pos) || 1]).nice().range([lw + (stacked ? 2 : 0), width - valW]);
+  const extent = (r, negative) => types.reduce((sum, t) => {
+    const value = r.parts[t.key] || 0;
+    return sum + (negative ? Math.min(0, value) : Math.max(0, value));
+  }, 0);
+  const min = d3.min(rows, (r) => extent(r, true));
+  const max = d3.max(rows, (r) => extent(r, false));
+  const x = d3.scaleLinear().domain([min, min === max ? 1 : max]).nice().range([lw + (stacked ? 2 : 0), width - valW]);
   const svg = svgEl("svg", { viewBox: `0 0 ${width} ${height}`, width, height, role: "img" });
   host.append(svg);
   const s = d3.select(svg);
@@ -245,20 +251,19 @@ export function stackedBars(host, rows, types, { fmt = money, onPick, labelW = 2
     .text((r) => (stacked ? r.label : (r.label.length > Math.floor(labelW / 7.2) ? r.label.slice(0, Math.floor(labelW / 7.2) - 1).trimEnd() + "…" : r.label)));
   row.each(function (r) {
     const g = d3.select(this);
-    const segs = [];
-    let acc = 0;
+    let negative = 0, positive = 0;
     for (const t of types) {
-      const v = Math.max(0, r.parts[t.key] || 0);
-      if (v > 0) { segs.push({ t, x0: x(acc), x1: x(acc + v) }); acc += v; }
+      const value = r.parts[t.key] || 0;
+      if (!value) continue;
+      const start = value < 0 ? negative : positive;
+      const end = start + value;
+      if (value < 0) negative = end;
+      else positive = end;
+      g.append("rect").attr("class", "bar-segment").attr("fill", t.color)
+        .attr("x", x(Math.min(start, end))).attr("width", Math.abs(x(end) - x(start)))
+        .attr("y", barY).attr("height", bh);
     }
-    segs.forEach((sg, i) => {
-      const last = i === segs.length - 1;
-      const x0 = sg.x0 + (i ? 1 : 0), x1 = Math.max(x0 + 0.5, sg.x1 - (last ? 0 : 1));  // 2px surface gap between segments
-      const rr = last ? Math.min(4, x1 - x0) : 0;
-      g.append("path").attr("fill", sg.t.color)
-        .attr("d", `M${x0},${barY}H${x1 - rr}Q${x1},${barY} ${x1},${barY + rr}V${barY + bh - rr}Q${x1},${barY + bh} ${x1 - rr},${barY + bh}H${x0}Z`);
-    });
-    g.append("text").attr("class", "row-value").attr("x", x(acc) + 6).attr("y", barY + bh / 2).attr("dy", "0.35em").text(fmt(r.total));
+    g.append("text").attr("class", "row-value").attr("x", x(positive) + 6).attr("y", barY + bh / 2).attr("dy", "0.35em").text(fmt(r.total));
   });
   row.on("pointerenter focus", (e, r) => showTip(e, r.tip)).on("pointermove", moveTip).on("pointerleave blur", hideTip);
   if (onPick) {

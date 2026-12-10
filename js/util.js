@@ -29,14 +29,21 @@ export function money(v, { digits } = {}) {
 }
 
 export function moneyWords(v) {
-  const a = Math.abs(v);
-  if (a >= 1e9) return `$${(a / 1e9).toFixed(1)} billion`;
-  if (a >= 1e6) return `$${(a / 1e6).toFixed(1)} million`;
-  return `$${Math.round(a).toLocaleString("en-US")}`;
+  if (!Number.isFinite(v)) return "—";
+  const a = Math.abs(v), prefix = v < 0 ? "−$" : "$";
+  if (a >= 1e9) return `${prefix}${(a / 1e9).toFixed(1)} billion`;
+  if (a >= 1e6) return `${prefix}${(a / 1e6).toFixed(1)} million`;
+  return `${prefix}${Math.round(a).toLocaleString("en-US")}`;
 }
 
 export const perRes = (v) => (v == null || !isFinite(v) ? "—" : `$${Math.round(v).toLocaleString("en-US")}`);
-export const pct = (v) => (v == null || !isFinite(v) ? "—" : v >= 0.1 ? `${(v * 100).toFixed(0)}%` : v >= 0.001 ? `${(v * 100).toFixed(1)}%` : "<0.1%");
+export function pct(v) {
+  if (!Number.isFinite(v)) return "—";
+  if (v === 0) return "0%";
+  const a = Math.abs(v);
+  if (a < 0.001) return v < 0 ? "between −0.1% and 0%" : "<0.1%";
+  return `${v < 0 ? "−" : ""}${(100 * a).toFixed(a >= 0.1 ? 0 : 1)}%`;
+}
 export const count = (v) => Math.round(v).toLocaleString("en-US");
 export const dash = (label) => label.replace(/(\d{4})-(\d{2})/, "$1–$2");
 

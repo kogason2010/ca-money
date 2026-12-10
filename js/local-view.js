@@ -64,9 +64,14 @@ function peers(sel, list = rows) {
     if (state.cmp === "county") return others.filter((r) => r.county === sel.county);
     if (state.cmp === "near") {
       const p = geo.pointFor(sel.name);
-      if (!p) return others.filter((r) => r.county === sel.county);
-      const dist = (r) => { const q = geo.pointFor(r.name); return q ? d3.geoDistance([p[0], p[1]], [q[0], q[1]]) : Infinity; };
-      return others.slice().sort((a, b) => dist(a) - dist(b)).slice(0, 13);
+      if (!p) return [sel];
+      const candidates = [];
+      for (const row of others) {
+        const q = geo.pointFor(row.name);
+        if (row.name !== sel.name && q) candidates.push({ row, distance: d3.geoDistance(p, q) });
+      }
+      candidates.sort((a, b) => a.distance - b.distance || a.row.name.localeCompare(b.row.name));
+      return [sel, ...candidates.slice(0, 12).map((c) => c.row)];
     }
   } else {
     if (state.cmp === "neighbors") {
@@ -102,8 +107,8 @@ const placeName = (r) => (state.kind === "cities" ? r.name : `${r.name} County`)
 function renderText(sel, set) {
   const fy = dash(doc.fiscalYear);
   if (!sel) {
-    $("#local-headline").textContent = state.kind === "cities" ? "What does your city spend per resident?" : "What does your county spend per resident?";
-    $("#local-sub").textContent = `Pick a ${noun()} to see its day-to-day spending on services, and how that compares with its neighbors.`;
+    $("#local-headline").textContent = state.e ? `No spending record for ${placeName({ name: state.e })} in ${fy}.` : `Choose a ${noun()} to view spending.`;
+    $("#local-sub").textContent = `Choose another fiscal year or a different ${noun()} to see reported amounts.`;
     return;
   }
   $("#local-headline").textContent = `${placeName(sel)} spent ${perRes(sel.per.total)} per resident on day-to-day services in ${fy}.`;
@@ -121,6 +126,9 @@ function renderText(sel, set) {
     const vsReport = Math.round((Math.abs(odd.population - odd.dofEstimate) / odd.population) * 100);
     const perResident = Math.round(Math.abs(odd.population / odd.dofEstimate - 1) * 100);
     parts.push(`The Department of Finance estimates ${count(odd.dofEstimate)} for ${odd.dofDate}, ${vsReport}% ${fewer ? "fewer" : "more"} than the report lists; with that figure, per-resident amounts would be ${perResident}% ${fewer ? "higher" : "lower"}.`);
+  }
+  if (state.cmp === "near" && !geo.pointFor(sel.name)) {
+    parts.push("A map location is unavailable for this city. Choose a different comparison group to see peer spending.");
   }
   if (med != null && peersOnly.length >= 2) parts.push(`The median for ${compareLabel(sel, set)} was ${perRes(med)}.`);
   if (sel.capital || sel.debt) {
@@ -208,7 +216,7 @@ function hbar({ host, data, valueKey, highlight, medianValue, onPick, rowH = 30,
 function renderProfile(sel, set) {
   const host = $("#profile-chart");
   $("#profile-title").textContent = sel ? `${placeName(sel)}: spending per resident` : "Spending per resident";
-  if (!sel) { host.replaceChildren(el("p", { class: "empty", text: `Choose a ${noun()} above.` })); $("#profile-sub").textContent = ""; return; }
+  if (!sel) { host.replaceChildren(el("p", { class: "empty", text: `No service amounts available for this selection.` })); $("#profile-sub").textContent = ""; return; }
   const peersOnly = others(sel, set);
   $("#profile-sub").textContent = peersOnly.length >= 2
     ? `By service area in ${dash(doc.fiscalYear)}. The black tick marks the median for ${compareLabel(sel, set)}. Click a row to compare it.`
@@ -269,7 +277,7 @@ function renderRank(sel, set) {
   }
   if (data.some((d) => d.v > clipAt)) host.append(el("p", { class: "small-note", text: "Bars marked with a break run past the end of the scale; their full amount is printed beside them." }));
   if (state.kind === "cities" && state.cmp === "county" && set.length <= 2) {
-    host.append(el("p", { class: "small-note", text: `${sel.county} County has only ${set.length} ${set.length === 1 ? "city" : "cities"}; try “Nearest cities” for a wider comparison.` }));
+    host.append(el("p", { class: "small-note", text: `This year’s comparison includes ${set.length} reporting ${set.length === 1 ? "city" : "cities"} in ${sel.county} County. Choose “Nearest cities” for a wider comparison.` }));
   }
   if (state.kind === "cities" && set.some((r) => r.name === "San Francisco") && sel.name !== "San Francisco") {
     host.append(el("p", { class: "small-note", text: "San Francisco is a combined city and county, so its amounts include county services." }));
@@ -412,7 +420,8 @@ function loadAllLocal(kind) {
 }
 
 let trendToken = 0;
-async function renderTrend(sel) {
+async function renderTrend() {
+  const sel = state.e ? { name: state.e } : null;
   const host = $("#trend-local");
   const token = ++trendToken;
   const svc = groupLabel(state.s);
@@ -423,7 +432,7 @@ async function renderTrend(sel) {
   $("#trend-local-tools").replaceChildren(sel ? trendTools({ adjusted, table: trendOpts.table, canAdjust: !!defl }, (o) => {
     trendOpts = o;
     writeState();
-    renderTrend(selected());
+    renderTrend();
   }) : "");
   if (!sel) { host.replaceChildren(); $("#trend-local-table").replaceChildren(); $("#trend-local-sub").textContent = ""; return; }
   const kind = state.kind;
@@ -476,7 +485,7 @@ async function renderTrend(sel) {
       { current: state.fy });
   } else $("#trend-local-table").replaceChildren();
   const lo = d3.min(groupSizes.filter((n) => n > 0)), hi = d3.max(groupSizes);
-  $("#trend-local-sub").textContent = `${placeName(sel)} each year, against the median for ${compareText()} that year`
+  $("#trend-local-sub").textContent = `${placeName(sel)} each year` + (series.length > 1 ? `, against the median for ${compareText()} that year` : ". Too few reporting peers for a median")
     + (lo && hi && lo !== hi && state.cmp !== "all" ? ` (${lo} to ${hi} places, as reports came in)` : "")
     + (adjusted ? `. In ${dash(defl.base)} dollars, using the California consumer price index.` : ". As spent, not adjusted for inflation.")
     + " Click a year to show it."
@@ -487,7 +496,7 @@ async function renderTrend(sel) {
 function compareText() {
   const sel = selected();
   if (state.kind === "cities") {
-    if (state.cmp === "county") return `other cities in ${sel?.county} County`;
+    if (state.cmp === "county") return sel ? `other cities in ${sel.county} County` : "other cities in the same county";
     if (state.cmp === "near") return "the nearest cities";
     return "cities closest in population";
   }
@@ -576,7 +585,7 @@ function render() {
   renderMap(sel, set);
   renderRank(sel, set);
   renderLines(sel);
-  renderTrend(sel);
+  renderTrend();
   renderSource();
   writeState();
 }
@@ -588,11 +597,23 @@ function writeState() {
 async function load() {
   const years = index[state.kind].years;
   if (!years.includes(state.fy)) state.fy = years[0];
-  doc = await loadJSON(`${DATA}${state.kind}-${state.fy}.json`);
+  const { kind, fy } = state;
+  const result = await loadJSON(`${DATA}${kind}-${fy}.json`);
+  if (state.kind !== kind || state.fy !== fy) return false;
+  doc = result;
   rows = deriveRows(doc);
-  if (!rows.some((r) => r.name === state.e)) state.e = rows.some((r) => r.name === DEFAULT_ENTITY[state.kind]) ? DEFAULT_ENTITY[state.kind] : rows[0]?.name;
+  // Preserve a known place through a gap. An unrecognized bookmark still
+  // opens the default place, as it did before historical selections existed.
+  if (state.e && !rows.some((r) => r.name === state.e)) {
+    const requested = state.e;
+    const history = await loadAllLocal(kind);
+    if (state.kind !== kind || state.fy !== fy || state.e !== requested) return false;
+    if (![...history.values()].some((year) => year.rows.some((r) => r.name === requested))) state.e = null;
+  }
+  if (!state.e) state.e = rows.some((r) => r.name === DEFAULT_ENTITY[kind]) ? DEFAULT_ENTITY[kind] : rows[0]?.name;
   if (state.s !== "total" && !doc.groups.includes(state.s)) state.s = doc.groups[0];
   if (!COMPARE[state.kind].some(([k]) => k === state.cmp)) state.cmp = COMPARE[state.kind][0][0];
+  return true;
 }
 
 async function set_(patch) {
@@ -601,7 +622,7 @@ async function set_(patch) {
   const kindChanged = patch.kind && patch.kind !== state.kind;
   state = { ...state, ...patch };
   if (kindChanged) { state.e = null; state.s = "total"; state.cmp = COMPARE[state.kind][0][0]; }
-  if (kindChanged || patch.fy) await load();
+  if ((kindChanged || patch.fy) && !(await load())) return;
   syncControls();
   render();
 }
@@ -641,7 +662,7 @@ export async function showLocal() {
     kind, fy: h.fy || null, e: h.e || null,
     s: h.s || "total", cmp: h.cmp || COMPARE[kind][0][0],
   };
-  await load();
+  if (!(await load())) return;
   const sel0 = selected();
   if (!h.cmp && kind === "cities" && sel0 && rows.filter((r) => r.county === sel0.county).length < 4) state.cmp = "near";
   syncControls();

@@ -49,7 +49,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from state_pipeline import BLOB, _http_date, fy_label, head, log, now_iso, period_month, request  # noqa: E402
+from state_pipeline import BLOB, _http_date, check_monthly_files, fy_label, head, log, now_iso, period_month, request  # noqa: E402
 import lab_companies as lc  # noqa: E402
 
 FILE_URL = BLOB + "MonthlyVendorTransactionFiles/Vendor_FY{yy:02d}P{pp:02d}.csv"
@@ -296,6 +296,7 @@ def cmd_build(args):
         index = json.loads(index_path.read_text())
     except (OSError, ValueError):
         index = {}
+    check_monthly_files(files, index.get("sourceFiles", {}))
     if not args.full and not plan_changed(files, index):
         log(f"lab: {len(files)} vendor files unchanged; nothing to do")
         return

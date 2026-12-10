@@ -152,10 +152,24 @@ def read_index() -> dict:
 
 
 # -------------------------------------------------------------------- plan
+def check_monthly_files(files: list[dict], required) -> None:
+    """A refresh may add months and revise amounts, but must account for each source once."""
+    seen = set()
+    for source in files:
+        name = source["file"]
+        if name in seen:
+            raise ValueError(f"duplicate monthly file: {name}")
+        seen.add(name)
+    missing = sorted(set(required) - seen)
+    if missing:
+        raise ValueError("missing monthly files: " + ", ".join(missing))
+
+
 def plan_years(files: list[dict], index: dict, full: bool) -> list[int]:
     """All file-years when anything changed (or on a full run), else none."""
     current = {f["file"]: [f["lastModified"], f["size"]] for f in files}
     previous = index.get("sourceFiles") or {}
+    check_monthly_files(files, previous)
     changed = full or index.get("schema") != SCHEMA or current != previous
     return sorted({f["fileYear"] for f in files}) if changed else []
 
@@ -165,6 +179,7 @@ def cmd_plan(args):
     years = plan_years(files, read_index(), args.full)
     log(f"{len(files)} monthly files found; file-years to read: {years or 'none (no changes)'}")
     print(f"years={json.dumps(years)}")
+    print("files=" + json.dumps([f["file"] for f in files]))
 
 
 # ------------------------------------------------------------------- fetch
@@ -433,6 +448,9 @@ def cmd_index(args):
         sources.extend(doc["files"])
         for k, v in doc["stats"].items():
             stats[k] += v
+    required = set(read_index().get("sourceFiles", {}))
+    required.update(json.loads(args.expected_files or "[]"))
+    check_monthly_files(sources, required)
     summaries = {}
     for fy, b in sorted(merged.items()):
         if fy < 2000 or b["rows"] == 0:
@@ -464,6 +482,7 @@ def main(argv=None):
     si = sub.add_parser("index")
     si.add_argument("--incoming", help="folder with part-*.json files from fetch")
     si.add_argument("--expected", default=os.environ.get("EXPECTED_YEARS", ""), help="JSON list of file-years planned")
+    si.add_argument("--expected-files", default=os.environ.get("EXPECTED_FILES", ""), help="JSON list of monthly files from plan")
     si.set_defaults(func=cmd_index)
     args = p.parse_args(argv)
     args.func(args)

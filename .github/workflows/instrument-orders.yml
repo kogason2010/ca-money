@@ -1,0 +1,38 @@
+name: Verify historical instrument purchase orders
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - "scripts/instrument_orders.py"
+      - ".github/workflows/instrument-orders.yml"
+permissions:
+  contents: read
+jobs:
+  reproduce:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v7
+      - name: Download the DGS historical purchase order CSV
+        shell: bash
+        run: |
+          path='dataset/ae343670-f827-4bc8-9d44-2af937d60190/resource/bb82edc5-9c78-44e2-8947-68ece26197c5/download/purchase-order-data-2012-2015-.csv'
+          for host in publish.data.ca.gov data.ca.gov lab.data.ca.gov; do
+            if curl --fail --location --max-time 120 --silent --show-error "https://$host/$path" -o "$RUNNER_TEMP/orders.csv" && head -c 4096 "$RUNNER_TEMP/orders.csv" | grep -qi 'supplier name'; then exit 0; fi
+          done
+          exit 1
+      - name: Build supplier and instrument family breakdown
+        run: python scripts/instrument_orders.py "$RUNNER_TEMP/orders.csv" /tmp/instrument-orders.json
+      - name: Report the reproducible snapshot
+        run: |
+          python - <<'PY'
+          import base64, gzip
+          from pathlib import Path
+          content = base64.b64encode(gzip.compress(Path('/tmp/instrument-orders.json').read_bytes(), mtime=0)).decode()
+          for start in range(0, len(content), 2000):
+              print("snapshot-part", start, content[start:start+2000])
+          PY
+      - uses: actions/upload-artifact@v7
+        with:
+          name: instrument-orders
+          path: /tmp/instrument-orders.json

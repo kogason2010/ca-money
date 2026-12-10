@@ -3,6 +3,8 @@ import io
 import json
 import sys
 import unittest
+from tempfile import TemporaryDirectory
+from types import SimpleNamespace
 from unittest.mock import patch
 from pathlib import Path
 
@@ -60,6 +62,33 @@ class StatePipelineTests(unittest.TestCase):
         files[3]["lastModified"] = "b"
         self.assertEqual(sp.plan_years(files, index, full=False), [2023, 2024])
         self.assertEqual(sp.plan_years(files[:3], {"schema": 1}, full=False), [2023])
+
+    def test_state_plan_rejects_a_missing_published_month_even_on_full_rebuild(self):
+        files = [{"file": "P01", "fileYear": 2025, "lastModified": "today", "size": 10}]
+        previous = {"sourceFiles": {"P01": ["old", 9], "P02": ["old", 8]}}
+        for full in (True, False):
+            with self.assertRaisesRegex(ValueError, "missing monthly files: P02"):
+                sp.plan_years(files, previous, full)
+
+    def test_state_index_checks_planned_months_before_writing(self):
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            incoming = root / "parts"
+            incoming.mkdir()
+            snapshot = root / "fy2025-26.json"
+            snapshot.write_text("previously published data")
+            index = root / "index.json"
+            index.write_text('{"sourceFiles":{"P01":["old",1]}}')
+            args = SimpleNamespace(incoming=str(incoming), expected="[2025]", expected_files='["P01","P02"]')
+            with patch.object(sp, "DATA_DIR", root):
+                for names, error in [(["P01"], "missing monthly files: P02"),
+                                     (["P01", "P01", "P02"], "duplicate monthly file: P01")]:
+                    doc = {"years": {}, "files": [{"file": n} for n in names], "stats": {}}
+                    (incoming / "part-2025.json").write_text(json.dumps(doc))
+                    with self.assertRaisesRegex(ValueError, error):
+                        sp.cmd_index(args)
+                    self.assertEqual(snapshot.read_text(), "previously published data")
+                    self.assertIn("P01", json.loads(index.read_text())["sourceFiles"])
 
     def test_rows_are_assigned_to_their_own_fiscal_year(self):
         with open(FIXTURE, newline="") as fh:
@@ -269,6 +298,17 @@ class LabTests(unittest.TestCase):
             for pat in info["patterns"]:
                 self.assertTrue(pat.startswith("^"), f"{name}: unanchored pattern {pat}")
                 re.compile(pat)
+
+    def test_vendor_build_keeps_previous_data_when_a_month_disappears(self):
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "index.json").write_text('{"sourceFiles":{"P01":[],"P02":[]}}')
+            with patch.object(lab, "DATA_DIR", root), patch.object(lab, "discover_files", return_value=[{"file": "P02"}]), \
+                    patch.object(lab, "stream") as stream:
+                for full in (True, False):
+                    with self.assertRaisesRegex(ValueError, "missing monthly files: P01"):
+                        lab.cmd_build(SimpleNamespace(full=full))
+                stream.assert_not_called()
 
     def test_purchase_types(self):
         pt = lab.purchase_type

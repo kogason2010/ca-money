@@ -30,6 +30,7 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       years: ${{ steps.plan.outputs.years }}
+      files: ${{ steps.plan.outputs.files }}
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
@@ -85,6 +86,7 @@ jobs:
         if: needs.state.result == 'success'
         env:
           EXPECTED_YEARS: ${{ needs.plan.outputs.years }}
+          EXPECTED_FILES: ${{ needs.plan.outputs.files }}
         run: python scripts/state_pipeline.py index --incoming out/state
       - name: Update city and county data
         run: python scripts/local_pipeline.py all

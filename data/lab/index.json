@@ -1,12 +1,12 @@
 {
  "schema": 2,
  "companiesVersion": "2",
- "generatedAt": "2026-12-05T05:19:20Z",
+ "generatedAt": "2026-12-10T05:48:15Z",
  "default": "2025-26",
  "source": {
   "name": "Open FI$Cal monthly vendor transaction files",
   "url": "https://open.fiscal.ca.gov/monthly_vendor_transaction.html",
-  "filesUpdated": "Sat, 07 Nov 2026 23:19:22 GMT"
+  "filesUpdated": "Sat, 05 Dec 2026 18:44:42 GMT"
  },
  "segments": {
   "instruments": {
@@ -355,498 +355,502 @@
   ]
  ],
  "stats": {
-  "rows": 27056942,
-  "matched": 57473,
+  "rows": 27374949,
+  "matched": 57910,
   "skipped": 0
  },
  "sourceFiles": {
   "Vendor_FY16P01.csv": [
-   "Sat, 07 Nov 2026 21:18:11 GMT",
+   "Sat, 05 Dec 2026 18:38:35 GMT",
    4579360
   ],
   "Vendor_FY16P02.csv": [
-   "Sat, 07 Nov 2026 21:18:38 GMT",
+   "Sat, 05 Dec 2026 18:38:22 GMT",
    5380811
   ],
   "Vendor_FY16P03.csv": [
-   "Sat, 07 Nov 2026 21:18:41 GMT",
+   "Sat, 05 Dec 2026 18:38:21 GMT",
    4550904
   ],
   "Vendor_FY16P04.csv": [
-   "Sat, 07 Nov 2026 21:19:24 GMT",
+   "Sat, 05 Dec 2026 18:38:28 GMT",
    5668424
   ],
   "Vendor_FY16P05.csv": [
-   "Sat, 07 Nov 2026 21:18:06 GMT",
-   6444922
+   "Sat, 05 Dec 2026 18:38:18 GMT",
+   6444451
   ],
   "Vendor_FY16P06.csv": [
-   "Sat, 07 Nov 2026 21:17:36 GMT",
+   "Sat, 05 Dec 2026 18:38:40 GMT",
    6400014
   ],
   "Vendor_FY16P07.csv": [
-   "Sat, 07 Nov 2026 21:18:15 GMT",
+   "Sat, 05 Dec 2026 18:38:48 GMT",
    7062658
   ],
   "Vendor_FY16P08.csv": [
-   "Sat, 07 Nov 2026 21:18:22 GMT",
+   "Sat, 05 Dec 2026 18:38:38 GMT",
    6556180
   ],
   "Vendor_FY16P09.csv": [
-   "Sat, 07 Nov 2026 21:18:30 GMT",
+   "Sat, 05 Dec 2026 18:38:37 GMT",
    7687295
   ],
   "Vendor_FY16P10.csv": [
-   "Sat, 07 Nov 2026 21:17:51 GMT",
+   "Sat, 05 Dec 2026 18:38:27 GMT",
    8192399
   ],
   "Vendor_FY16P11.csv": [
-   "Sat, 07 Nov 2026 21:18:44 GMT",
+   "Sat, 05 Dec 2026 18:38:50 GMT",
    9782918
   ],
   "Vendor_FY16P12.csv": [
-   "Sat, 07 Nov 2026 21:17:54 GMT",
+   "Sat, 05 Dec 2026 18:38:48 GMT",
    8903354
   ],
   "Vendor_FY17P01.csv": [
-   "Sat, 07 Nov 2026 21:17:42 GMT",
-   22601023
+   "Sat, 05 Dec 2026 18:38:33 GMT",
+   22601017
   ],
   "Vendor_FY17P02.csv": [
-   "Sat, 07 Nov 2026 21:18:02 GMT",
+   "Sat, 05 Dec 2026 18:38:46 GMT",
    25850502
   ],
   "Vendor_FY17P03.csv": [
-   "Sat, 07 Nov 2026 21:17:45 GMT",
-   24587979
+   "Sat, 05 Dec 2026 18:38:52 GMT",
+   24587994
   ],
   "Vendor_FY17P04.csv": [
-   "Sat, 07 Nov 2026 21:18:38 GMT",
-   38329882
+   "Sat, 05 Dec 2026 18:38:25 GMT",
+   38329936
   ],
   "Vendor_FY17P05.csv": [
-   "Sat, 07 Nov 2026 21:18:28 GMT",
-   34058570
+   "Sat, 05 Dec 2026 18:38:41 GMT",
+   34058765
   ],
   "Vendor_FY17P06.csv": [
-   "Sat, 07 Nov 2026 21:18:29 GMT",
-   32864068
+   "Sat, 05 Dec 2026 18:38:19 GMT",
+   32864083
   ],
   "Vendor_FY17P07.csv": [
-   "Sat, 07 Nov 2026 21:17:59 GMT",
+   "Sat, 05 Dec 2026 18:38:46 GMT",
    33798065
   ],
   "Vendor_FY17P08.csv": [
-   "Sat, 07 Nov 2026 21:18:42 GMT",
-   29293068
+   "Sat, 05 Dec 2026 18:38:19 GMT",
+   29293074
   ],
   "Vendor_FY17P09.csv": [
-   "Sat, 07 Nov 2026 21:18:21 GMT",
-   37794128
+   "Sat, 05 Dec 2026 18:38:35 GMT",
+   37794139
   ],
   "Vendor_FY17P10.csv": [
-   "Sat, 07 Nov 2026 21:17:48 GMT",
-   35901944
+   "Sat, 05 Dec 2026 18:38:29 GMT",
+   35901959
   ],
   "Vendor_FY17P11.csv": [
-   "Sat, 07 Nov 2026 21:18:35 GMT",
-   42884900
+   "Sat, 05 Dec 2026 18:38:46 GMT",
+   42884906
   ],
   "Vendor_FY17P12.csv": [
-   "Sat, 07 Nov 2026 21:18:37 GMT",
-   41426577
+   "Sat, 05 Dec 2026 18:38:35 GMT",
+   41426589
   ],
   "Vendor_FY18P01.csv": [
-   "Sat, 07 Nov 2026 21:41:18 GMT",
-   41755023
+   "Sat, 05 Dec 2026 18:39:19 GMT",
+   41755472
   ],
   "Vendor_FY18P02.csv": [
-   "Sat, 07 Nov 2026 21:42:01 GMT",
-   49447243
+   "Sat, 05 Dec 2026 18:39:00 GMT",
+   49446835
   ],
   "Vendor_FY18P03.csv": [
-   "Sat, 07 Nov 2026 21:42:05 GMT",
-   37986347
+   "Sat, 05 Dec 2026 18:39:05 GMT",
+   37986353
   ],
   "Vendor_FY18P04.csv": [
-   "Sat, 07 Nov 2026 21:42:34 GMT",
+   "Sat, 05 Dec 2026 18:39:11 GMT",
    47490585
   ],
   "Vendor_FY18P05.csv": [
-   "Sat, 07 Nov 2026 21:41:19 GMT",
-   44337011
+   "Sat, 05 Dec 2026 18:38:55 GMT",
+   44337043
   ],
   "Vendor_FY18P06.csv": [
-   "Sat, 07 Nov 2026 21:38:00 GMT",
-   46498592
+   "Sat, 05 Dec 2026 18:39:26 GMT",
+   46498600
   ],
   "Vendor_FY18P07.csv": [
-   "Sat, 07 Nov 2026 21:41:27 GMT",
-   48887742
+   "Sat, 05 Dec 2026 18:39:50 GMT",
+   48887779
   ],
   "Vendor_FY18P08.csv": [
-   "Sat, 07 Nov 2026 21:41:33 GMT",
-   41256771
+   "Sat, 05 Dec 2026 18:39:25 GMT",
+   41256778
   ],
   "Vendor_FY18P09.csv": [
-   "Sat, 07 Nov 2026 21:41:38 GMT",
-   47188434
+   "Sat, 05 Dec 2026 18:39:32 GMT",
+   47188450
   ],
   "Vendor_FY18P10.csv": [
-   "Sat, 07 Nov 2026 21:41:03 GMT",
-   52267555
+   "Sat, 05 Dec 2026 18:39:11 GMT",
+   52267559
   ],
   "Vendor_FY18P11.csv": [
-   "Sat, 07 Nov 2026 21:42:22 GMT",
-   59887928
+   "Sat, 05 Dec 2026 18:39:44 GMT",
+   59887942
   ],
   "Vendor_FY18P12.csv": [
-   "Sat, 07 Nov 2026 21:41:09 GMT",
-   45030891
+   "Sat, 05 Dec 2026 18:39:36 GMT",
+   45030897
   ],
   "Vendor_FY19P01.csv": [
-   "Sat, 07 Nov 2026 21:40:46 GMT",
-   149333765
+   "Sat, 05 Dec 2026 18:39:23 GMT",
+   149333746
   ],
   "Vendor_FY19P02.csv": [
-   "Sat, 07 Nov 2026 21:41:24 GMT",
-   148082552
+   "Sat, 05 Dec 2026 18:39:48 GMT",
+   148082559
   ],
   "Vendor_FY19P03.csv": [
-   "Sat, 07 Nov 2026 21:40:58 GMT",
-   124169256
+   "Sat, 05 Dec 2026 18:40:02 GMT",
+   124169286
   ],
   "Vendor_FY19P04.csv": [
-   "Sat, 07 Nov 2026 21:42:12 GMT",
-   150700927
+   "Sat, 05 Dec 2026 18:39:16 GMT",
+   150700937
   ],
   "Vendor_FY19P05.csv": [
-   "Sat, 07 Nov 2026 21:41:43 GMT",
+   "Sat, 05 Dec 2026 18:39:39 GMT",
    120209818
   ],
   "Vendor_FY19P06.csv": [
-   "Sat, 07 Nov 2026 21:41:50 GMT",
-   138576384
+   "Sat, 05 Dec 2026 18:39:06 GMT",
+   138576398
   ],
   "Vendor_FY19P07.csv": [
-   "Sat, 07 Nov 2026 21:41:13 GMT",
-   132878002
+   "Sat, 05 Dec 2026 18:39:59 GMT",
+   132878012
   ],
   "Vendor_FY19P08.csv": [
-   "Sat, 07 Nov 2026 21:42:17 GMT",
-   123750580
+   "Sat, 05 Dec 2026 18:39:02 GMT",
+   123750581
   ],
   "Vendor_FY19P09.csv": [
-   "Sat, 07 Nov 2026 21:41:29 GMT",
-   134081072
+   "Sat, 05 Dec 2026 18:39:31 GMT",
+   134081067
   ],
   "Vendor_FY19P10.csv": [
-   "Sat, 07 Nov 2026 21:41:13 GMT",
-   122978251
+   "Sat, 05 Dec 2026 18:39:21 GMT",
+   122978249
   ],
   "Vendor_FY19P11.csv": [
-   "Sat, 07 Nov 2026 21:41:56 GMT",
-   121091709
+   "Sat, 05 Dec 2026 18:39:51 GMT",
+   121091698
   ],
   "Vendor_FY19P12.csv": [
-   "Sat, 07 Nov 2026 21:42:00 GMT",
-   134653699
+   "Sat, 05 Dec 2026 18:39:39 GMT",
+   134653696
   ],
   "Vendor_FY20P01.csv": [
-   "Sat, 07 Nov 2026 22:02:31 GMT",
-   101512868
+   "Sat, 05 Dec 2026 18:40:45 GMT",
+   101512856
   ],
   "Vendor_FY20P02.csv": [
-   "Sat, 07 Nov 2026 22:03:14 GMT",
-   96034586
+   "Sat, 05 Dec 2026 18:40:14 GMT",
+   96034598
   ],
   "Vendor_FY20P03.csv": [
-   "Sat, 07 Nov 2026 22:03:17 GMT",
-   99946489
+   "Sat, 05 Dec 2026 18:40:28 GMT",
+   99946488
   ],
   "Vendor_FY20P04.csv": [
-   "Sat, 07 Nov 2026 22:03:38 GMT",
-   102116597
+   "Sat, 05 Dec 2026 18:40:28 GMT",
+   102116617
   ],
   "Vendor_FY20P05.csv": [
-   "Sat, 07 Nov 2026 22:02:37 GMT",
-   104736910
+   "Sat, 05 Dec 2026 18:40:02 GMT",
+   104736914
   ],
   "Vendor_FY20P06.csv": [
-   "Sat, 07 Nov 2026 21:58:32 GMT",
-   110144536
+   "Sat, 05 Dec 2026 18:40:42 GMT",
+   110144548
   ],
   "Vendor_FY20P07.csv": [
-   "Sat, 07 Nov 2026 22:02:51 GMT",
-   105134578
+   "Sat, 05 Dec 2026 18:41:15 GMT",
+   105134584
   ],
   "Vendor_FY20P08.csv": [
-   "Sat, 07 Nov 2026 22:02:56 GMT",
-   97163817
+   "Sat, 05 Dec 2026 18:40:46 GMT",
+   97163828
   ],
   "Vendor_FY20P09.csv": [
-   "Sat, 07 Nov 2026 22:02:59 GMT",
-   110456072
+   "Sat, 05 Dec 2026 18:40:56 GMT",
+   110456082
   ],
   "Vendor_FY20P10.csv": [
-   "Sat, 07 Nov 2026 22:01:57 GMT",
-   113553593
+   "Sat, 05 Dec 2026 18:40:24 GMT",
+   113553603
   ],
   "Vendor_FY20P11.csv": [
-   "Sat, 07 Nov 2026 22:03:30 GMT",
-   110457679
+   "Sat, 05 Dec 2026 18:41:08 GMT",
+   110457689
   ],
   "Vendor_FY20P12.csv": [
-   "Sat, 07 Nov 2026 22:02:04 GMT",
-   107232560
+   "Sat, 05 Dec 2026 18:40:54 GMT",
+   107232606
   ],
   "Vendor_FY21P01.csv": [
-   "Sat, 07 Nov 2026 21:59:49 GMT",
-   113910439
+   "Sat, 05 Dec 2026 18:40:34 GMT",
+   113910436
   ],
   "Vendor_FY21P02.csv": [
-   "Sat, 07 Nov 2026 22:02:46 GMT",
-   110001372
+   "Sat, 05 Dec 2026 18:41:16 GMT",
+   110001820
   ],
   "Vendor_FY21P03.csv": [
-   "Sat, 07 Nov 2026 22:01:44 GMT",
-   108320148
+   "Sat, 05 Dec 2026 18:41:25 GMT",
+   108320182
   ],
   "Vendor_FY21P04.csv": [
-   "Sat, 07 Nov 2026 22:03:24 GMT",
-   123845334
+   "Sat, 05 Dec 2026 18:40:33 GMT",
+   123845385
   ],
   "Vendor_FY21P05.csv": [
-   "Sat, 07 Nov 2026 22:03:05 GMT",
-   104830010
+   "Sat, 05 Dec 2026 18:41:07 GMT",
+   104830034
   ],
   "Vendor_FY21P06.csv": [
-   "Sat, 07 Nov 2026 22:03:07 GMT",
-   130578001
+   "Sat, 05 Dec 2026 18:40:15 GMT",
+   130578025
   ],
   "Vendor_FY21P07.csv": [
-   "Sat, 07 Nov 2026 22:02:28 GMT",
-   113535518
+   "Sat, 05 Dec 2026 18:41:28 GMT",
+   113535528
   ],
   "Vendor_FY21P08.csv": [
-   "Sat, 07 Nov 2026 22:03:26 GMT",
+   "Sat, 05 Dec 2026 18:40:14 GMT",
    99288064
   ],
   "Vendor_FY21P09.csv": [
-   "Sat, 07 Nov 2026 22:02:57 GMT",
-   127556139
+   "Sat, 05 Dec 2026 18:40:56 GMT",
+   127556132
   ],
   "Vendor_FY21P10.csv": [
-   "Sat, 07 Nov 2026 22:02:15 GMT",
-   118510357
+   "Sat, 05 Dec 2026 18:40:34 GMT",
+   118510360
   ],
   "Vendor_FY21P11.csv": [
-   "Sat, 07 Nov 2026 22:03:09 GMT",
-   130713535
+   "Sat, 05 Dec 2026 18:41:14 GMT",
+   130713534
   ],
   "Vendor_FY21P12.csv": [
-   "Sat, 07 Nov 2026 22:03:14 GMT",
+   "Sat, 05 Dec 2026 18:41:04 GMT",
    124748719
   ],
   "Vendor_FY22P01.csv": [
-   "Sat, 07 Nov 2026 22:26:37 GMT",
-   114746075
+   "Sat, 05 Dec 2026 18:42:17 GMT",
+   114746069
   ],
   "Vendor_FY22P02.csv": [
-   "Sat, 07 Nov 2026 22:28:55 GMT",
-   118852815
+   "Sat, 05 Dec 2026 18:41:38 GMT",
+   118852813
   ],
   "Vendor_FY22P03.csv": [
-   "Sat, 07 Nov 2026 22:29:06 GMT",
-   110869191
+   "Sat, 05 Dec 2026 18:41:49 GMT",
+   110869187
   ],
   "Vendor_FY22P04.csv": [
-   "Sat, 07 Nov 2026 22:29:31 GMT",
-   122696867
+   "Sat, 05 Dec 2026 18:41:54 GMT",
+   122696883
   ],
   "Vendor_FY22P05.csv": [
-   "Sat, 07 Nov 2026 22:28:41 GMT",
-   124956463
+   "Sat, 05 Dec 2026 18:41:22 GMT",
+   124956526
   ],
   "Vendor_FY22P06.csv": [
-   "Sat, 07 Nov 2026 22:23:01 GMT",
-   122549398
+   "Sat, 05 Dec 2026 18:42:05 GMT",
+   122549438
   ],
   "Vendor_FY22P07.csv": [
-   "Sat, 07 Nov 2026 22:27:39 GMT",
-   121623374
+   "Sat, 05 Dec 2026 18:42:45 GMT",
+   121623383
   ],
   "Vendor_FY22P08.csv": [
-   "Sat, 07 Nov 2026 22:28:02 GMT",
-   111150891
+   "Sat, 05 Dec 2026 18:42:09 GMT",
+   111150903
   ],
   "Vendor_FY22P09.csv": [
-   "Sat, 07 Nov 2026 22:28:13 GMT",
+   "Sat, 05 Dec 2026 18:42:20 GMT",
    132586780
   ],
   "Vendor_FY22P10.csv": [
-   "Sat, 07 Nov 2026 22:25:52 GMT",
-   124306543
+   "Sat, 05 Dec 2026 18:41:46 GMT",
+   124306545
   ],
   "Vendor_FY22P11.csv": [
-   "Sat, 07 Nov 2026 22:29:16 GMT",
-   153136835
+   "Sat, 05 Dec 2026 18:42:34 GMT",
+   153136829
   ],
   "Vendor_FY22P12.csv": [
-   "Sat, 07 Nov 2026 22:26:02 GMT",
-   130545236
+   "Sat, 05 Dec 2026 18:42:27 GMT",
+   130545240
   ],
   "Vendor_FY23P01.csv": [
-   "Sat, 07 Nov 2026 22:23:15 GMT",
-   136099315
+   "Sat, 05 Dec 2026 18:42:05 GMT",
+   136099289
   ],
   "Vendor_FY23P02.csv": [
-   "Sat, 07 Nov 2026 22:26:51 GMT",
-   125650043
+   "Sat, 05 Dec 2026 18:42:37 GMT",
+   125650035
   ],
   "Vendor_FY23P03.csv": [
-   "Sat, 07 Nov 2026 22:25:42 GMT",
-   117430796
+   "Sat, 05 Dec 2026 18:42:49 GMT",
+   117430804
   ],
   "Vendor_FY23P04.csv": [
-   "Sat, 07 Nov 2026 22:29:22 GMT",
-   141474226
+   "Sat, 05 Dec 2026 18:42:01 GMT",
+   141474242
   ],
   "Vendor_FY23P05.csv": [
-   "Sat, 07 Nov 2026 22:28:22 GMT",
-   115490013
+   "Sat, 05 Dec 2026 18:42:27 GMT",
+   115489988
   ],
   "Vendor_FY23P06.csv": [
-   "Sat, 07 Nov 2026 22:28:32 GMT",
-   121449972
+   "Sat, 05 Dec 2026 18:41:35 GMT",
+   121449964
   ],
   "Vendor_FY23P07.csv": [
-   "Sat, 07 Nov 2026 22:26:19 GMT",
-   127706876
+   "Sat, 05 Dec 2026 18:43:02 GMT",
+   127706912
   ],
   "Vendor_FY23P08.csv": [
-   "Sat, 07 Nov 2026 22:29:10 GMT",
-   116245988
+   "Sat, 05 Dec 2026 18:41:42 GMT",
+   116245984
   ],
   "Vendor_FY23P09.csv": [
-   "Sat, 07 Nov 2026 22:27:51 GMT",
-   123381469
+   "Sat, 05 Dec 2026 18:42:15 GMT",
+   123381503
   ],
   "Vendor_FY23P10.csv": [
-   "Sat, 07 Nov 2026 22:26:03 GMT",
-   129815881
+   "Sat, 05 Dec 2026 18:41:54 GMT",
+   129815925
   ],
   "Vendor_FY23P11.csv": [
-   "Sat, 07 Nov 2026 22:28:52 GMT",
-   137751582
+   "Sat, 05 Dec 2026 18:42:35 GMT",
+   137751565
   ],
   "Vendor_FY23P12.csv": [
-   "Sat, 07 Nov 2026 22:28:45 GMT",
-   106613055
+   "Sat, 05 Dec 2026 18:42:25 GMT",
+   106613067
   ],
   "Vendor_FY24P01.csv": [
-   "Sat, 07 Nov 2026 22:52:36 GMT",
-   135156792
+   "Sat, 05 Dec 2026 18:43:45 GMT",
+   135156772
   ],
   "Vendor_FY24P02.csv": [
-   "Sat, 07 Nov 2026 22:55:30 GMT",
-   118447970
+   "Sat, 05 Dec 2026 18:43:01 GMT",
+   118447975
   ],
   "Vendor_FY24P03.csv": [
-   "Sat, 07 Nov 2026 22:55:53 GMT",
-   121586761
+   "Sat, 05 Dec 2026 18:43:14 GMT",
+   121586779
   ],
   "Vendor_FY24P04.csv": [
-   "Sat, 07 Nov 2026 22:56:20 GMT",
-   143143476
+   "Sat, 05 Dec 2026 18:43:20 GMT",
+   143143607
   ],
   "Vendor_FY24P05.csv": [
-   "Sat, 07 Nov 2026 22:55:14 GMT",
-   121246675
+   "Sat, 05 Dec 2026 18:42:47 GMT",
+   121246723
   ],
   "Vendor_FY24P06.csv": [
-   "Sat, 07 Nov 2026 22:48:23 GMT",
-   130966291
+   "Sat, 05 Dec 2026 18:43:38 GMT",
+   130966343
   ],
   "Vendor_FY24P07.csv": [
-   "Sat, 07 Nov 2026 22:54:25 GMT",
-   133725507
+   "Sat, 05 Dec 2026 18:44:21 GMT",
+   133725579
   ],
   "Vendor_FY24P08.csv": [
-   "Sat, 07 Nov 2026 22:54:34 GMT",
-   124373225
+   "Sat, 05 Dec 2026 18:43:42 GMT",
+   124373257
   ],
   "Vendor_FY24P09.csv": [
-   "Sat, 07 Nov 2026 22:54:47 GMT",
-   126819433
+   "Sat, 05 Dec 2026 18:43:52 GMT",
+   126819605
   ],
   "Vendor_FY24P10.csv": [
-   "Sat, 07 Nov 2026 22:51:36 GMT",
-   139397224
+   "Sat, 05 Dec 2026 18:43:12 GMT",
+   139397326
   ],
   "Vendor_FY24P11.csv": [
-   "Sat, 07 Nov 2026 22:56:06 GMT",
-   136794465
+   "Sat, 05 Dec 2026 18:44:18 GMT",
+   136794674
   ],
   "Vendor_FY24P12.csv": [
-   "Sat, 07 Nov 2026 22:51:57 GMT",
-   130682927
+   "Sat, 05 Dec 2026 18:44:01 GMT",
+   130683103
   ],
   "Vendor_FY25P01.csv": [
-   "Sat, 07 Nov 2026 22:48:37 GMT",
-   152366271
+   "Sat, 05 Dec 2026 18:43:36 GMT",
+   152366299
   ],
   "Vendor_FY25P02.csv": [
-   "Sat, 07 Nov 2026 22:52:46 GMT",
-   122460921
+   "Sat, 05 Dec 2026 18:44:18 GMT",
+   122461021
   ],
   "Vendor_FY25P03.csv": [
-   "Sat, 07 Nov 2026 22:51:24 GMT",
-   142145486
+   "Sat, 05 Dec 2026 18:44:27 GMT",
+   142145689
   ],
   "Vendor_FY25P04.csv": [
-   "Sat, 07 Nov 2026 22:56:10 GMT",
-   161301885
+   "Sat, 05 Dec 2026 18:43:28 GMT",
+   161301908
   ],
   "Vendor_FY25P05.csv": [
-   "Sat, 07 Nov 2026 22:54:57 GMT",
-   117810279
+   "Sat, 05 Dec 2026 18:43:55 GMT",
+   117810379
   ],
   "Vendor_FY25P06.csv": [
-   "Sat, 07 Nov 2026 22:55:07 GMT",
-   148131041
+   "Sat, 05 Dec 2026 18:42:58 GMT",
+   148131096
   ],
   "Vendor_FY25P07.csv": [
-   "Sat, 07 Nov 2026 22:52:23 GMT",
-   140250754
+   "Sat, 05 Dec 2026 18:44:34 GMT",
+   140290859
   ],
   "Vendor_FY25P08.csv": [
-   "Sat, 07 Nov 2026 22:55:53 GMT",
-   112009432
+   "Sat, 05 Dec 2026 18:43:09 GMT",
+   112009439
   ],
   "Vendor_FY25P09.csv": [
-   "Sat, 07 Nov 2026 22:54:32 GMT",
-   134570957
+   "Sat, 05 Dec 2026 18:43:49 GMT",
+   134570938
   ],
   "Vendor_FY25P10.csv": [
-   "Sat, 07 Nov 2026 22:52:11 GMT",
-   160109783
+   "Sat, 05 Dec 2026 18:43:32 GMT",
+   160110004
   ],
   "Vendor_FY25P11.csv": [
-   "Sat, 07 Nov 2026 22:55:29 GMT",
-   156483058
+   "Sat, 05 Dec 2026 18:44:08 GMT",
+   156483943
   ],
   "Vendor_FY25P12.csv": [
-   "Sat, 07 Nov 2026 22:55:19 GMT",
-   135476228
+   "Sat, 05 Dec 2026 18:44:05 GMT",
+   135713166
   ],
   "Vendor_FY26P01.csv": [
-   "Sat, 07 Nov 2026 23:16:22 GMT",
-   144452801
+   "Sat, 05 Dec 2026 18:44:42 GMT",
+   144613231
   ],
   "Vendor_FY26P02.csv": [
-   "Sat, 07 Nov 2026 23:19:22 GMT",
-   123577484
+   "Sat, 05 Dec 2026 18:44:29 GMT",
+   124942397
+  ],
+  "Vendor_FY26P03.csv": [
+   "Sat, 05 Dec 2026 18:44:38 GMT",
+   135959795
   ]
  },
  "years": [
@@ -855,9 +859,9 @@
    "beginYear": 2026,
    "file": "fy2026-27.json",
    "complete": false,
-   "through": "August 2026",
-   "cents": 360306455,
-   "companies": 36,
+   "through": "September 2026",
+   "cents": 661471105,
+   "companies": 41,
    "departments": 17
   },
   {

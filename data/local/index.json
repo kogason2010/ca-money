@@ -430,6 +430,33 @@
   "corrections": [],
   "checks": [
    {
+    "fiscalYear": "2024-25",
+    "entities": 57,
+    "matched": 2,
+    "mismatched": [
+     "Alameda",
+     "Alpine",
+     "Amador",
+     "Butte",
+     "Calaveras",
+     "Colusa",
+     "Contra Costa",
+     "Del Norte",
+     "El Dorado",
+     "Fresno",
+     "Glenn",
+     "Humboldt",
+     "Imperial",
+     "Inyo",
+     "Kern",
+     "Kings",
+     "Lake",
+     "Los Angeles",
+     "Madera",
+     "Marin"
+    ]
+   },
+   {
     "fiscalYear": "2023-24",
     "entities": 57,
     "matched": 57,
@@ -521,5 +548,5 @@
    "unmatched": []
   }
  },
- "generatedAt": "2026-12-02T00:51:20Z"
+ "generatedAt": "2026-12-10T05:43:50Z"
 }

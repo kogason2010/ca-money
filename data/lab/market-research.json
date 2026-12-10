@@ -1,0 +1,453 @@
+{
+  "companies": [
+    {
+      "name": "Shimadzu",
+      "ticker": "Tokyo · 7701",
+      "period": "March 31, 2026",
+      "prior": "March 31, 2025",
+      "currency": "JPY",
+      "company": [
+        539047,
+        560728
+      ],
+      "scope": "Analytical & Measuring Instruments",
+      "segment": [
+        347915,
+        364908
+      ],
+      "insight": "LC, MS and GC together generated ¥231.4 billion. Shimadzu reported 7% growth for this group including currency effects and 6% excluding them. Individual LC, MS and GC revenues are undisclosed in this table.",
+      "groups": [
+        {
+          "name": "Product mix within Analytical & Measuring Instruments",
+          "note": "Product figures are rounded to ¥0.1 billion in the presentation.",
+          "rows": [
+            [
+              "LC, MS and GC combined",
+              216800,
+              231400
+            ],
+            [
+              "Other analytical and measuring products",
+              131100,
+              133500
+            ]
+          ]
+        },
+        {
+          "name": "Geography within Analytical & Measuring Instruments",
+          "rows": [
+            [
+              "Japan",
+              131029,
+              138002
+            ],
+            [
+              "Outside Japan",
+              216886,
+              226906
+            ]
+          ]
+        },
+        {
+          "name": "Selected overseas markets within Analytical & Measuring Instruments",
+          "note": "These markets are part of the overseas total above. Regional sales are rounded to ¥0.1 billion. Shimadzu attributed North American MS growth to clinical demand and described LC and GC demand there as sluggish.",
+          "rows": [
+            [
+              "North America",
+              50200,
+              52300
+            ],
+            [
+              "Europe",
+              47800,
+              54000
+            ],
+            [
+              "China",
+              70100,
+              69900
+            ],
+            [
+              "Other Asian countries",
+              27200,
+              29600
+            ]
+          ]
+        }
+      ],
+      "sources": [
+        [
+          "Consolidated financial results · external sales",
+          "https://www.shimadzu.com/sites/shimadzu.com/files/ir/m50v/vg1mvt19a00h4bsv.pdf#page=7"
+        ],
+        [
+          "FY2025 results presentation · slide 7",
+          "https://www.shimadzu.com/sites/shimadzu.com/files/ir/h20n/iw45k0hhxab9bnko.pdf#page=7"
+        ],
+        [
+          "FY2025 regional sales · slide 35",
+          "https://www.shimadzu.com/sites/shimadzu.com/files/ir/h20n/iw45k0hhxab9bnko.pdf#page=35"
+        ]
+      ]
+    },
+    {
+      "name": "Waters",
+      "ticker": "NYSE · WAT",
+      "period": "December 31, 2025",
+      "prior": "December 31, 2024",
+      "currency": "USD",
+      "company": [
+        2958.387,
+        3165.286
+      ],
+      "scope": "Waters product and service lines, excluding TA",
+      "segment": [
+        2604.421,
+        2813.446
+      ],
+      "insight": "Consumables and Waters service together exceeded instrument-system sales. These annual figures predate the February 2026 combination with BD’s Biosciences & Diagnostic Solutions businesses.",
+      "groups": [
+        {
+          "name": "Waters product and service mix, excluding TA",
+          "rows": [
+            [
+              "Instrument systems",
+              1032.493,
+              1101.826
+            ],
+            [
+              "Chemistry consumables",
+              565.481,
+              631.458
+            ],
+            [
+              "Waters service",
+              1006.447,
+              1080.162
+            ]
+          ]
+        }
+      ],
+      "sources": [
+        [
+          "2025 Form 10-K · product and service revenues",
+          "https://www.sec.gov/Archives/edgar/data/1000697/000119312526062604/R44.htm"
+        ],
+        [
+          "February 2026 business combination",
+          "https://ir.waters.com/News--Events/newsroom/news-details/2026/Waters-Completes-Combination-with-BDs-Biosciences--Diagnostic-Solutions-Businesses/default.aspx"
+        ]
+      ]
+    },
+    {
+      "name": "Agilent",
+      "ticker": "NYSE · A",
+      "period": "October 31, 2026",
+      "prior": "October 31, 2025",
+      "currency": "USD",
+      "company": [
+        6948,
+        7551
+      ],
+      "scope": "All three operating segments",
+      "segment": [
+        6948,
+        7551
+      ],
+      "insight": "CrossLab is the largest of the three reported segments in this year. Agilent’s segment reporting groups markets and offerings, so an HPLC or GC revenue subtotal cannot be read from these figures.",
+      "groups": [
+        {
+          "name": "Company revenue by reporting segment",
+          "rows": [
+            [
+              "Life Sciences and Diagnostics Markets",
+              2726,
+              3000
+            ],
+            [
+              "Agilent CrossLab",
+              2908,
+              3102
+            ],
+            [
+              "Applied Markets",
+              1314,
+              1449
+            ]
+          ]
+        }
+      ],
+      "sources": [
+        [
+          "FY2026 results · annual revenue by segment",
+          "https://www.investor.agilent.com/news-and-events/news/news-details/2026/Agilent-Reports-Fourth-Quarter-Fiscal-Year-2026-Financial-Results/default.aspx"
+        ]
+      ]
+    },
+    {
+      "name": "Thermo Fisher",
+      "ticker": "NYSE · TMO",
+      "period": "December 31, 2025",
+      "prior": "December 31, 2024",
+      "currency": "USD",
+      "company": [
+        42879,
+        44556
+      ],
+      "scope": "Analytical Instruments",
+      "segment": [
+        7463,
+        7554
+      ],
+      "insight": "Thermo reports chromatography and mass spectrometry together. Electron microscopy is also a large part of its Analytical Instruments segment, so using the entire segment as chromatography revenue would materially overstate it.",
+      "groups": [
+        {
+          "name": "Revenue within Analytical Instruments",
+          "rows": [
+            [
+              "Chromatography and mass spectrometry",
+              3278,
+              3360
+            ],
+            [
+              "Chemical analysis",
+              1315,
+              1237
+            ],
+            [
+              "Electron microscopy",
+              2870,
+              2957
+            ]
+          ]
+        }
+      ],
+      "sources": [
+        [
+          "2025 annual report · revenues by business, printed page 53",
+          "https://www.sec.gov/Archives/edgar/data/97745/000009774526000083/a2025annualreportars.pdf#page=65"
+        ]
+      ]
+    }
+  ],
+  "facilities": [
+    {
+      "campus": "UC Santa Barbara",
+      "lab": "BioPACIFIC MIP Synthetic Chemistry Facility",
+      "county": "Santa Barbara",
+      "url": "https://bpm-wiki.cnsi.ucsb.edu/dokuwiki/doku.php?id=about_the_laboratories",
+      "models": [
+        [
+          "Shimadzu",
+          "LC",
+          "Nexera analytical HPLC"
+        ],
+        [
+          "Shimadzu",
+          "LC-MS",
+          "Nexera preparative HPLC with LCMS-2020",
+          "https://www.sharedinstrumentation.ucsb.edu/instruments/biopacific-mip/shimadzu-nexera-preparative-hplc-ms"
+        ],
+        [
+          "Biotage",
+          "Flash chromatography",
+          "Selekt"
+        ]
+      ]
+    },
+    {
+      "campus": "Stanford",
+      "lab": "Environmental Measurements Facility",
+      "county": "Santa Clara",
+      "url": "https://sdssemf.stanford.edu/schedule",
+      "models": [
+        [
+          "Shimadzu",
+          "GC",
+          "GC-2014"
+        ],
+        [
+          "Shimadzu",
+          "TOC",
+          "TOC-L with TN"
+        ],
+        [
+          "Thermo Fisher",
+          "ICP-OES",
+          "iCAP 6300"
+        ],
+        [
+          "Thermo Fisher",
+          "ICP-MS",
+          "iCAP RQ"
+        ],
+        [
+          "Thermo Fisher",
+          "IC",
+          "Dionex ICS-6000"
+        ],
+        [
+          "Thermo Fisher",
+          "IC",
+          "Dionex DX-500"
+        ]
+      ]
+    },
+    {
+      "campus": "Cal State Fullerton",
+      "lab": "Chemistry and Biochemistry",
+      "county": "Orange",
+      "url": "https://www.fullerton.edu/chemistry/research/facilities.html",
+      "models": [
+        [
+          "Shimadzu",
+          "LC",
+          "LC-2030"
+        ],
+        [
+          "Shimadzu",
+          "UV-Vis",
+          "UV-2450"
+        ],
+        [
+          "Agilent",
+          "ICP-OES",
+          "5800"
+        ],
+        [
+          "Thermo Fisher",
+          "FTIR",
+          "Summit X"
+        ],
+        [
+          "Thermo Fisher",
+          "LC-MS",
+          "UltiMate 3000 with Q Exactive Focus"
+        ],
+        [
+          "Bruker",
+          "GC",
+          "SCION 436"
+        ],
+        [
+          "Bruker",
+          "XRD",
+          "D8 Advance"
+        ],
+        [
+          "JASCO",
+          "UV-Vis-NIR",
+          "V-770"
+        ]
+      ]
+    },
+    {
+      "campus": "UC Irvine",
+      "lab": "Chemistry Mass Spectrometry Facility",
+      "county": "Orange",
+      "url": "https://ucimsf.ps.uci.edu/open-access",
+      "models": [
+        [
+          "Waters",
+          "LC-MS",
+          "Xevo G2-XS"
+        ],
+        [
+          "Waters",
+          "LC-MS",
+          "Synapt G2"
+        ],
+        [
+          "Waters",
+          "GC-MS",
+          "GCT"
+        ],
+        [
+          "Agilent",
+          "GC-MS",
+          "GC-MS/FID with thermal desorption"
+        ]
+      ]
+    },
+    {
+      "campus": "UC Davis",
+      "lab": "Hammock Laboratory",
+      "county": "Yolo",
+      "url": "https://metabolomics.ucdavis.edu/hammock-laboratory-inflammatory-metabolism",
+      "models": [
+        [
+          "Waters",
+          "LC-MS",
+          "ACQUITY UPLC with Xevo TQ-S"
+        ],
+        [
+          "Agilent",
+          "GC-MS",
+          "7890 with 5975 MSD"
+        ]
+      ]
+    },
+    {
+      "campus": "UC Riverside",
+      "lab": "Environmental Sciences Research Laboratory",
+      "county": "Riverside",
+      "url": "https://envisci.ucr.edu/research/environmental-sciences-research-laboratory-esrl",
+      "models": [
+        [
+          "Shimadzu",
+          "TOC",
+          "TOC-V"
+        ],
+        [
+          "PerkinElmer",
+          "ICP-OES",
+          "Optima 7300 DV"
+        ]
+      ]
+    },
+    {
+      "campus": "San Diego State",
+      "lab": "Zhao Food Chemistry Lab",
+      "county": "San Diego",
+      "url": "https://jzhao.sdsu.edu/facilities/",
+      "models": [
+        [
+          "Shimadzu",
+          "LC",
+          "LC-2060C 3D"
+        ]
+      ]
+    },
+    {
+      "campus": "San Diego State",
+      "lab": "Gu Lab",
+      "county": "San Diego",
+      "url": "https://thegu-lab.sdsu.edu/index.php/resources/",
+      "models": [
+        [
+          "Shimadzu",
+          "GC",
+          "Tracera GC-2010 Plus with BID-2010 Plus"
+        ]
+      ]
+    },
+    {
+      "campus": "Cal State Northridge",
+      "lab": "Chemistry and Biochemistry",
+      "county": "Los Angeles",
+      "url": "https://www.csun.edu/science-mathematics/chemistry-biochemistry/research-laboratories/instrumentation-facilities",
+      "models": [
+        [
+          "Agilent",
+          "GC",
+          "7820A with 7697A headspace sampler"
+        ],
+        [
+          "PerkinElmer",
+          "LC",
+          "Flexar with diode-array detector"
+        ]
+      ]
+    }
+  ]
+}

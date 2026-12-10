@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Analytical chemistry market research · California</title><link rel="stylesheet" href="css/style.css">
+<style>
+main{max-width:78rem;margin:auto;padding:clamp(1rem,4vw,3rem)}section{margin:3rem 0}p{max-width:78ch}
+.controls{display:flex;flex-wrap:wrap;gap:1rem;margin:1rem 0}.controls label{display:grid;gap:.3rem}
+input,select,button{font:inherit}.scroll{overflow:auto;margin:1rem 0}table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:.55rem;border-bottom:1px solid var(--hair)}.num{text-align:right;font-variant-numeric:tabular-nums}
+#geo button{width:100%;border:0;padding:.5rem;cursor:pointer;background:var(--tint);color:#153330}#geo button:focus-visible{outline:3px solid #bc651a}
+.mix{display:inline-block;height:.5rem;width:clamp(2rem,8vw,7rem);margin-left:.5rem;background:var(--hair);vertical-align:middle}.mix span{display:block;height:100%;background:var(--s1)}
+h1{max-width:24ch}#sources a{margin-right:1rem} nav a{margin-right:1rem}
+</style></head><body><main>
+<a href="./#view=lab">← Analytical chemistry payments</a>
+<h1>Analytical chemistry market research</h1>
+<nav aria-label="Research views"><a href="#financials">Global revenue</a><a href="#facilities">California facilities</a><a href="instrument-orders.html">Purchase orders and payments</a></nav>
+<section id="financials"><h2>What each company discloses</h2>
+<p>Explore annual sales in the issuer’s reporting currency. Each company defines its own businesses. Percentages describe the selected company’s revenue mix. California market share would require a California sales denominator.</p>
+<div class="controls"><label>Public company<select id="issuer"></select></label></div>
+<div id="filing" aria-live="polite"></div></section>
+<section id="facilities"><h2>Where instruments are listed in California</h2>
+<p>Each cell counts distinct labs in this directory that list a vendor. Select a cell to see the models and source pages. This curated university sample documents equipment listings. Purchase dates, operational status and statewide installed-unit totals cannot be inferred from a listing.</p>
+<div class="controls"><label>Technique<select id="tech"><option value="">All techniques</option></select></label><label>Vendor<select id="vendor"><option value="">All vendors</option></select></label><label>County<select id="county"><option value="">All counties</option></select></label><label>Model or lab<input type="search" id="query" placeholder="e.g. Nexera or Irvine"></label><button id="reset" type="button">Reset filters</button></div>
+<p id="count" role="status"></p><div class="scroll"><table id="geo" aria-label="Distinct listed facilities by county and vendor"></table></div><div class="scroll"><table id="models" aria-label="Instrument evidence"></table></div>
+</section><p id="error" role="status"></p></main><script type="module" src="js/chemistry-market.js"></script></body></html>

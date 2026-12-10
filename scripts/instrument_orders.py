@@ -13,7 +13,8 @@ VENDORS = ("Shimadzu", "Agilent Technologies", "Thermo Fisher Scientific", "Wate
 # Use supplier-specific model patterns only in that supplier's records.
 MODELS = {
     "Shimadzu": {
-        "LC": r"\b(?:Nexera|Prominence|i-Series|LC[- ]?(?:10|20|30|40)[A-Z]*)\b",
+        "LC": r"\b(?:Nexera(?![\s-]+(?:UC|IC)\b)|Prominence|i-Series|LC[- ]?(?:10|20|30|40)[A-Z]*)\b",
+        "SFC": r"\bNexera[\s-]+UC\b", "IC": r"\b(?:Nexera[\s-]+IC|HIC[- ]?(?:ESP|NS))\b",
         "LC-MS": r"\bLCMS[- ]?\d{4}[A-Z]*\b",
         "GC": r"\b(?:Nexis|GC[- ]?(?:2010|2014|2030))\b",
         "GC-MS": r"\bGCMS[- ]?(?:QP|TQ)[- ]?\d+",
@@ -40,6 +41,7 @@ TECHNIQUES = {
     "Mass spectrometry (other/unspecified)": r"\b(?:MALDI[- ]?TOF|mass spectromet(?:er|ry))\b",
     "Electrophoresis": r"\belectrophoresis\b",
     "ICP-MS": r"\bICP[- /]*MS\b", "ICP-OES": r"\bICP[- /]*(?:OES|AES)\b",
+    "SFC": r"\b(?:supercritical fluid chromatography|SFC system)\b",
     "IC": r"\bion chromatograph(?:y|s|ic)?\b", "TOC": r"\b(?:TOC|total organic carbon)\b",
     "LC": r"\b(?:HPLC|UHPLC|UPLC|liquid chromatograph(?:y|s|ic)?)\b",
     "GC": r"\b(?:GC|gas chromatograph(?:y|s|ic)?)\b",

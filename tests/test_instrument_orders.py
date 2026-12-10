@@ -13,6 +13,8 @@ class InstrumentOrderTests(unittest.TestCase):
         for vendor, description, family in [
             ("Shimadzu", "LCMS-8060 service", "LC-MS"),
             ("Shimadzu", "Nexera autosampler maintenance", "LC"),
+            ("Shimadzu", "Nexera UC service", "SFC"),
+            ("Shimadzu", "Nexera IC system", "IC"),
             ("Shimadzu", "GCMS-QP2010 service", "GC-MS"),
             ("Shimadzu", "TOC-L analyzer", "TOC"),
             ("Thermo Fisher Scientific", "Dionex ICS-2100", "IC"),

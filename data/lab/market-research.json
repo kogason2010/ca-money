@@ -47,6 +47,32 @@
               226906
             ]
           ]
+        },
+        {
+          "name": "Selected overseas markets within Analytical & Measuring Instruments",
+          "note": "These markets are part of the overseas total above. Regional sales are rounded to ¥0.1 billion. Shimadzu attributed North American MS growth to clinical demand and described LC and GC demand there as sluggish.",
+          "rows": [
+            [
+              "North America",
+              50200,
+              52300
+            ],
+            [
+              "Europe",
+              47800,
+              54000
+            ],
+            [
+              "China",
+              70100,
+              69900
+            ],
+            [
+              "Other Asian countries",
+              27200,
+              29600
+            ]
+          ]
         }
       ],
       "sources": [
@@ -57,6 +83,10 @@
         [
           "FY2025 results presentation · slide 7",
           "https://www.shimadzu.com/sites/shimadzu.com/files/ir/h20n/iw45k0hhxab9bnko.pdf#page=7"
+        ],
+        [
+          "FY2025 regional sales · slide 35",
+          "https://www.shimadzu.com/sites/shimadzu.com/files/ir/h20n/iw45k0hhxab9bnko.pdf#page=35"
         ]
       ]
     },

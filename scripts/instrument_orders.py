@@ -35,8 +35,10 @@ MODELS = {
     "Bruker": {"FTIR": r"\b(?:INVENIO|TENSOR\s+(?:27|37))\b", "XRF": r"\bS[128]\s+(?:TITAN|PUMA|TIGER)\b"},
 }
 TECHNIQUES = {
-    "LC-MS": r"\b(?:LC|HPLC|UHPLC)[- /\u2013]*MS(?:/MS)?\b",
-    "GC-MS": r"\bGC[- /\u2013]*MS(?:/MS)?\b",
+    "LC-MS": r"\b(?:(?:LC|HPLC|UHPLC)[- /\u2013]*MS(?:/MS)?|liquid chromatograph(?:y)?[- /]+mass spectromet(?:er|ry))\b",
+    "GC-MS": r"\b(?:GC[- /\u2013]*MS(?:/MS)?|gas chromatograph(?:y)?[- /]+mass spectromet(?:er|ry))\b",
+    "Mass spectrometry (other/unspecified)": r"\b(?:MALDI[- ]?TOF|mass spectromet(?:er|ry))\b",
+    "Electrophoresis": r"\belectrophoresis\b",
     "ICP-MS": r"\bICP[- /]*MS\b", "ICP-OES": r"\bICP[- /]*(?:OES|AES)\b",
     "IC": r"\bion chromatograph(?:y|s|ic)?\b", "TOC": r"\b(?:TOC|total organic carbon)\b",
     "LC": r"\b(?:HPLC|UHPLC|UPLC|liquid chromatograph(?:y|s|ic)?)\b",
@@ -56,6 +58,10 @@ def classify(vendor, description):
     for family, pattern in MODELS[vendor].items():
         if re.search(pattern, description, re.I):
             families.add(family)
+    # LC or GC may also be spelled out alongside its coupled MS system.
+    for coupled, base in (("GC-MS", "GC"), ("LC-MS", "LC")):
+        if coupled in families:
+            families.discard(base)
     if len(families) == 1:
         return families.pop()
     return MIXED if families else UNKNOWN

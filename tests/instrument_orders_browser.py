@@ -1,4 +1,5 @@
-"""Exercise the historical and annual matrices on the served real site."""
+"""Exercise historical, annual and local procurement views on the served site."""
+import csv
 import sys
 from playwright.sync_api import sync_playwright
 
@@ -18,6 +19,79 @@ def check_payments(page, index, category):
         total = sum(values)
         expected.append("—" if not values else f"${total / 100:,.2f}" if total >= 0 else f"-${-total / 100:,.2f}")
     assert page.locator("#pay-table tfoot td").all_text_contents() == expected, (year, category)
+
+
+def exported_row(page):
+    with page.expect_download() as download:
+        page.click("#download")
+    with download.value.path().open(encoding="utf-8", newline="") as handle:
+        row, = csv.DictReader(handle)
+        return row
+
+
+def check_local_procurement(page):
+    page.click('a[href="local-procurement.html"]')
+    page.wait_for_selector("#matrix tbody tr")
+    data = page.request.get(sys.argv[1] + "data/lab/local-procurement.json").json()
+    rows = data["records"]
+    assert len(rows) == page.locator(".entry").count()
+    assert f"{sum(row['systems'] for row in rows)} new systems" in page.locator("#counts").inner_text()
+
+    # Verify both measures for every cell, including zeros and absent records.
+    for axis in ("buyer", "family"):
+        page.select_option("#axis", axis)
+        for metric in ("systems", "records"):
+            page.click("#" + metric)
+            vendors = page.locator("#matrix thead th").all_text_contents()[1:]
+            assert vendors == sorted({row["vendor"] for row in rows})
+            groups = sorted({row[axis] for row in rows})
+            assert page.locator("#matrix tbody th").all_text_contents() == groups
+            expected = []
+            for group in groups:
+                for vendor in vendors:
+                    matches = [r for r in rows if r[axis] == group and r["vendor"] == vendor]
+                    value = len(matches) if metric == "records" else sum(r["systems"] for r in matches)
+                    expected.append(str(value) if matches else "—")
+            assert page.locator("#matrix tbody td").all_text_contents() == expected
+
+    page.select_option("#axis", "buyer")
+    assert page.get_by_role("button", name="Metropolitan, Agilent, 1 record", exact=True).count() == 1
+    page.click("#systems")
+    page.get_by_role("button", name="Metropolitan, Agilent, 4 new systems", exact=True).click()
+    assert "Item 7-1 (1)" in page.locator(".entry[open]").inner_text()
+    assert page.locator("#vendor").input_value() == "Agilent"
+    page.click("#example")
+    entry = page.locator(".entry[open]")
+    assert "Mar 25, 2022" in entry.inner_text()
+    for price in ("$359,784.28", "$579,837.13", "$624,774.51", "$630,000.00"):
+        assert price in entry.inner_text()
+    row = exported_row(page)
+    assert row["New systems"] == "1" and row["Supplier"] == "Shimadzu"
+    assert row["Document amount USD"] == "579837.13"
+    assert row["Separate agreement ceiling USD"] == "630000.00"
+    assert "359784.28" in row["Breakdown USD"] and row["Supporting document"].endswith("#page=13")
+    page.fill("#query", "QTRAP 6500")
+    assert "Price unstated" in entry.inner_text()
+    assert exported_row(page)["Document amount USD"] == ""
+    page.fill("#query", "no-matching-record")
+    assert page.locator("#download").is_disabled()
+    assert not page.locator("#matrix tbody tr").count()
+    page.click("#filters [type=reset]")
+    page.select_option("#kind", "Service")
+    page.select_option("#vendor", "Shimadzu")
+    page.select_option("#year", "2026")
+    page.get_by_role("button", name="Contra Costa, Shimadzu, 0 new systems", exact=True).click()
+    assert "Maximum" in entry.inner_text() and "$107,184.00" in entry.inner_text()
+    page.set_viewport_size({"width": 360, "height": 800})
+    page.click("#filters [type=reset]")
+    page.wait_for_selector("#matrix tbody tr")
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    page.click("#example")
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    page.route("**/local-procurement.json", lambda route: route.fulfill(status=503))
+    page.reload()
+    page.get_by_text("Local records could not be loaded.", exact=False).wait_for()
+    assert not page.is_visible("#explorer")
 
 
 with sync_playwright() as pw:
@@ -109,5 +183,6 @@ with sync_playwright() as pw:
         assert "sharedinstrumentation.ucsb.edu" in page.locator("#models tbody a").get_attribute("href")
     page.fill("#query", "no-such-model-here")
     assert "0 model listings" in page.locator("#count").inner_text()
+    check_local_procurement(page)
     assert not errors, errors
     browser.close()

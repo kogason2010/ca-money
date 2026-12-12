@@ -84,8 +84,24 @@ with sync_playwright() as pw:
     page.click("#reset")
     page.select_option("#axis", "tech")
     page.get_by_role("button", name="LC-MS, Waters, listed facilities: 2", exact=True).click()
-    assert page.locator("#models tbody tr").count() == 5
+    assert page.locator("#models tbody tr").count() == 6
     assert "2 facilities" in page.locator("#count").inner_text()
+    page.select_option("#component", "MS")
+    assert page.locator("#models tbody tr").count() == 5
+    page.select_option("#vendor", "Shimadzu")
+    assert "LCMS-2020" in page.locator("#models tbody").inner_text()
+    assert page.locator("#models tbody tr").count() == 1
+    page.select_option("#component", "LC")
+    assert page.locator("#models tbody tr").count() == 2
+    assert "Micromass (MS)" in page.locator("#models tbody").inner_text()
+    page.select_option("#vendor", "")
+    assert "Excluded 3 with no named LC supplier" in page.locator("#count").inner_text()
+    assert page.locator("#models tbody tr").count() == 16
+    page.select_option("#component", "")
+    assert page.locator("#models tbody tr").count() == 19
+    assert page.get_by_role("button", name="LC-MS, Evosep, listed facilities: 1", exact=True).count() == 1
+    page.select_option("#tech", "GC")
+    assert not page.locator("#component").is_visible()
     page.click("#reset")
     for query in ["LCMS-2020", "shimadzu LCMS2020", "LCMS 2020"]:
         page.fill("#query", query)

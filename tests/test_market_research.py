@@ -27,14 +27,12 @@ class MarketResearchTests(unittest.TestCase):
                 for year, expected in enumerate(issuer[basis]):
                     with self.subTest(issuer=issuer["name"], group=group["name"], year=year):
                         actual = sum(row[year + 1] for row in group["rows"])
-                        if group["name"].startswith("Selected overseas"):
+                        if group.get("partial"):
                             overseas = issuer["groups"][1]["rows"][1][year + 1]
                             self.assertLess(actual, overseas)
-                        elif group["name"].startswith("Product mix within Analytical"):
-                            # Each of the two displayed values is rounded to the nearest ¥100M.
-                            self.assertLessEqual(abs(actual - expected), 100)
                         else:
-                            self.assertEqual(actual, expected)
+                            step = group.get("roundingMillions", 0)
+                            self.assertLessEqual(2 * abs(actual - expected), step * len(group["rows"]))
 
     def test_shimadzu_annual_presentation(self):
         # FY2025 slides 7 and 35. The wrong product split can still sum to the right total.
@@ -46,6 +44,7 @@ class MarketResearchTests(unittest.TestCase):
         self.assertEqual(product[0], ["LC, MS and GC combined", 190500, 203000])
         self.assertEqual(product[1][1:], [157400, 161900])
         self.assertEqual(territory, [["Japan", 131029, 138002], ["Outside Japan", 216886, 226906]])
+        self.assertEqual(round(100 * sum(row[2] for row in markets) / territory[1][2], 1), 91.3)
         self.assertEqual(markets, [
             ["North America", 39000, 42300], ["Europe", 40900, 45800],
             ["China", 67800, 67300], ["Other Asian countries excluding India", 28600, 30900],
@@ -79,7 +78,13 @@ class MarketResearchTests(unittest.TestCase):
             seen = set()
             for vendor, technique, model, *override in site["models"]:
                 self.assertTrue(vendor and technique and model)
-                key = (vendor, model.casefold())
+                if technique == "LC-MS":
+                    self.assertIsInstance(vendor, dict)
+                    self.assertLessEqual(vendor.keys(), {"LC", "MS"})
+                    self.assertTrue(all(isinstance(name, str) and name for name in vendor.values()))
+                else:
+                    self.assertIsInstance(vendor, str)
+                key = (technique, model.casefold(), str(vendor))
                 self.assertNotIn(key, seen)
                 seen.add(key)
                 url = urlsplit(override[0] if override else site["url"])

@@ -40,7 +40,7 @@ MODELS = {
 TECHNIQUES = {
     "LC-MS": r"\b(?:(?:LC|HPLC|UHPLC|UPLC)[- /\u2013]*MS(?:/MS)?|liquid chromatograph(?:y)?[- /]+mass spectromet(?:er|ry))\b",
     "GC-MS": r"\b(?:GC[- /\u2013]*MS(?:/MS)?|gas chromatograph(?:y)?[- /]+mass spectromet(?:er|ry))\b",
-    "MALDI-TOF": r"\bMALDI[- /]?TOF\b(?:\s+System\s+\(Mass Spectrometer\))?",
+    "MALDI-TOF": r"\bMALDI[- /]?TOF(?:[- /]?TOF)?(?:[- /]?MS)?\b(?:\s+(?:system\s+)?\(?mass spectromet(?:er|ry)\b\)?)?",
     "Mass spectrometry (other/unspecified)": r"\bmass spectromet(?:er|ry)\b",
     "Electrophoresis": r"\belectrophoresis\b",
     "ICP-MS": r"\bICP[- /]*MS\b", "ICP-OES": r"\bICP[- /]*(?:OES|AES)\b",
@@ -61,12 +61,14 @@ def classify(vendor, description):
         if re.search(pattern, remaining, re.I):
             families.add(family)
             remaining = re.sub(pattern, " ", remaining, flags=re.I)
+    explicit = families.copy()
     for family, pattern in MODELS[vendor].items():
         if re.search(pattern, description, re.I):
             families.add(family)
-    # LC or GC may also be spelled out alongside its coupled MS system.
+    # Model names can identify both parts of one coupled system. Preserve two
+    # separately named techniques (e.g. "HPLC and LC-MS") after phrase matching.
     for coupled, base in (("GC-MS", "GC"), ("LC-MS", "LC")):
-        if coupled in families:
+        if coupled in families and not {coupled, base} <= explicit:
             families.discard(base)
     if len(families) == 1:
         return families.pop()

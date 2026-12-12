@@ -15,7 +15,7 @@
         347915,
         364908
       ],
-      "insight": "Shimadzu groups liquid chromatographs, mass spectrometer systems and gas chromatographs as key models. It reported 7% growth for the group, or 6% excluding exchange-rate effects. The presentation gives no split by individual technique.",
+      "insight": "Shimadzu groups liquid chromatographs, mass spectrometer systems and gas chromatographs as key models. The company rounds growth to 7% for this group, or 6% excluding currency effects. The presentation gives no split by individual technique.",
       "groups": [
         {
           "name": "Product mix within Analytical & Measuring Instruments",
@@ -31,7 +31,8 @@
               157400,
               161900
             ]
-          ]
+          ],
+          "roundingMillions": 100
         },
         {
           "name": "Geography within Analytical & Measuring Instruments",
@@ -50,7 +51,7 @@
         },
         {
           "name": "Selected overseas markets within Analytical & Measuring Instruments",
-          "note": "These five markets are part of the outside-Japan total. Shares use worldwide segment sales. Shimadzu rounds each region to ¥0.1 billion and reports India separately on slide 35. North American growth included clinical MS and multi-vendor service sales.",
+          "note": "These five markets account for about 91.3% of sales outside Japan this year. Shares use worldwide segment sales. Shimadzu rounds each region to ¥0.1 billion and reports India separately on slide 35. North American growth included clinical MS and multi-vendor service sales.",
           "rows": [
             [
               "North America",
@@ -77,7 +78,8 @@
               19300,
               20900
             ]
-          ]
+          ],
+          "partial": true
         }
       ],
       "sources": [
@@ -349,7 +351,10 @@
           "Nexera analytical HPLC"
         ],
         [
-          "Shimadzu",
+          {
+            "LC": "Shimadzu",
+            "MS": "Shimadzu"
+          },
           "LC-MS",
           "Nexera preparative HPLC with LCMS-2020",
           "https://www.sharedinstrumentation.ucsb.edu/instruments/biopacific-mip/shimadzu-nexera-preparative-hplc-ms"
@@ -436,7 +441,10 @@
           "Summit X"
         ],
         [
-          "Thermo Fisher",
+          {
+            "LC": "Thermo Fisher",
+            "MS": "Thermo Fisher"
+          },
           "LC-MS",
           "UltiMate 3000 with Q Exactive Focus"
         ],
@@ -484,17 +492,26 @@
       "url": "https://cancer.uci.edu/sites/default/files/2024-11/ms_showcase_poster.pdf",
       "models": [
         [
-          "Waters",
+          {
+            "LC": "Waters",
+            "MS": "Waters"
+          },
           "LC-MS",
           "ACQUITY Xevo G2-XS QTOF"
         ],
         [
-          "Waters",
+          {
+            "LC": "Waters",
+            "MS": "Waters"
+          },
           "LC-MS",
           "ACQUITY TQ-Absolute Premier"
         ],
         [
-          "Waters",
+          {
+            "LC": "Waters",
+            "MS": "Waters"
+          },
           "LC-MS",
           "ACQUITY QDa with PDA"
         ],
@@ -522,7 +539,10 @@
       "url": "https://metabolomics.ucdavis.edu/hammock-laboratory-inflammatory-metabolism",
       "models": [
         [
-          "Waters",
+          {
+            "LC": "Waters",
+            "MS": "Waters"
+          },
           "LC-MS",
           "ACQUITY UPLC with Xevo TQ-S"
         ],
@@ -532,9 +552,44 @@
           "7890 with 5975 MSD"
         ],
         [
-          "Waters",
+          {
+            "LC": "Waters",
+            "MS": "Waters"
+          },
           "LC-MS",
           "UPLC with Quattro Premier"
+        ],
+        [
+          {
+            "LC": "Shimadzu",
+            "MS": "Micromass"
+          },
+          "LC-MS",
+          "Shimadzu LC (listed as AP10) with Quattro Ultima"
+        ],
+        [
+          {
+            "LC": "Waters",
+            "MS": "Micromass"
+          },
+          "LC-MS",
+          "2795 HPLC with LCT TOF"
+        ],
+        [
+          {
+            "LC": "Agilent",
+            "MS": "Applied Biosystems"
+          },
+          "LC-MS",
+          "HP 1200 with QTRAP 4000"
+        ],
+        [
+          {
+            "LC": "Agilent",
+            "MS": "Applied Biosystems"
+          },
+          "LC-MS",
+          "HP 1200 and 1200 NanoLC with QSTAR XL"
         ]
       ]
     },
@@ -685,6 +740,146 @@
           "Bruker",
           "NMR",
           "Avance-III 500 MHz"
+        ]
+      ]
+    },
+    {
+      "campus": "UC San Diego",
+      "lab": "Molecular Mass Spectrometry Facility",
+      "county": "San Diego",
+      "url": "https://mmsf.ucsd.edu/instrumentation/index.html",
+      "models": [
+        [
+          "Bruker",
+          "MALDI-MS",
+          "Autoflex Max MALDI-TOF"
+        ],
+        [
+          "Agilent",
+          "GC-MS",
+          "7820A with 5977B MSD"
+        ],
+        [
+          {
+            "LC": "Agilent",
+            "MS": "Agilent"
+          },
+          "LC-MS",
+          "1260 Infinity Binary LC with 6230 Accurate-Mass TOF"
+        ],
+        [
+          {
+            "MS": "Thermo Fisher"
+          },
+          "LC-MS",
+          "LCQdeca with LC and diode-array detection"
+        ],
+        [
+          {
+            "MS": "Micromass"
+          },
+          "LC-MS",
+          "Quattro Ultima with optional HPLC"
+        ]
+      ]
+    },
+    {
+      "campus": "UC San Diego",
+      "lab": "Biomolecular Mass Spectrometry Facility",
+      "county": "San Diego",
+      "url": "https://bpmsf.ucsd.edu/instrumentation/index.html",
+      "models": [
+        [
+          {
+            "LC": "Evosep",
+            "MS": "Bruker"
+          },
+          "LC-MS",
+          "Evosep One with timsTOF HT"
+        ],
+        [
+          {
+            "LC": "Evosep",
+            "MS": "Bruker"
+          },
+          "LC-MS",
+          "Evosep One with timsTOF Ultra 2 SCP"
+        ],
+        [
+          {
+            "LC": "Thermo Fisher",
+            "MS": "Thermo Fisher"
+          },
+          "LC-MS",
+          "Vanquish Neo with Orbitrap Lumos"
+        ],
+        [
+          {
+            "LC": "Thermo Fisher",
+            "MS": "Thermo Fisher"
+          },
+          "LC-MS",
+          "Vanquish Neo with Orbitrap Exploris 480"
+        ]
+      ]
+    },
+    {
+      "campus": "Fresno State",
+      "lab": "Department of Chemistry and Biochemistry",
+      "county": "Fresno",
+      "url": "https://csm.fresnostate.edu/chemistry/research/facilities.html",
+      "models": [
+        [
+          "Shimadzu",
+          "UV-Vis",
+          "UV-1800"
+        ],
+        [
+          "Shimadzu",
+          "LC",
+          "LC-10 HPLC with RF-10 fluorescence detector"
+        ],
+        [
+          "PerkinElmer",
+          "Fluorescence",
+          "LS 50"
+        ],
+        [
+          "PerkinElmer",
+          "ICP-OES",
+          "Optima 2000 DV"
+        ],
+        [
+          "Agilent",
+          "GC-MS",
+          "7890 with 5975"
+        ],
+        [
+          "Agilent",
+          "GC-MS",
+          "6890 with 5973"
+        ],
+        [
+          "Agilent",
+          "GC",
+          "6890 with FID"
+        ],
+        [
+          "Agilent",
+          "GC",
+          "6850 with FID"
+        ],
+        [
+          {
+            "MS": "Applied Biosystems"
+          },
+          "LC-MS",
+          "API 2000 LC-MS/MS"
+        ],
+        [
+          "Beckman Coulter",
+          "Capillary electrophoresis",
+          "P/ACE MDQ"
         ]
       ]
     }

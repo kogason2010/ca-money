@@ -12,7 +12,16 @@ h1{margin:.8rem 0}nav{display:flex;flex-wrap:wrap;gap:.5rem 1rem}
 #financials p{max-width:95ch;margin:.65rem 0}#filing table{font-size:.95rem}
 #filing th:first-child{width:30%}#filing table th{overflow-wrap:anywhere}
 #filing .scroll{margin-top:1.5rem}#filing #sources{margin:1.5rem 0}
-@media(max-width:560px){#filing th:first-child{width:8rem}#geo th:first-child,#filing th:first-child{overflow-wrap:anywhere}}
+.controls [hidden]{display:none}
+.controls{align-items:end}
+#reset{padding:.55rem 1rem;border:1px solid var(--base);border-radius:var(--radius-ctl);background:var(--surface);color:var(--accent-ink);cursor:pointer}
+#reset:hover{background:var(--accent-wash)}
+#query{width:15rem}
+#facilities p{max-width:100ch;margin:.65rem 0}#facilities h2{margin-bottom:.8rem}
+#facilities summary,#financials summary{cursor:pointer;color:var(--accent-ink)}
+#geo th:not(:first-child){min-width:6rem;text-align:center;overflow-wrap:normal}
+#geo th:first-child{min-width:8rem}
+#models td{vertical-align:top}
 #sources{display:grid;gap:.4rem}#filing caption{text-align:left;font-weight:700;margin-bottom:.7rem}
 #filing td{white-space:nowrap}#filing th:not(:first-child){text-align:right}
 .totals{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:.8rem}
@@ -24,6 +33,16 @@ h1{margin:.8rem 0}nav{display:flex;flex-wrap:wrap;gap:.5rem 1rem}
 #filing table{min-width:48rem}table#models{min-width:40rem}#geo th{overflow-wrap:anywhere}
 #facilities .scroll{max-height:65vh}#facilities thead th{position:sticky;top:0;background:var(--page);z-index:1}
 #geo thead th:first-child{z-index:2}
+@media(max-width:680px){
+  #filing table,#filing tbody,#filing tr,#filing caption{display:block;min-width:0}
+  #filing thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+  #filing tr{background:var(--surface);border-radius:var(--radius-ctl);margin-bottom:.65rem;padding:.5rem}
+  #filing tbody th:first-child{display:block;position:static;background:none;width:auto;max-width:none}
+  #filing .num{display:flex;gap:.45rem;align-items:center;justify-content:end;white-space:normal;padding:.35rem .55rem}
+  #filing .num::before{content:attr(data-label);margin-right:auto;text-align:left;color:var(--ink-2)}
+  #filing .num:last-child{border:none}
+  #filing .mix{display:none}
+}
 </style></head><body><main>
 <a href="./#view=lab">← Analytical chemistry payments</a>
 <h1>Analytical chemistry market research</h1>
@@ -36,9 +55,11 @@ h1{margin:.8rem 0}nav{display:flex;flex-wrap:wrap;gap:.5rem 1rem}
 <div id="filing" aria-live="polite"></div></section>
 <section id="facilities"><h2>Where instruments are listed in California</h2>
 <p>Each cell counts distinct facilities listing a vendor in the selected county or technique. Select a cell for model names and sources. A lab can appear in several cells. A dash means no listing in this sample.</p>
+<p>Choose <strong>LC-MS</strong> under Technique to compare LC and MS suppliers separately. The default view counts a mixed system once and shows it under both suppliers. The component filter includes only named suppliers.</p>
 <p>University pages vary in age and coverage. Listings show documented equipment, with no guarantee of current use. They cannot establish installed units or statewide market share.</p>
-<details><summary>How listings are counted</summary><p>Each department or named lab counts once per cell, even when it lists several models. A coupled LC-MS or GC-MS system appears under its combined technique. A model listed in several configurations at the same lab may appear once. Dionex systems are grouped under Thermo Fisher. The directory covers selected listings and omits uncertain model assignments.</p></details>
+<details><summary>How listings are counted</summary><p>Each department or named lab counts once per cell, even when it lists several models. A coupled LC-MS or GC-MS system appears under its combined technique. A model listed in several configurations at the same lab may appear once. Dionex systems are grouped under Thermo Fisher. LC-MS entries retain the component brands on the source page, including legacy names such as Micromass. Listings can include optional configurations indicated by the lab. The directory covers selected listings and omits uncertain model assignments.</p></details>
 <div class="controls"><label>Group rows by<select id="axis"><option value="county">County</option><option value="tech">Technique</option></select></label>
-<label>Technique<select id="tech"><option value="">All techniques</option></select></label><label>Vendor<select id="vendor"><option value="">All vendors</option></select></label><label>County<select id="county"><option value="">All counties</option></select></label><label>Search listings<input type="search" id="query" placeholder="e.g. Shimadzu LCMS2020"></label><button id="reset" type="button">Reset filters</button></div>
+<label>Technique<select id="tech"><option value="">All techniques</option></select></label><label id="component-control" hidden>LC-MS component<select id="component"><option value="">Either component</option><option value="LC">LC supplier</option><option value="MS">MS supplier</option></select></label>
+<label>Vendor<select id="vendor"><option value="">All vendors</option></select></label><label>County<select id="county"><option value="">All counties</option></select></label><label>Search listings<input type="search" id="query" placeholder="e.g. Shimadzu 2020"></label><button id="reset" type="button">Reset filters</button></div>
 <p id="count" role="status"></p><div class="scroll"><table id="geo" aria-label="Distinct listed facilities by vendor"></table></div><div class="scroll"><table id="models" aria-label="Instrument evidence"></table></div>
 </section><p id="error" role="status"></p></main><script type="module" src="js/chemistry-market.js"></script></body></html>

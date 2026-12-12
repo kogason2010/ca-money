@@ -259,6 +259,29 @@ class CpiTests(unittest.TestCase):
 
 
 class LabTests(unittest.TestCase):
+    def test_published_vendor_assignments_and_totals(self):
+        # A company index change must also reindex the accounts, flows and raw payees.
+        directory = Path(__file__).resolve().parents[1] / "data/lab"
+        index = json.loads((directory / "index.json").read_text(encoding="utf-8"))
+        matcher = lc.Matcher()
+        for entry in index["years"]:
+            doc = json.loads((directory / entry["file"]).read_text(encoding="utf-8"))
+            names = [name for name, _ in doc["companies"]]
+            with self.subTest(year=entry["fiscalYear"]):
+                self.assertEqual(len(names), entry["companies"])
+                self.assertEqual(len(doc["departments"]), entry["departments"])
+                self.assertEqual(doc["totals"]["cents"], entry["cents"])
+                self.assertEqual(sum(flow[3] for flow in doc["flows"]), entry["cents"])
+                for company, payee, _ in doc["vendors"]:
+                    self.assertEqual(matcher(payee), names[company], payee)
+                for company, name in enumerate(names):
+                    flows = [f[3] for f in doc["flows"] if f[1] == company]
+                    for table in ("accounts", "vendors"):
+                        amounts = [row[-1] for row in doc[table] if row[0] == company]
+                        # Each independently aggregated amount can round by half a cent.
+                        self.assertLessEqual(2 * abs(sum(flows) - sum(amounts)),
+                                             len(flows) + len(amounts), (name, table))
+
     def test_vendor_names_match_the_right_company(self):
         m = lc.Matcher()
         cases = {
@@ -272,6 +295,8 @@ class LabTests(unittest.TestCase):
             "FRUIT GROWERS LABORATORY INC": "FGL Environmental",
             "WATERS TECHNOLOGIES CORP": "Waters",
             "AGILENT TECHNOLOGIES INC": "Agilent Technologies",
+            "SHIMADZU SCIENTIFIC INSTRUMENT": "Shimadzu",
+            "Shimadzu Scientific Instruments, Inc.": "Shimadzu",
             "TELEDYNE ADVANCED POLLUTION": "Teledyne",
             "VWR INTERNATIONAL LLC": "VWR (Avantor)",
         }
@@ -285,6 +310,7 @@ class LabTests(unittest.TestCase):
                      "COUNTY OF FRESNO", "SPEXTRUM PLUMBING", "THERMAL ENGINEERING CO",
                      # clinical and life science, left out on purpose
                      "REVVITY HEALTH SCIENCES INC", "PERKINELMER HEALTH SCIENCES", "EUROFINS VIRACOR INC", "LIFE TECHNOLOGIES CORP",
+                     "SHIMADZU PRCSN INSTRUMENTS INC", "Shimadzu Precision Instruments, Inc.",
                      "SHIMADZU MEDICAL SYSTEM USA", "ABBOTT RAPID DX N AMER LLC", "BIO-RAD LABORATORIES INC",
                      # look alike, but aren't
                      "METTLER COUNTY WATER DISTRICT", "SGS CONSTRUCTION INC", "ILLUMINATION INSTITUTE", "ECOTECH PEST MANAGEMENT INC",

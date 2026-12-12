@@ -1,7 +1,7 @@
 {
  "schema": 2,
- "companiesVersion": "2",
- "generatedAt": "2026-12-10T05:48:15Z",
+ "companiesVersion": "3",
+ "generatedAt": "2026-12-12T04:51:03Z",
  "default": "2025-26",
  "source": {
   "name": "Open FI$Cal monthly vendor transaction files",
@@ -41,7 +41,7 @@
   },
   "Shimadzu": {
    "segment": "instruments",
-   "note": "Shimadzu Scientific Instruments; its medical-systems payments are left out"
+   "note": "Shimadzu Scientific Instruments. Excludes Shimadzu Precision Instruments and Shimadzu Medical Systems."
   },
   "PerkinElmer": {
    "segment": "instruments",
@@ -356,7 +356,7 @@
  ],
  "stats": {
   "rows": 27374949,
-  "matched": 57910,
+  "matched": 57909,
   "skipped": 0
  },
  "sourceFiles": {
@@ -870,8 +870,8 @@
    "file": "fy2025-26.json",
    "complete": true,
    "through": "June 2026",
-   "cents": 2363677467,
-   "companies": 53,
+   "cents": 2363406217,
+   "companies": 52,
    "departments": 21
   },
   {

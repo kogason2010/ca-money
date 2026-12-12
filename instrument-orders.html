@@ -9,13 +9,28 @@
     main { max-width: 88rem; margin: auto; padding: clamp(1rem, 4vw, 3rem); }
     h1 { max-width: 22ch; } p { max-width: 80ch; }
     .controls { display:flex; flex-wrap:wrap; gap:1rem; margin:1.5rem 0; }
-    .controls label { display:grid; gap:.3rem; } select { max-width: min(34ch, 88vw); }
+    .controls label { display:grid; gap:.3rem; }
     .matrix-wrap { overflow:auto; } .matrix { width:100%; border-collapse:separate; border-spacing:3px; }
     .matrix th { text-align:left; padding:.4rem; } .matrix td { padding:0; text-align:center; }
     .matrix button { width:100%; min-width:5rem; padding:.5rem; font:inherit; border:1px solid transparent; cursor:pointer; color:#13282b; }
     .matrix button[aria-pressed=true] { border:2px solid currentColor; }
     .matrix button:focus-visible { outline:3px solid #e68221; }
-    .cell-empty { color:var(--ink-2); } #detail { margin:2rem 0; } #detail li { margin-bottom:.5rem; }
+    .matrix button small, #coverage span { display:block; margin-top:.25rem; }
+    .matrix button.unassigned { background:var(--hair); color:var(--ink); }
+    .matrix th:first-child { position:sticky; left:0; background:var(--page); min-width:7rem; max-width:38vw; }
+    #coverage { background:var(--surface); padding:1rem; border-radius:var(--radius-ctl); }
+    #pay-table td { font-variant-numeric:tabular-nums; white-space:nowrap; padding:.3rem; }
+    #pay-table tfoot td { font-weight:700; }
+    .controls label { min-width:0; grid-template-columns:minmax(0,1fr); }
+    .controls select { min-width:0; max-width:min(34ch, 100%); }
+    .matrix th { overflow-wrap:anywhere; }
+    .matrix td { min-width:5rem; }
+    .matrix-wrap { max-height:70vh; }
+    .matrix thead th { position:sticky; top:0; background:var(--page); z-index:1; }
+    .matrix thead th:first-child { z-index:2; }
+    #detail li { overflow-wrap:anywhere; }
+    .data { overflow-wrap:anywhere; }
+    #detail { margin:2rem 0; } #detail li { margin-bottom:.5rem; }
   </style>
 </head>
 <body>
@@ -25,6 +40,7 @@
   <p>Explore California state purchase-order lines from fiscal 2012–13 through 2014–15 by supplier and instrument family. Descriptions can cover instruments, parts, consumables or service. These historical orders measure public procurement activity and do not establish current sales, installed units or statewide market share.</p>
   <p><a href="#payments">Jump to department payments by vendor</a> · <a href="chemistry-market.html">Explore financial disclosures and facility listings</a></p>
   <h2>Instrument families in historical orders</h2>
+  <p>Only families with matching lines appear. Each line counts once, even when a contract covers several instruments. A dash means no matching lines.</p>
   <div class="controls">
     <label>Fiscal year<select id="year"><option value="">All years</option></select></label>
     <label>Purchasing department<select id="dept"><option value="">All departments</option></select></label>
@@ -38,7 +54,7 @@
     <table class="data">
       <thead><tr><th>Technique</th><th>Examples recognized in order descriptions</th></tr></thead>
       <tbody>
-        <tr><td>LC and LC-MS</td><td>Nexera, Prominence and LC-20/30/40 series for LC. LCMS-2050 and LCMS-8060 for LC-MS.</td></tr>
+        <tr><td>LC and LC-MS</td><td>Nexera, Prominence, LC-20/30/40 and <a href="https://www.ssi.shimadzu.com/products/liquid-chromatography/hplcuhplc/i-series/applications.html">i-Series LC-2030 through LC-2060</a> for LC. LCMS-2050 and LCMS-8060 for LC-MS.</td></tr>
         <tr><td>IC and SFC</td><td>Nexera IC and HIC-ESP/NS for ion chromatography. Nexera UC for supercritical fluid chromatography.</td></tr>
         <tr><td>GC and GC-MS</td><td>Nexis and GC-2010/2014/2030 for GC. GCMS-QP and GCMS-TQ series for GC-MS.</td></tr>
         <tr><td>Carbon and elemental analysis</td><td>TOC-L/V, ICPMS series, ICPE series, AA-7000 and EDX-7000/8000.</td></tr>
@@ -50,10 +66,11 @@
   <details><summary>Sources and classification</summary>
     <p>Rows come from the <a href="https://data.ca.gov/@california-department-of-general-services/purchase-order-data/r/bb82edc5-9c78-44e2-8947-68ece26197c5">California DGS purchase-order extract</a>. Supplier names are matched to six instrument vendors. Orders through distributors may be missed. Each source row is counted once. Item names and descriptions determine the technique; rows mentioning multiple techniques stay separate. Unclassified rows remain visible.</p>
     <p>Model matches supplement explicit techniques. Examples include Shimadzu Nexera and Prominence for LC, LCMS-8060 for LC-MS, GCMS-QP series for GC-MS and TOC-L for organic carbon. Peer rules include Agilent 7890, Thermo Dionex ICS, Waters ACQUITY, PerkinElmer NexION and Bruker TENSOR 27. A model mention can describe a service or accessory. See <a href="https://www.ssi.shimadzu.com/products/">Shimadzu’s instrument catalog</a> for its full range. For recent orders, <a href="https://suppliers.fiscal.ca.gov/psc/psfpd1/SUPPLIER/ERP/c/ZZ_PO.ZZ_SCPRS1_CMP.GBL">search Cal eProcure</a>.</p>
+    <p>Thermo Fisher model references include the <a href="https://www.thermofisher.com/order/catalog/product/FIRSTDEFENDERRM">FirstDefender RM (Raman)</a>, <a href="https://www.thermofisher.com/order/catalog/product/TRUDEFENDERFTX">TruDefender family (FTIR)</a> and <a href="https://knowledge1.thermofisher.com/Molecular_Spectroscopy/Retired_Molecular_Spectroscopy_Products/Retired_Molecular_Spectroscopy_Products_Operator_Manuals/269-155800_-_Nicolet_4700_and_6700_FT-IR_User_Guide">Nicolet 6700 (FTIR)</a>. The Nicolet model identifies the technique in PO 12-0259 despite the “RT-IR” spelling. These assignments identify a technique only.</p>
   </details>
   <section id="payments">
     <h2>Department payments by instrument vendor</h2>
-    <p>Compare net payments to the same six suppliers in Open FI$Cal. Select an expense category to narrow the comparison. Capital equipment includes other assets charged to that account. The payment records do not identify models.</p>
+    <p>Compare net payments to the same six suppliers in Open FI$Cal. Select an expense category to narrow the comparison. Capital equipment includes other assets charged to that account. The payment records do not identify models. A dash means no matching group in the published file. An explicit $0.00 means positive and negative group amounts offset each other.</p>
     <div class="controls">
       <label>Payment fiscal year<select id="pay-year"></select></label>
       <label>Expense category<select id="pay-type"><option value="">All categories</option></select></label>

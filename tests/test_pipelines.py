@@ -272,6 +272,8 @@ class LabTests(unittest.TestCase):
             "FRUIT GROWERS LABORATORY INC": "FGL Environmental",
             "WATERS TECHNOLOGIES CORP": "Waters",
             "AGILENT TECHNOLOGIES INC": "Agilent Technologies",
+            "SHIMADZU SCIENTIFIC INSTRUMENT": "Shimadzu",
+            "Shimadzu Scientific Instruments, Inc.": "Shimadzu",
             "TELEDYNE ADVANCED POLLUTION": "Teledyne",
             "VWR INTERNATIONAL LLC": "VWR (Avantor)",
         }
@@ -285,6 +287,7 @@ class LabTests(unittest.TestCase):
                      "COUNTY OF FRESNO", "SPEXTRUM PLUMBING", "THERMAL ENGINEERING CO",
                      # clinical and life science, left out on purpose
                      "REVVITY HEALTH SCIENCES INC", "PERKINELMER HEALTH SCIENCES", "EUROFINS VIRACOR INC", "LIFE TECHNOLOGIES CORP",
+                     "SHIMADZU PRCSN INSTRUMENTS INC", "Shimadzu Precision Instruments, Inc.",
                      "SHIMADZU MEDICAL SYSTEM USA", "ABBOTT RAPID DX N AMER LLC", "BIO-RAD LABORATORIES INC",
                      # look alike, but aren't
                      "METTLER COUNTY WATER DISTRICT", "SGS CONSTRUCTION INC", "ILLUMINATION INSTITUTE", "ECOTECH PEST MANAGEMENT INC",

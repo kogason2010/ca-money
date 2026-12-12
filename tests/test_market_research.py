@@ -1,0 +1,87 @@
+"""Offline checks against annual filings. Values are millions of the issuer's currency."""
+import json
+import unittest
+from decimal import Decimal
+from pathlib import Path
+from urllib.parse import urlsplit
+
+
+DATA = Path(__file__).resolve().parents[1] / "data/lab/market-research.json"
+
+
+class MarketResearchTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        data = json.loads(DATA.read_text(encoding="utf-8"), parse_float=Decimal)
+        cls.issuers = {item["name"]: item for item in data["companies"]}
+        cls.facilities = data["facilities"]
+
+    def test_annual_reconciliations(self):
+        for issuer in self.issuers.values():
+            self.assertTrue(issuer["sources"])
+            for label, url in issuer["sources"]:
+                self.assertEqual(urlsplit(url).scheme, "https", label)
+            for group in issuer["groups"]:
+                basis = group.get("basis", "segment")
+                self.assertIn(basis, ("company", "segment"))
+                for year, expected in enumerate(issuer[basis]):
+                    with self.subTest(issuer=issuer["name"], group=group["name"], year=year):
+                        actual = sum(row[year + 1] for row in group["rows"])
+                        if group["name"].startswith("Selected overseas"):
+                            overseas = issuer["groups"][1]["rows"][1][year + 1]
+                            self.assertLess(actual, overseas)
+                        elif group["name"].startswith("Product mix within Analytical"):
+                            # Each of the two displayed values is rounded to the nearest ¥100M.
+                            self.assertLessEqual(abs(actual - expected), 100)
+                        else:
+                            self.assertEqual(actual, expected)
+
+    def test_shimadzu_annual_presentation(self):
+        # FY2025 slides 7 and 35. The wrong product split can still sum to the right total.
+        issuer = self.issuers["Shimadzu"]
+        self.assertEqual((issuer["period"], issuer["currency"]), ("March 31, 2026", "JPY"))
+        self.assertEqual(issuer["company"], [539047, 560728])
+        self.assertEqual(issuer["segment"], [347915, 364908])
+        product, territory, markets = (group["rows"] for group in issuer["groups"])
+        self.assertEqual(product[0], ["LC, MS and GC combined", 190500, 203000])
+        self.assertEqual(product[1][1:], [157400, 161900])
+        self.assertEqual(territory, [["Japan", 131029, 138002], ["Outside Japan", 216886, 226906]])
+        self.assertEqual(markets, [
+            ["North America", 39000, 42300], ["Europe", 40900, 45800],
+            ["China", 67800, 67300], ["Other Asian countries excluding India", 28600, 30900],
+            ["India", 19300, 20900],
+        ])
+
+    def test_vendor_reporting_boundaries(self):
+        # Thermo Fisher's customer and product tables both include intersegment sales.
+        thermo = self.issuers["Thermo Fisher"]
+        self.assertEqual(thermo["company"], [42879, 44556])
+        self.assertEqual(thermo["segment"], [7463, 7554])
+        self.assertEqual(thermo["external"], [7267, 7353])
+        self.assertEqual(thermo["groups"][1]["rows"][0][1:], thermo["external"])
+        self.assertEqual(thermo["groups"][0]["rows"][0][1:], [3278, 3360])
+        # Waters' filing reports thousands. Retain all three decimal places in millions.
+        waters = self.issuers["Waters"]
+        self.assertEqual(waters["company"], [Decimal("2958.387"), Decimal("3165.286")])
+        self.assertEqual(waters["groups"][1]["rows"][0][1:], waters["segment"])
+        self.assertEqual(waters["groups"][0]["rows"][0][1:], [Decimal("1032.493"), Decimal("1101.826")])
+        agilent = self.issuers["Agilent"]
+        self.assertEqual(agilent["company"], [6948, 7551])
+        self.assertEqual(agilent["groups"][0]["rows"][1][1:], [2908, 3102])
+
+    def test_distinct_facilities_and_linked_models(self):
+        labs = set()
+        for site in self.facilities:
+            identity = (site["campus"], site["lab"])
+            self.assertNotIn(identity, labs)
+            labs.add(identity)
+            self.assertTrue(site["county"] and site["models"])
+            seen = set()
+            for vendor, technique, model, *override in site["models"]:
+                self.assertTrue(vendor and technique and model)
+                key = (vendor, model.casefold())
+                self.assertNotIn(key, seen)
+                seen.add(key)
+                url = urlsplit(override[0] if override else site["url"])
+                self.assertEqual(url.scheme, "https")
+                self.assertTrue(url.hostname.endswith(".edu"), model)

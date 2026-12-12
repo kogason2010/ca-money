@@ -15,21 +15,21 @@
         347915,
         364908
       ],
-      "insight": "LC, MS and GC together generated ¥231.4 billion. Shimadzu reported 7% growth for this group including currency effects and 6% excluding them. Individual LC, MS and GC revenues are undisclosed in this table.",
+      "insight": "Shimadzu groups liquid chromatographs, mass spectrometer systems and gas chromatographs as key models. It reported 7% growth for the group, or 6% excluding exchange-rate effects. The presentation gives no split by individual technique.",
       "groups": [
         {
           "name": "Product mix within Analytical & Measuring Instruments",
-          "note": "Product figures are rounded to ¥0.1 billion in the presentation.",
+          "note": "Shimadzu rounds each product group to ¥0.1 billion. Calculated growth and mix use these rounded values.",
           "rows": [
             [
               "LC, MS and GC combined",
-              216800,
-              231400
+              190500,
+              203000
             ],
             [
               "Other analytical and measuring products",
-              131100,
-              133500
+              157400,
+              161900
             ]
           ]
         },
@@ -50,27 +50,32 @@
         },
         {
           "name": "Selected overseas markets within Analytical & Measuring Instruments",
-          "note": "These markets are part of the overseas total above. Regional sales are rounded to ¥0.1 billion. Shimadzu attributed North American MS growth to clinical demand and described LC and GC demand there as sluggish.",
+          "note": "These five markets are part of the outside-Japan total. Shares use worldwide segment sales. Shimadzu rounds each region to ¥0.1 billion and reports India separately on slide 35. North American growth included clinical MS and multi-vendor service sales.",
           "rows": [
             [
               "North America",
-              50200,
-              52300
+              39000,
+              42300
             ],
             [
               "Europe",
-              47800,
-              54000
+              40900,
+              45800
             ],
             [
               "China",
-              70100,
-              69900
+              67800,
+              67300
             ],
             [
-              "Other Asian countries",
-              27200,
-              29600
+              "Other Asian countries excluding India",
+              28600,
+              30900
+            ],
+            [
+              "India",
+              19300,
+              20900
             ]
           ]
         }
@@ -83,6 +88,10 @@
         [
           "FY2025 results presentation · slide 7",
           "https://www.shimadzu.com/sites/shimadzu.com/files/ir/h20n/iw45k0hhxab9bnko.pdf#page=7"
+        ],
+        [
+          "Growth with and without currency effects · slide 34",
+          "https://www.shimadzu.com/sites/shimadzu.com/files/ir/h20n/iw45k0hhxab9bnko.pdf#page=34"
         ],
         [
           "FY2025 regional sales · slide 35",
@@ -105,7 +114,7 @@
         2604.421,
         2813.446
       ],
-      "insight": "Consumables and Waters service together exceeded instrument-system sales. These annual figures predate the February 2026 combination with BD’s Biosciences & Diagnostic Solutions businesses.",
+      "insight": "This subtotal adds Waters instrument systems, chemistry consumables and Waters service. TA Instruments is included in the company totals below. Both years predate the February 2026 combination with BD’s Biosciences & Diagnostic Solutions businesses.",
       "groups": [
         {
           "name": "Waters product and service mix, excluding TA",
@@ -126,11 +135,84 @@
               1080.162
             ]
           ]
+        },
+        {
+          "name": "Company sales including TA Instruments",
+          "basis": "company",
+          "rows": [
+            [
+              "Waters products and service",
+              2604.421,
+              2813.446
+            ],
+            [
+              "TA instrument systems",
+              246.202,
+              243.816
+            ],
+            [
+              "TA service",
+              107.764,
+              108.024
+            ]
+          ]
+        },
+        {
+          "name": "Company sales by customer class",
+          "basis": "company",
+          "rows": [
+            [
+              "Pharmaceutical",
+              1718.899,
+              1873.362
+            ],
+            [
+              "Industrial",
+              908.486,
+              961.154
+            ],
+            [
+              "Academic and government",
+              331.002,
+              330.77
+            ]
+          ]
+        },
+        {
+          "name": "Company sales by destination",
+          "basis": "company",
+          "rows": [
+            [
+              "United States",
+              933.926,
+              965.782
+            ],
+            [
+              "Other Americas",
+              181.854,
+              195.731
+            ],
+            [
+              "Europe",
+              873.385,
+              963.376
+            ],
+            [
+              "China",
+              396.599,
+              437.468
+            ],
+            [
+              "Other Asia",
+              572.623,
+              602.929
+            ]
+          ]
         }
       ],
       "sources": [
         [
-          "2025 Form 10-K · product and service revenues",
+          "2025 Form 10-K · products, customers and destinations",
           "https://www.sec.gov/Archives/edgar/data/1000697/000119312526062604/R44.htm"
         ],
         [
@@ -174,7 +256,8 @@
               1314,
               1449
             ]
-          ]
+          ],
+          "basis": "company"
         }
       ],
       "sources": [
@@ -199,7 +282,7 @@
         7463,
         7554
       ],
-      "insight": "Thermo reports chromatography and mass spectrometry together. Electron microscopy is also a large part of its Analytical Instruments segment, so using the entire segment as chromatography revenue would materially overstate it.",
+      "insight": "The product breakdown includes sales between Thermo Fisher segments. Only revenue from external customers enters the comparison with consolidated sales. Thermo Fisher combines chromatography and mass spectrometry in one line.",
       "groups": [
         {
           "name": "Revenue within Analytical Instruments",
@@ -220,13 +303,36 @@
               2957
             ]
           ]
+        },
+        {
+          "name": "Analytical Instruments by customer relationship",
+          "rows": [
+            [
+              "External customers",
+              7267,
+              7353
+            ],
+            [
+              "Sales to other Thermo Fisher segments",
+              196,
+              201
+            ]
+          ]
         }
       ],
       "sources": [
         [
           "2025 annual report · revenues by business, printed page 53",
           "https://www.sec.gov/Archives/edgar/data/97745/000009774526000083/a2025annualreportars.pdf#page=65"
+        ],
+        [
+          "2025 Form 10-K · external and intersegment revenues",
+          "https://www.sec.gov/Archives/edgar/data/97745/000009774526000018/tmo-20251231.htm"
         ]
+      ],
+      "external": [
+        7267,
+        7353
       ]
     }
   ],
@@ -251,7 +357,7 @@
         [
           "Biotage",
           "Flash chromatography",
-          "Selekt"
+          "Selekt with ELSD"
         ]
       ]
     },
@@ -290,6 +396,16 @@
           "Thermo Fisher",
           "IC",
           "Dionex DX-500"
+        ],
+        [
+          "Thermo Fisher",
+          "Discrete analysis",
+          "Gallery"
+        ],
+        [
+          "Thermo Fisher",
+          "Elemental analysis",
+          "FlashSmart soil NC"
         ]
       ]
     },
@@ -338,34 +454,64 @@
           "JASCO",
           "UV-Vis-NIR",
           "V-770"
+        ],
+        [
+          "Agilent",
+          "GC-MS",
+          "7890A GC in a GC-MS system"
+        ],
+        [
+          "Bruker",
+          "NMR",
+          "400 MHz"
+        ],
+        [
+          "Rigaku",
+          "XRD",
+          "MiniFlex"
+        ],
+        [
+          "GE",
+          "FPLC",
+          "ÄKTA pure"
         ]
       ]
     },
     {
       "campus": "UC Irvine",
-      "lab": "Chemistry Mass Spectrometry Facility",
+      "lab": "Mass Spectrometry Facility (2024 poster)",
       "county": "Orange",
-      "url": "https://ucimsf.ps.uci.edu/open-access",
+      "url": "https://cancer.uci.edu/sites/default/files/2024-11/ms_showcase_poster.pdf",
       "models": [
         [
           "Waters",
           "LC-MS",
-          "Xevo G2-XS"
+          "ACQUITY Xevo G2-XS QTOF"
         ],
         [
           "Waters",
           "LC-MS",
-          "Synapt G2"
+          "ACQUITY TQ-Absolute Premier"
         ],
         [
           "Waters",
-          "GC-MS",
-          "GCT"
+          "LC-MS",
+          "ACQUITY QDa with PDA"
         ],
         [
           "Agilent",
           "GC-MS",
           "GC-MS/FID with thermal desorption"
+        ],
+        [
+          "Shimadzu",
+          "MALDI-MS",
+          "iMScope imaging mass spectrometer"
+        ],
+        [
+          "Bruker",
+          "MALDI-MS",
+          "ultrafleXtreme"
         ]
       ]
     },
@@ -384,6 +530,11 @@
           "Agilent",
           "GC-MS",
           "7890 with 5975 MSD"
+        ],
+        [
+          "Waters",
+          "LC-MS",
+          "UPLC with Quattro Premier"
         ]
       ]
     },
@@ -415,6 +566,16 @@
           "Shimadzu",
           "LC",
           "LC-2060C 3D"
+        ],
+        [
+          "Agilent",
+          "GC-MS",
+          "8890 with 5977C MSD and Gerstel odor detection port"
+        ],
+        [
+          "Agilent",
+          "ICP-OES",
+          "5800"
         ]
       ]
     },
@@ -428,6 +589,11 @@
           "Shimadzu",
           "GC",
           "Tracera GC-2010 Plus with BID-2010 Plus"
+        ],
+        [
+          "Agilent",
+          "UV-Vis",
+          "Cary 60"
         ]
       ]
     },
@@ -446,6 +612,79 @@
           "PerkinElmer",
           "LC",
           "Flexar with diode-array detector"
+        ]
+      ]
+    },
+    {
+      "campus": "Sacramento State",
+      "lab": "Department of Chemistry",
+      "county": "Sacramento",
+      "url": "https://www.csus.edu/college/natural-sciences-mathematics/chemistry/instruments.html",
+      "models": [
+        [
+          "Agilent",
+          "LC",
+          "1100 series HPLC with diode-array detector"
+        ],
+        [
+          "Agilent",
+          "GC",
+          "6890 with FID"
+        ],
+        [
+          "Agilent",
+          "GC-MS",
+          "7890A with 5975 MS"
+        ],
+        [
+          "Shimadzu",
+          "UV-Vis",
+          "UV-2401PC"
+        ],
+        [
+          "Shimadzu",
+          "Fluorescence",
+          "RF-5301PC"
+        ],
+        [
+          "Thermo Fisher",
+          "IC",
+          "Dionex ICS-1100"
+        ],
+        [
+          "Thermo Fisher",
+          "UV-Vis",
+          "GENESYS 10S"
+        ],
+        [
+          "PerkinElmer",
+          "Atomic absorption",
+          "AA 700"
+        ],
+        [
+          "PerkinElmer",
+          "Atomic absorption",
+          "AA 800"
+        ],
+        [
+          "PerkinElmer",
+          "FTIR",
+          "FTIR 2000"
+        ],
+        [
+          "PerkinElmer",
+          "FTIR",
+          "RX-1"
+        ],
+        [
+          "Bruker",
+          "NMR",
+          "Avance-I 300 MHz"
+        ],
+        [
+          "Bruker",
+          "NMR",
+          "Avance-III 500 MHz"
         ]
       ]
     }

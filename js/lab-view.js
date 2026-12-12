@@ -380,7 +380,9 @@ function renderChecks() {
   const st = index.stats || {};
   const nFiles = Object.keys(index.sourceFiles || {}).length;
   const when = new Date(index.generatedAt).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" });
-  li.textContent = `Latest update (${when}): all ${nFiles} monthly vendor files were read, ${(st.rows || 0).toLocaleString("en-US")} payments in all, of which ${(st.matched || 0).toLocaleString("en-US")} went to the ${Object.keys(index.companyInfo).length} companies listed here.`
+  const matched = st.matched == null ? "The matched transaction count is pending a fresh import."
+    : `${st.matched.toLocaleString("en-US")} went to the ${Object.keys(index.companyInfo).length} companies listed here.`;
+  li.textContent = `The ${when} update covered ${nFiles} monthly vendor files and ${(st.rows || 0).toLocaleString("en-US")} payments. ${matched}`
     + (st.skipped ? ` ${st.skipped} matching rows couldn't be read.` : " Every matching row could be read.");
   const list = $("#lab-company-list");
   if (list) {

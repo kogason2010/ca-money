@@ -13,7 +13,7 @@ VENDORS = ("Shimadzu", "Agilent Technologies", "Thermo Fisher Scientific", "Wate
 # Use supplier-specific model patterns only in that supplier's records.
 MODELS = {
     "Shimadzu": {
-        "LC": r"\b(?:Nexera(?![\s-]+(?:UC|IC)\b)|Prominence|i-Series|LC[- ]?(?:10|20|30|40)[A-Z]*)\b",
+        "LC": r"\b(?:Nexera(?![\s-]+(?:UC|IC)\b)|Prominence|i-Series|LC[- ]?(?:10|20|30|40|20[3-6]0)[A-Z]*)\b",
         "SFC": r"\bNexera[\s-]+UC\b", "IC": r"\b(?:Nexera[\s-]+IC|HIC[- ]?(?:ESP|NS))\b",
         "LC-MS": r"\bLCMS[- ]?\d{4}[A-Z]*\b",
         "GC": r"\b(?:Nexis|GC[- ]?(?:2010|2014|2030))\b",
@@ -29,16 +29,19 @@ MODELS = {
         "GC": r"\b(?:6890|7890|8890)[AB]?\b", "GC-MS": r"\b597[3579][A-Z]?\s*(?:MSD|mass selective detector)\b"},
     "Thermo Fisher Scientific": {"IC": r"\b(?:Dionex\s+)?(?:ICS[- ]?\d{3,4}|Integrion)\b",
         "LC": r"\b(?:Vanquish|UltiMate\s*3000)\b", "GC": r"\bTRACE\s+(?:GC|1[36]\d{2})\b",
-        "ICP-MS": r"\biCAP\s+(?:Q|RQ|TQ)\b"},
+        "ICP-MS": r"\biCAP\s+(?:Q|RQ|TQ)\b",
+        "FTIR": r"\b(?:Nicolet[\s-]+6700|Tru[\s-]*Defender)\b",
+        "Raman": r"\bFirst[\s-]*Defender[\s-]+RMX?\b"},
     "Waters": {"LC": r"\b(?:ACQUITY|Alliance\s+(?:HPLC|2695|e2695))\b"},
     "PerkinElmer": {"ICP-MS": r"\b(?:NexION|ELAN\s+(?:DRC|[69]\d{3}))\b",
         "ICP-OES": r"\b(?:Optima\s+\d{4}|Avio\s+\d{3})\b"},
     "Bruker": {"FTIR": r"\b(?:INVENIO|TENSOR\s+(?:27|37))\b", "XRF": r"\bS[128]\s+(?:TITAN|PUMA|TIGER)\b"},
 }
 TECHNIQUES = {
-    "LC-MS": r"\b(?:(?:LC|HPLC|UHPLC)[- /\u2013]*MS(?:/MS)?|liquid chromatograph(?:y)?[- /]+mass spectromet(?:er|ry))\b",
+    "LC-MS": r"\b(?:(?:LC|HPLC|UHPLC|UPLC)[- /\u2013]*MS(?:/MS)?|liquid chromatograph(?:y)?[- /]+mass spectromet(?:er|ry))\b",
     "GC-MS": r"\b(?:GC[- /\u2013]*MS(?:/MS)?|gas chromatograph(?:y)?[- /]+mass spectromet(?:er|ry))\b",
-    "Mass spectrometry (other/unspecified)": r"\b(?:MALDI[- ]?TOF|mass spectromet(?:er|ry))\b",
+    "MALDI-TOF": r"\bMALDI[- /]?TOF\b(?:\s+System\s+\(Mass Spectrometer\))?",
+    "Mass spectrometry (other/unspecified)": r"\bmass spectromet(?:er|ry)\b",
     "Electrophoresis": r"\belectrophoresis\b",
     "ICP-MS": r"\bICP[- /]*MS\b", "ICP-OES": r"\bICP[- /]*(?:OES|AES)\b",
     "SFC": r"\b(?:supercritical fluid chromatography|SFC system)\b",
@@ -46,6 +49,7 @@ TECHNIQUES = {
     "LC": r"\b(?:HPLC|UHPLC|UPLC|liquid chromatograph(?:y|s|ic)?)\b",
     "GC": r"\b(?:GC|gas chromatograph(?:y|s|ic)?)\b",
     "FTIR": r"\bFT[- ]?IR\b", "UV-Vis": r"\bUV[- /]?VIS(?:IBLE)?\b",
+    "Raman": r"\bRaman\s+(?:spectrometers?|spectroscopy|microscopes?)\b",
     "XRF": r"\b(?:XRF|X-ray fluorescence)\b", "Atomic absorption": r"\batomic absorption\b",
 }
 MIXED, UNKNOWN = "Multiple families", "Unclassified"
@@ -84,6 +88,7 @@ def build(rows):
     if missing := required - set(rows.fieldnames or []):
         raise ValueError(f"Missing CSV columns: {sorted(missing)}")
     cells = defaultdict(lambda: {"lines": 0, "cents": 0, "unpriced": 0, "example": None})
+    explicit_examples = set()
     scanned = 0
     for row in rows:
         scanned += 1
@@ -92,15 +97,21 @@ def build(rows):
             continue
         description = " ".join(dict.fromkeys(s.strip() for s in (row["Item Name"] or "", row["Item Description"] or "") if s.strip()))
         family = classify(vendor, description)
-        cell = cells[vendor, family, row["Fiscal Year"], row["Department Name"]]
+        key = vendor, family, row["Fiscal Year"], row["Department Name"]
+        cell = cells[key]
         cell["lines"] += 1
         cents = price_cents(row["Total Price"] or "")
         if cents is None:
             cell["unpriced"] += 1
         else:
             cell["cents"] += cents
-        if not cell["example"] and description:
-            cell["example"] = [row["Purchase Order Number"], description[:200]]
+        # Prefer an example that actually names the technique over a model-only match.
+        if description and key not in explicit_examples:
+            explicit = family in TECHNIQUES and re.search(TECHNIQUES[family], description[:200], re.I)
+            if explicit or not cell["example"]:
+                cell["example"] = [row["Purchase Order Number"], description[:200]]
+            if explicit:
+                explicit_examples.add(key)
     if not cells:
         raise ValueError("No selected suppliers found")
     return {"scanned": scanned, "vendors": VENDORS, "families": [*TECHNIQUES, MIXED, UNKNOWN],

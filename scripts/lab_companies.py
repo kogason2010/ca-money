@@ -13,7 +13,7 @@ from __future__ import annotations
 
 import re
 
-VERSION = "2"
+VERSION = "3"
 
 SEGMENTS = {
     "instruments": {"label": "Instrument makers",
@@ -49,7 +49,9 @@ add("Thermo Fisher Scientific", "instruments",
      r"^THERMOFISHER", r"^DIONEX\b", r"^NITON\b"],
     "Includes Thermo Electron, Thermo Scientific, Dionex and Niton; Fisher Scientific is listed with the distributors")
 add("Waters", "instruments", [r"^WATERS (TECHNOLOGIES|CORP)"])
-add("Shimadzu", "instruments", [r"^SHIMADZU"], "Shimadzu Scientific Instruments; its medical-systems payments are left out")
+# Precision (PRCSN in FI$Cal) is a separate affiliate. See https://spi-inc.com/corporate-information
+add("Shimadzu", "instruments", [r"^SHIMADZU (?:SCIENTIFIC|SCI) INSTR"],
+    "Shimadzu Scientific Instruments. Excludes Shimadzu Precision Instruments and Shimadzu Medical Systems.")
 add("PerkinElmer", "instruments", [r"^PERKIN ?ELMER"],
     "PerkinElmer's analytical instrument business (its diagnostics business is now Revvity)")
 add("SCIEX", "instruments", [r"^(AB )?SCIEX"])

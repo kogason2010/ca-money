@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Local instrument procurement · CA Money</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/local-procurement.css">
+</head>
+<body>
+<main>
+  <nav aria-label="Analytical chemistry">
+    <a href="./#view=lab">← State payments</a>
+    <a href="instrument-orders.html">Historical state orders</a>
+    <a href="chemistry-market.html">Vendor financials and campus labs</a>
+  </nav>
+  <header class="lede">
+    <h1>Local instrument procurement</h1>
+    <p class="sub">Compare selected California agency approvals and orders from 2013 to 2026. Counts reflect the systems named in these documents. They cannot establish statewide market share or confirm delivery.</p>
+  </header>
+  <p id="status" role="status">Loading local records…</p>
+  <div id="explorer" hidden>
+    <form id="filters" aria-label="Filter local records">
+      <label class="field">Supplier<select id="vendor"><option value="">All suppliers</option></select></label>
+      <label class="field">Agency<select id="buyer"><option value="">All agencies</option></select></label>
+      <label class="field">Technique<select id="family"><option value="">All techniques</option></select></label>
+      <label class="field">Year<select id="year"><option value="">All years</option></select></label>
+      <label class="field">Purchase scope<select id="kind"><option value="">All types</option></select></label>
+      <label class="field search">Search records<input type="search" id="query" placeholder="Model or PO"></label>
+      <button class="ghost" type="reset">Reset</button>
+    </form>
+    <section class="frame" aria-labelledby="comparison">
+      <div class="panel-head">
+        <div>
+          <h2 id="comparison">Supplier distribution</h2>
+          <p id="counts" role="status"></p>
+        </div>
+        <div class="panel-tools">
+          <label class="sr-only" for="axis">Group rows by</label>
+          <select id="axis"><option value="buyer">By agency</option><option value="family">By technique</option></select>
+          <div class="seg" role="group" aria-label="Measure">
+            <button id="systems" type="button" aria-pressed="true">New systems</button>
+            <button id="records" type="button" aria-pressed="false">Records</button>
+          </div>
+        </div>
+      </div>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable supplier comparison">
+        <table id="matrix"></table>
+      </div>
+      <p class="hint" id="legend"></p>
+    </section>
+    <div class="example">
+      <p><strong>What did the instrument cost?</strong> San Diego’s Shimadzu agreement includes a new LCMS-8060 and support for two systems.</p>
+      <button class="ghost" type="button" id="example">See the price breakdown</button>
+    </div>
+    <section id="evidence" aria-labelledby="sources">
+      <div class="panel-head">
+        <h2 id="sources" tabindex="-1">Source records</h2>
+        <button class="ghost" id="download" type="button">Download CSV</button>
+      </div>
+      <p class="hint">Open a record to see what its amount covers. Approvals, contract limits and order totals are different measures. Actual payments and delivery are unverified.</p>
+      <div id="entries"></div>
+    </section>
+    <details class="method">
+      <summary>How to interpret this sample</summary>
+      <p>These selected public records document decisions by named buyers. The sample cannot establish statewide market share, annual demand or current equipment inventories. An agency can serve more than one county. Dates use the board action, order or city signature, even when minutes appear in a later packet.</p>
+      <p>A record covers one supplier on one action or order. A board item can award several contracts. Each new analytical system counts once, including a coupled chromatograph and mass spectrometer. Multiple detectors, replacement parts, injectors and coverage of older systems add no units. Mixed service agreements remain under Multiple.</p>
+      <p>Supplier means the named counterparty. A system can include components from other manufacturers. Amounts are nominal US dollars. The table preserves tax, shipping and service in a package where the document includes them. No price is inferred from a proposal or allocated across units.</p>
+      <p>The CSV contains one row per matching supplier record and keeps the amount basis, contract ceiling, source links and any itemization together. Use the linked documents for contract terms.</p>
+    </details>
+  </div>
+</main>
+<script type="module" src="js/local-procurement.js"></script>
+</body>
+</html>

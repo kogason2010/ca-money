@@ -37,13 +37,25 @@ MODELS = {
         "ICP-OES": r"\b(?:Optima\s+\d{4}|Avio\s+\d{3})\b"},
     "Bruker": {"FTIR": r"\b(?:INVENIO|TENSOR\s+(?:27|37))\b", "XRF": r"\bS[128]\s+(?:TITAN|PUMA|TIGER)\b"},
 }
+
+
+def coupled_ms(short, separation):
+    # Require a direct pairing. "Ion chromatograph and mass spectrometer"
+    # may describe two instruments, whereas "IC-MS/MS" identifies one technique.
+    sep = r"[-\s/\u2010-\u2014]"
+    compact = rf"{short}{sep}*MS(?:\s*/\s*MS)?"
+    full = rf"{separation}\s+chromatograph(?:y)?{sep}+(?:tandem{sep}+)?mass\s+spectromet(?:ers?|ry)"
+    return rf"\b(?:{compact}|{full})\b"
+
+
 TECHNIQUES = {
-    "LC-MS": r"\b(?:(?:LC|HPLC|UHPLC|UPLC)[- /\u2013]*MS(?:/MS)?|liquid chromatograph(?:y)?[- /]+mass spectromet(?:er|ry))\b",
-    "GC-MS": r"\b(?:GC[- /\u2013]*MS(?:/MS)?|gas chromatograph(?:y)?[- /]+mass spectromet(?:er|ry))\b",
+    "LC-MS": coupled_ms(r"(?:LC|HPLC|UHPLC|UPLC)", "liquid"),
+    "GC-MS": coupled_ms("GC", "gas"),
+    "IC-MS": coupled_ms("IC", "ion"),
     "MALDI-TOF": r"\bMALDI[- /]?TOF(?:[- /]?TOF)?(?:[- /]?MS)?\b(?:\s+(?:system\s+)?\(?mass spectromet(?:er|ry)\b\)?)?",
     "Mass spectrometry (other/unspecified)": r"\bmass spectromet(?:er|ry)\b",
     "Electrophoresis": r"\belectrophoresis\b",
-    "ICP-MS": r"\bICP[- /]*MS\b", "ICP-OES": r"\bICP[- /]*(?:OES|AES)\b",
+    "ICP-MS": r"\bICP[- /\u2010-\u2014]*MS\b", "ICP-OES": r"\bICP[- /]*(?:OES|AES)\b",
     "SFC": r"\b(?:supercritical fluid chromatography|SFC system)\b",
     "IC": r"\bion chromatograph(?:y|s|ic)?\b", "TOC": r"\b(?:TOC|total organic carbon)\b",
     "LC": r"\b(?:HPLC|UHPLC|UPLC|liquid chromatograph(?:y|s|ic)?)\b",
@@ -67,7 +79,7 @@ def classify(vendor, description):
             families.add(family)
     # Model names can identify both parts of one coupled system. Preserve two
     # separately named techniques (e.g. "HPLC and LC-MS") after phrase matching.
-    for coupled, base in (("GC-MS", "GC"), ("LC-MS", "LC")):
+    for coupled, base in (("GC-MS", "GC"), ("LC-MS", "LC"), ("IC-MS", "IC")):
         if coupled in families and not {coupled, base} <= explicit:
             families.discard(base)
     if len(families) == 1:

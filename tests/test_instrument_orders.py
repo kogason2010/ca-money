@@ -46,6 +46,25 @@ class InstrumentOrderTests(unittest.TestCase):
             with self.subTest(description=description):
                 self.assertEqual(classify(vendor, description), family)
 
+    def test_coupled_techniques_and_separate_instruments(self):
+        for description, family in [
+            ("IC-MS/MS with TSQ Quantis Plus", "IC-MS"),
+            ("Dionex ICS-5000 IC–MS support", "IC-MS"),
+            ("Ion Chromatograph Tandem Mass Spectrometer", "IC-MS"),
+            ("ion chromatography / mass spectrometry", "IC-MS"),
+            ("liquid chromatograph–tandem mass spectrometer", "LC-MS"),
+            ("UHPLC‑MS/MS", "LC-MS"),
+            ("gas chromatography/tandem mass spectrometry", "GC-MS"),
+            ("ICP-MS", "ICP-MS"),
+            ("ICP–MS", "ICP-MS"),
+            ("ion chromatograph and mass spectrometer", MIXED),
+            ("ion chromatography and IC-MS", MIXED),
+            ("IC-MS and ICP-MS service", MIXED),
+            ("IC board replacement", UNKNOWN),
+        ]:
+            with self.subTest(description=description):
+                self.assertEqual(classify("Thermo Fisher Scientific", description), family)
+
     def test_net_amounts_and_missing_prices(self):
         self.assertEqual(price_cents("($1,234.50)"), -123450)
         self.assertIsNone(price_cents(""))

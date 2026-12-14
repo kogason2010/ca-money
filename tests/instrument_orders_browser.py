@@ -94,6 +94,125 @@ def check_local_procurement(page):
     assert not page.is_visible("#explorer")
 
 
+def check_facility_matrix(page, sites, axis):
+    """Reconcile cells to distinct source labs, including the two-brand LC."""
+    page.select_option("#axis", axis)
+    expected = {}
+    for site in sites:
+        lab = site["campus"], site["lab"]
+        for vendor, tech, *_ in site["models"]:
+            if axis == "pair" and tech != "LC-MS":
+                continue
+            if tech == "LC-MS":
+                lc = vendor.get("LC", [])
+                lc = lc if isinstance(lc, list) else [lc]
+                ms = vendor.get("MS")
+                brands = lc + ([ms] if ms else [])
+            else:
+                brands = [vendor]
+            if axis == "pair":
+                row = " + ".join(lc) or "Unspecified"
+                brands = [ms or "Unspecified"]
+            else:
+                row = site["county"] if axis == "county" else tech
+            for col in brands:
+                expected.setdefault((row, col), set()).add(lab)
+    columns = page.locator("#geo thead th").all_text_contents()[1:]
+    groups = page.locator("#geo tbody th").all_text_contents()
+    assert sorted(groups) == sorted({r for r, _ in expected})
+    assert sorted(columns) == sorted({c for _, c in expected})
+    values = [str(len(expected.get((r, c), set())) or "—") for r in groups for c in columns]
+    assert page.locator("#geo tbody td").all_text_contents() == values, axis
+
+
+def check_facilities(page):
+    page.wait_for_selector("#county-map path")
+    sites = page.request.get(sys.argv[1] + "data/lab/market-research.json").json()["facilities"]
+    assert "216 model listings across 37 facilities in 18 counties" in page.locator("#count").inner_text()
+    assert page.locator("#county-map path").count() == 58
+    assert page.locator("#county-map [role=button]").count() == 18
+    for name in {s["county"] for s in sites}:
+        labs = [s for s in sites if s["county"] == name]
+        row = page.locator("#county-list tbody tr").filter(has=page.get_by_role("button", name=name, exact=True))
+        assert row.locator("td").all_text_contents() == [str(len(labs)), str(sum(len(s["models"]) for s in labs))]
+        assert page.locator(f'#county-map [data-county="{name}"]').get_attribute("data-level") == str(min(len(labs), 5))
+    for axis in ("county", "tech", "pair"):
+        check_facility_matrix(page, sites, axis)
+    assert page.locator("#tech").input_value() == "LC-MS"
+    page.get_by_role("button", name="Shimadzu LC, SCIEX MS, listed facilities: 2", exact=True).click()
+    assert page.locator("#models tbody tr").count() == 2
+    assert "API 5000" in page.locator("#models tbody").inner_text()
+    assert "QTRAP 6500" in page.locator("#models tbody").inner_text()
+    page.click("#clear-pair")
+    page.get_by_role("button", name="Shimadzu + Waters LC, Waters MS, listed facilities: 1", exact=True).click()
+    with page.expect_download() as download:
+        page.click("#export-models")
+    with download.value.path().open(encoding="utf-8", newline="") as handle:
+        row, = csv.DictReader(handle)
+    assert row["LC suppliers in LC-MS"] == "Shimadzu | Waters"
+    assert row["MS supplier in LC-MS"] == "Waters"
+    assert row["Source"] == "https://hairlab.ucsf.edu/tour-our-lab"
+    page.select_option("#tech", "IC")
+    assert page.locator("#axis").input_value() == "county"
+    assert not page.is_visible("#clear-pair")
+    page.select_option("#vendor", "Thermo Fisher")
+    assert page.locator("#models tbody tr").count() == 3
+    assert page.get_by_role("button", name="Santa Clara, Thermo Fisher, listed facilities: 1").count() == 1
+    assert page.locator('#county-map [data-county="San Francisco"].no-match').count() == 1
+    assert not page.locator('#county-map [data-county="Inyo"].no-match').count()
+    page.locator('#county-map [data-county="Santa Clara"]').press("Enter")
+    assert page.locator("#county").input_value() == "Santa Clara"
+    assert "2 model listings across 1 facility" in page.locator("#count").inner_text()
+    page.locator("#county-list").get_by_role("button", name="Sacramento").click()
+    assert "ICS-1100" in page.locator("#models tbody").inner_text()
+    page.locator('#county-map [data-county="Sacramento"]').press("Space")
+    assert page.locator("#county").input_value() == ""
+    page.click("#reset")
+    page.select_option("#axis", "tech")
+    page.get_by_role("button", name="LC-MS, Waters, listed facilities: 5", exact=True).click()
+    assert page.locator("#models tbody tr").count() == 10
+    assert "5 facilities" in page.locator("#count").inner_text()
+    page.select_option("#component", "MS")
+    assert page.locator("#models tbody tr").count() == 7
+    page.select_option("#vendor", "Shimadzu")
+    assert "LCMS-2050" in page.locator("#models tbody").inner_text()
+    assert page.locator("#models tbody tr").count() == 3
+    page.select_option("#component", "LC")
+    assert page.locator("#models tbody tr").count() == 6
+    assert "Micromass (MS)" in page.locator("#models tbody").inner_text()
+    assert "Hair Analytical Lab" in page.locator("#models tbody").inner_text()
+    page.select_option("#vendor", "")
+    assert "Excluded 6 with no named LC supplier" in page.locator("#count").inner_text()
+    assert page.locator("#models tbody tr").count() == 40
+    page.select_option("#component", "")
+    assert page.locator("#models tbody tr").count() == 46
+    assert page.get_by_role("button", name="LC-MS, Evosep, listed facilities: 1", exact=True).count() == 1
+    page.select_option("#tech", "GC")
+    assert not page.locator("#component").is_visible()
+    page.click("#reset")
+    for query in ["LCMS-2020", "shimadzu LCMS2020", "LCMS 2020"]:
+        page.fill("#query", query)
+        assert page.locator("#models tbody tr").count() == 2
+        links = page.locator("#models tbody a").evaluate_all("links => links.map(a => a.hostname)")
+        assert sorted(links) == ["www.chapman.edu", "www.sharedinstrumentation.ucsb.edu"]
+    page.fill("#query", "UCSB 2050")
+    assert page.locator("#models tbody tr").count() == 1
+    assert "Nexera analytical" in page.locator("#models tbody").inner_text()
+    page.fill("#query", "no-such-model-here")
+    assert "0 model listings" in page.locator("#count").inner_text()
+    assert page.locator("#export-models").is_disabled()
+    assert not page.locator("#county-map [role=button]").count()
+    page.click("#reset")
+    page.set_viewport_size({"width": 360, "height": 800})
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    page.route("**/ca-counties.topo.json", lambda route: route.fulfill(status=503))
+    page.reload()
+    page.get_by_text("County map unavailable.", exact=False).wait_for()
+    assert page.locator("#models tbody tr").count() == 216
+    assert page.locator("#county-list tbody tr").count() == 18
+    assert page.locator("#filing tbody tr").count()
+
+
 with sync_playwright() as pw:
     browser = pw.chromium.launch()
     page = browser.new_page()
@@ -151,38 +270,7 @@ with sync_playwright() as pw:
     assert "$1,101.826M" in first.inner_text()
     assert "39.2%" in first.inner_text()
     assert "59.2%" in page.locator("#filing tr").filter(has_text="Pharmaceutical").inner_text()
-    page.select_option("#vendor", "Thermo Fisher")
-    page.select_option("#tech", "IC")
-    assert page.locator("#models tbody tr").count() == 3
-    assert page.get_by_role("button", name="Santa Clara, Thermo Fisher, listed facilities: 1").count() == 1
-    page.click("#reset")
-    page.select_option("#axis", "tech")
-    page.get_by_role("button", name="LC-MS, Waters, listed facilities: 2", exact=True).click()
-    assert page.locator("#models tbody tr").count() == 6
-    assert "2 facilities" in page.locator("#count").inner_text()
-    page.select_option("#component", "MS")
-    assert page.locator("#models tbody tr").count() == 5
-    page.select_option("#vendor", "Shimadzu")
-    assert "LCMS-2020" in page.locator("#models tbody").inner_text()
-    assert page.locator("#models tbody tr").count() == 1
-    page.select_option("#component", "LC")
-    assert page.locator("#models tbody tr").count() == 2
-    assert "Micromass (MS)" in page.locator("#models tbody").inner_text()
-    page.select_option("#vendor", "")
-    assert "Excluded 3 with no named LC supplier" in page.locator("#count").inner_text()
-    assert page.locator("#models tbody tr").count() == 16
-    page.select_option("#component", "")
-    assert page.locator("#models tbody tr").count() == 19
-    assert page.get_by_role("button", name="LC-MS, Evosep, listed facilities: 1", exact=True).count() == 1
-    page.select_option("#tech", "GC")
-    assert not page.locator("#component").is_visible()
-    page.click("#reset")
-    for query in ["LCMS-2020", "shimadzu LCMS2020", "LCMS 2020"]:
-        page.fill("#query", query)
-        assert page.locator("#models tbody tr").count() == 1
-        assert "sharedinstrumentation.ucsb.edu" in page.locator("#models tbody a").get_attribute("href")
-    page.fill("#query", "no-such-model-here")
-    assert "0 model listings" in page.locator("#count").inner_text()
+    check_facilities(page)
     check_local_procurement(page)
     assert not errors, errors
     browser.close()

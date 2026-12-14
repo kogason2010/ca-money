@@ -1,4 +1,4 @@
-"""Offline checks against annual filings. Values are millions of the issuer's currency."""
+"""Offline checks for annual filings (millions of issuer currency) and lab evidence."""
 import json
 import unittest
 from decimal import Decimal
@@ -81,7 +81,15 @@ class MarketResearchTests(unittest.TestCase):
                 if technique == "LC-MS":
                     self.assertIsInstance(vendor, dict)
                     self.assertLessEqual(vendor.keys(), {"LC", "MS"})
-                    self.assertTrue(all(isinstance(name, str) and name for name in vendor.values()))
+                    # Pumps and an autosampler can have different LC suppliers.
+                    for part, value in vendor.items():
+                        if isinstance(value, list):
+                            self.assertEqual(part, "LC")
+                            self.assertGreater(len(value), 1)
+                            self.assertEqual(len(value), len(set(value)))
+                            self.assertTrue(all(isinstance(v, str) and v.strip() for v in value))
+                        else:
+                            self.assertTrue(isinstance(value, str) and value.strip())
                 else:
                     self.assertIsInstance(vendor, str)
                 key = (technique, model.casefold(), str(vendor))
@@ -90,3 +98,40 @@ class MarketResearchTests(unittest.TestCase):
                 url = urlsplit(override[0] if override else site["url"])
                 self.assertEqual(url.scheme, "https")
                 self.assertTrue(url.hostname.endswith(".edu"), model)
+
+    def test_geography_and_one_record_per_model(self):
+        topology = json.loads((DATA.parents[1] / "geo/ca-counties.topo.json").read_text(encoding="utf-8"))
+        counties = {g["properties"]["name"] for g in topology["objects"]["counties"]["geometries"]}
+        self.assertEqual(len(counties), 58)
+        for site in self.facilities:
+            self.assertIn(site["county"], counties, site["campus"])
+            keys = [(tech, model.casefold()) for _, tech, model, *_ in site["models"]]
+            self.assertEqual(len(keys), len(set(keys)), site["lab"])
+        self.assertEqual(len({site["county"] for site in self.facilities}), 18)
+        self.assertEqual(len(self.facilities), 37)
+        self.assertEqual(sum(len(site["models"]) for site in self.facilities), 216)
+
+    def test_source_specific_component_assignment(self):
+        def models(campus, lab):
+            site, = [s for s in self.facilities if s["campus"] == campus and lab in s["lab"]]
+            return site["models"]
+
+        def find(rows, name):
+            row, = [r for r in rows if name in r[2]]
+            return row
+
+        nexera = models("UC Santa Barbara", "BioPACIFIC")
+        for role, detector in [("analytical", "LCMS-2050"), ("preparative", "LCMS-2020")]:
+            supplier, technique, model, source = find(nexera, role)
+            self.assertEqual((supplier, technique), ({"LC": "Shimadzu", "MS": "Shimadzu"}, "LC-MS"))
+            self.assertIn(detector, model)
+            self.assertTrue(source.endswith(f"nexera-{role}-hplc-ms"))
+        ucsd = models("UC San Diego", "Molecular Mass")
+        self.assertEqual(find(ucsd, "LCQdeca")[0], {"LC": "HP", "MS": "Thermo Fisher"})
+        self.assertEqual(find(ucsd, "Quattro Ultima")[1], "MS")
+        # The Chapman listing identifies the MS but never names a coupled LC.
+        self.assertEqual(find(models("Chapman University", "Pharmacy"), "LCMS-2020")[0], {"MS": "Shimadzu"})
+        ucsf = models("UC San Francisco", "Hair Analytical")
+        self.assertEqual(find(ucsf, "Quattro Ultima")[0], {"LC": ["Shimadzu", "Waters"], "MS": "Waters"})
+        # A list of separate LC and MS instruments is insufficient evidence for a pairing.
+        self.assertEqual({r[1] for r in models("UC San Francisco", "Sandler-Moore")}, {"LC", "MS"})

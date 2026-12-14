@@ -5,7 +5,6 @@
 main{max-width:78rem;margin:auto;padding:clamp(1rem,4vw,3rem)}section{margin:3rem 0}p{max-width:78ch}
 .controls{display:flex;flex-wrap:wrap;gap:1rem;margin:1rem 0}.controls label{display:grid;gap:.3rem}
 input,select,button{font:inherit}.scroll{overflow:auto;margin:1rem 0}table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:.55rem;border-bottom:1px solid var(--hair)}.num{text-align:right;font-variant-numeric:tabular-nums}
-#geo button{width:100%;border:0;padding:.5rem;cursor:pointer;background:var(--tint);color:#153330}#geo button:focus-visible{outline:3px solid #bc651a}
 .mix{display:inline-block;height:.5rem;width:clamp(2rem,8vw,7rem);margin-left:.5rem;background:var(--hair);vertical-align:middle}.mix span{display:block;height:100%;background:var(--s1)}
 h1{margin:.8rem 0}nav{display:flex;flex-wrap:wrap;gap:.5rem 1rem}
 #financials{margin-top:1.6rem}#financials h2,#filing h3{margin-bottom:.4rem}
@@ -14,25 +13,15 @@ h1{margin:.8rem 0}nav{display:flex;flex-wrap:wrap;gap:.5rem 1rem}
 #filing .scroll{margin-top:1.5rem}#filing #sources{margin:1.5rem 0}
 .controls [hidden]{display:none}
 .controls{align-items:end}
-#reset{padding:.55rem 1rem;border:1px solid var(--base);border-radius:var(--radius-ctl);background:var(--surface);color:var(--accent-ink);cursor:pointer}
-#reset:hover{background:var(--accent-wash)}
-#query{width:15rem}
-#facilities p{max-width:100ch;margin:.65rem 0}#facilities h2{margin-bottom:.8rem}
 #facilities summary,#financials summary{cursor:pointer;color:var(--accent-ink)}
-#geo th:not(:first-child){min-width:6rem;text-align:center;overflow-wrap:normal}
-#geo th:first-child{min-width:8rem}
-#models td{vertical-align:top}
 #sources{display:grid;gap:.4rem}#filing caption{text-align:left;font-weight:700;margin-bottom:.7rem}
 #filing td{white-space:nowrap}#filing th:not(:first-child){text-align:right}
 .totals{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:.8rem}
 .totals div{display:grid;align-content:start;gap:.4rem;padding:1rem;border-radius:var(--radius-ctl);background:var(--surface);font-size:.9rem;color:var(--ink-2)}
 .totals strong{font-size:1.55rem;color:var(--ink);font-variant-numeric:tabular-nums}
-#geo th:first-child,#filing th:first-child{position:sticky;left:0;background:var(--page);min-width:7rem;max-width:38vw}
-#geo td{text-align:center}#geo button{min-width:3rem}
 .controls select,.controls input{max-width:100%}.controls label{min-width:0}
-#filing table{min-width:48rem}table#models{min-width:40rem}#geo th{overflow-wrap:anywhere}
-#facilities .scroll{max-height:65vh}#facilities thead th{position:sticky;top:0;background:var(--page);z-index:1}
-#geo thead th:first-child{z-index:2}
+#filing table{min-width:48rem}
+#filing th:first-child{position:sticky;left:0;background:var(--page);min-width:7rem;max-width:38vw}
 @media(max-width:680px){
   #filing table,#filing tbody,#filing tr,#filing caption{display:block;min-width:0}
   #filing thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
@@ -43,7 +32,11 @@ h1{margin:.8rem 0}nav{display:flex;flex-wrap:wrap;gap:.5rem 1rem}
   #filing .num:last-child{border:none}
   #filing .mix{display:none}
 }
-</style></head><body><main>
+</style>
+<link rel="stylesheet" href="css/facility-map.css">
+<script defer src="vendor/d3.min.js"></script>
+<script defer src="vendor/topojson-client.min.js"></script>
+</head><body><main>
 <a href="./#view=lab">← Analytical chemistry payments</a>
 <h1>Analytical chemistry market research</h1>
 <nav aria-label="Research views"><a href="#financials">Global revenue</a><a href="#facilities">California facilities</a><a href="instrument-orders.html">State orders and payments</a><a href="local-procurement.html">Local orders and awards</a></nav>
@@ -53,13 +46,64 @@ h1{margin:.8rem 0}nav{display:flex;flex-wrap:wrap;gap:.5rem 1rem}
 <label>Display amounts in<select id="unit"><option value="billions">Billions</option><option value="millions">Millions</option></select></label></div>
 <details><summary>How to read growth and mix</summary><p>Year-over-year growth compares each line with the prior fiscal year. Mix change measures how much its share of the indicated total shifted in percentage points (pp). Calculations use the source amounts before display rounding. Select millions for greater precision.</p></details>
 <div id="filing" aria-live="polite"></div></section>
-<section id="facilities"><h2>Where instruments are listed in California</h2>
-<p>Each cell counts distinct facilities listing a vendor in the selected county or technique. Select a cell for model names and sources. A lab can appear in several cells. A dash means no listing in this sample.</p>
-<p>Choose <strong>LC-MS</strong> under Technique to compare LC and MS suppliers separately. The default view counts a mixed system once and shows it under both suppliers. The component filter includes only named suppliers.</p>
-<p>University pages vary in age and coverage. Listings show documented equipment, with no guarantee of current use. They cannot establish installed units or statewide market share.</p>
-<details><summary>How listings are counted</summary><p>Each department or named lab counts once per cell, even when it lists several models. A coupled LC-MS or GC-MS system appears under its combined technique. A model listed in several configurations at the same lab may appear once. Dionex systems are grouped under Thermo Fisher. LC-MS entries retain the component brands on the source page, including legacy names such as Micromass. Listings can include optional configurations indicated by the lab. The directory covers selected listings and omits uncertain model assignments.</p></details>
-<div class="controls"><label>Group rows by<select id="axis"><option value="county">County</option><option value="tech">Technique</option></select></label>
-<label>Technique<select id="tech"><option value="">All techniques</option></select></label><label id="component-control" hidden>LC-MS component<select id="component"><option value="">Either component</option><option value="LC">LC supplier</option><option value="MS">MS supplier</option></select></label>
-<label>Vendor<select id="vendor"><option value="">All vendors</option></select></label><label>County<select id="county"><option value="">All counties</option></select></label><label>Search listings<input type="search" id="query" placeholder="e.g. Shimadzu 2020"></label><button id="reset" type="button">Reset filters</button></div>
-<p id="count" role="status"></p><div class="scroll"><table id="geo" aria-label="Distinct listed facilities by vendor"></table></div><div class="scroll"><table id="models" aria-label="Instrument evidence"></table></div>
-</section><p id="error" role="status"></p></main><script type="module" src="js/chemistry-market.js"></script></body></html>
+<section id="facilities" aria-labelledby="facility-title">
+  <h2 id="facility-title">California instrument map</h2>
+  <p>Find labs by model, supplier or technique. Each county counts distinct facilities in this sample of university listings. A listing cannot confirm current use, unit sales or statewide market share.</p>
+  <div class="controls">
+    <label>Compare by<select id="axis">
+      <option value="county">County × vendor</option><option value="tech">Technique × vendor</option>
+      <option value="pair">LC × MS suppliers</option>
+    </select></label>
+    <label>Technique<select id="tech"><option value="">All techniques</option></select></label>
+    <label id="component-control" hidden>LC-MS component<select id="component">
+      <option value="">LC or MS</option><option value="LC">LC supplier</option><option value="MS">MS supplier</option>
+    </select></label>
+    <label>Vendor<select id="vendor"><option value="">All vendors</option></select></label>
+    <label>County<select id="county"><option value="">All counties</option></select></label>
+    <label>Search listings<input type="search" id="query" placeholder="Model or lab"></label>
+    <button class="ghost" id="reset" type="button">Reset filters</button>
+  </div>
+  <button id="clear-pair" class="ghost" type="button" hidden></button>
+  <p id="count" role="status"></p>
+  <div class="coverage-grid">
+    <div id="map-panel">
+      <h3>Facilities by county</h3>
+      <p id="map-status" role="status">Loading county boundaries…</p>
+      <svg id="county-map" viewBox="0 0 360 365" role="group" aria-label="California counties with matching facilities" hidden></svg>
+      <div id="map-key" hidden>
+        <span><i></i>No listing in sample</span><span><i class="no-match"></i>Filtered out</span>
+        <span><i data-level="1"></i>1</span><span><i data-level="2"></i>2</span><span><i data-level="3"></i>3</span>
+        <span><i data-level="4"></i>4</span><span><i data-level="5"></i>5+</span>
+      </div>
+    </div>
+    <div class="county-panel">
+      <h3>County coverage</h3>
+      <p>Select a county to narrow the comparison and listings below. The map and list keep other counties visible.</p>
+      <div class="scroll" tabindex="0" role="region" aria-label="Counties with matches">
+        <table id="county-list" aria-label="Facilities and model listings by county">
+          <thead><tr><th scope="col">County</th><th scope="col">Facilities</th><th scope="col">Listings</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  <h3 id="matrix-title">Supplier comparison</h3>
+  <p id="matrix-note"></p>
+  <div class="scroll" tabindex="0" role="region" aria-labelledby="matrix-title">
+    <table id="geo" aria-label="Distinct listed facilities by vendor"></table>
+  </div>
+  <div class="evidence-head">
+    <h3 id="evidence-title" tabindex="-1">Model listings and sources</h3>
+    <a href="#facilities">Back to filters</a>
+    <button class="ghost" id="export-models" type="button">Download CSV</button>
+  </div>
+  <div class="scroll" tabindex="0" role="region" aria-labelledby="evidence-title">
+    <table id="models" aria-label="Instrument evidence"></table>
+  </div>
+  <details><summary>How listings and suppliers are counted</summary>
+    <p>One facility is a department or named lab at a campus. Several models at the same facility count once per cell. A facility can appear in several cells. University pages vary in age and breadth. Unlisted counties have unknown coverage.</p>
+    <p>Each LC-MS listing stays on one row. The LC and MS columns in the CSV retain the named brands. Select LC × MS suppliers to see combinations. When pumps and an autosampler come from different suppliers, the pair table groups them together on the LC side. The vendor filter can find either supplier. Unspecified components receive no vendor credit.</p>
+    <p>Brand names include legacy labels such as HP and Micromass. Dionex appears under Thermo Fisher. Equipment listed separately at the same lab does not imply a pairing. A mass spectrometer with only an optional HPLC is listed under MS. Open a model link to check its source.</p>
+  </details>
+</section>
+<p id="error" role="status"></p></main><script type="module" src="js/chemistry-market.js"></script></body></html>

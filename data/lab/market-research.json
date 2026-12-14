@@ -346,9 +346,13 @@
       "url": "https://bpm-wiki.cnsi.ucsb.edu/dokuwiki/doku.php?id=about_the_laboratories",
       "models": [
         [
-          "Shimadzu",
-          "LC",
-          "Nexera analytical HPLC"
+          {
+            "LC": "Shimadzu",
+            "MS": "Shimadzu"
+          },
+          "LC-MS",
+          "Nexera analytical HPLC with PDA and LCMS-2050",
+          "https://www.sharedinstrumentation.ucsb.edu/instruments/biopacific-mip/shimadzu-nexera-analytical-hplc-ms"
         ],
         [
           {
@@ -411,6 +415,21 @@
           "Thermo Fisher",
           "Elemental analysis",
           "FlashSmart soil NC"
+        ],
+        [
+          "Rigaku",
+          "XRD",
+          "MiniFlex 600"
+        ],
+        [
+          "SPECTRO",
+          "XRF",
+          "XEPOS HE"
+        ],
+        [
+          "Olympus",
+          "XRF",
+          "Vanta handheld"
         ]
       ]
     },
@@ -590,6 +609,16 @@
           },
           "LC-MS",
           "HP 1200 and 1200 NanoLC with QSTAR XL"
+        ],
+        [
+          "HP",
+          "GC-MS",
+          "6890 with 5973 MSD and purge-and-trap"
+        ],
+        [
+          "Finnigan",
+          "GC-MS",
+          "GCQ ion trap"
         ]
       ]
     },
@@ -769,17 +798,21 @@
         ],
         [
           {
+            "LC": "HP",
             "MS": "Thermo Fisher"
           },
           "LC-MS",
-          "LCQdeca with LC and diode-array detection"
+          "1100 LC with LCQdeca and diode-array detection"
         ],
         [
-          {
-            "MS": "Micromass"
-          },
-          "LC-MS",
-          "Quattro Ultima with optional HPLC"
+          "Micromass",
+          "MS",
+          "Quattro Ultima triple quadrupole (HPLC optional)"
+        ],
+        [
+          "Thermo Fisher",
+          "MS",
+          "LTQ XL ion trap"
         ]
       ]
     },
@@ -880,6 +913,945 @@
           "Beckman Coulter",
           "Capillary electrophoresis",
           "P/ACE MDQ"
+        ],
+        [
+          "Varian",
+          "GC-MS",
+          "3800 with Saturn 2100T"
+        ],
+        [
+          "Bruker",
+          "MALDI-MS",
+          "autoflex II TOF/TOF"
+        ],
+        [
+          "Bruker",
+          "MS",
+          "micrOTOF-Q II"
+        ],
+        [
+          "Bruker",
+          "MS",
+          "HCT ultra ion trap ETD II"
+        ],
+        [
+          "Eksigent",
+          "LC",
+          "nanoLC-2D"
+        ]
+      ]
+    },
+    {
+      "campus": "UC San Francisco",
+      "lab": "Drug Research Unit",
+      "county": "San Francisco",
+      "url": "https://pharm.ucsf.edu/drug-research-unit/facilities",
+      "models": [
+        [
+          {
+            "LC": "Waters",
+            "MS": "SCIEX"
+          },
+          "LC-MS",
+          "ACQUITY I-Class UPLC with Triple Quad 6500+"
+        ],
+        [
+          {
+            "LC": "Shimadzu",
+            "MS": "SCIEX"
+          },
+          "LC-MS",
+          "LC-20ADXR UFLC with API 5000"
+        ],
+        [
+          "Waters",
+          "LC",
+          "ACQUITY Classic UPLC with PDA"
+        ],
+        [
+          "Waters",
+          "LC",
+          "ACQUITY I-Class UPLC with PDA"
+        ],
+        [
+          "Waters",
+          "LC",
+          "1525 with 2707 autosampler and 2487 UV detector"
+        ]
+      ]
+    },
+    {
+      "campus": "UC San Francisco",
+      "lab": "Gerona Lab",
+      "county": "San Francisco",
+      "url": "https://geronalab.ucsf.edu/instrumentation",
+      "models": [
+        [
+          {
+            "LC": "Agilent",
+            "MS": "Agilent"
+          },
+          "LC-MS",
+          "1260 Infinity with 6550 iFunnel QTOF"
+        ],
+        [
+          {
+            "LC": "Agilent",
+            "MS": "SCIEX"
+          },
+          "LC-MS",
+          "1260 Infinity with Triple Quad 5500"
+        ]
+      ]
+    },
+    {
+      "campus": "UC San Francisco",
+      "lab": "Hair Analytical Lab",
+      "county": "San Francisco",
+      "url": "https://hairlab.ucsf.edu/tour-our-lab",
+      "models": [
+        [
+          {
+            "LC": "Agilent",
+            "MS": "Agilent"
+          },
+          "LC-MS",
+          "1290 Infinity II UHPLC with 6495A triple quadrupole"
+        ],
+        [
+          {
+            "LC": "Agilent",
+            "MS": "Agilent"
+          },
+          "LC-MS",
+          "1290 Infinity II UHPLC with 6495D triple quadrupole"
+        ],
+        [
+          {
+            "LC": "SCIEX",
+            "MS": "SCIEX"
+          },
+          "LC-MS",
+          "ExionLC UHPLC with 7500+ (LC listed as ExcionLC)"
+        ],
+        [
+          {
+            "LC": [
+              "Shimadzu",
+              "Waters"
+            ],
+            "MS": "Waters"
+          },
+          "LC-MS",
+          "Shimadzu 10 Series pumps and Waters 717 Plus autosampler with Quattro Ultima"
+        ],
+        [
+          "Shimadzu",
+          "LC",
+          "Prominence HPLC with UV and fluorescence detection"
+        ]
+      ]
+    },
+    {
+      "campus": "UC San Francisco",
+      "lab": "Sandler-Moore Mass Spectrometry Core",
+      "county": "San Francisco",
+      "url": "https://massspeccore.ucsf.edu/mass-spectrometers-and-hplcs",
+      "models": [
+        [
+          "SCIEX",
+          "MS",
+          "TripleTOF 5600"
+        ],
+        [
+          "SCIEX",
+          "MS",
+          "TripleTOF 6600"
+        ],
+        [
+          "Eksigent",
+          "LC",
+          "nanoLC Ultra 2Dplus"
+        ],
+        [
+          "Agilent",
+          "LC",
+          "1260 Infinity quaternary LC with UV and fraction collector"
+        ]
+      ]
+    },
+    {
+      "campus": "University of San Francisco",
+      "lab": "Chemistry",
+      "county": "San Francisco",
+      "url": "https://www.usfca.edu/arts-sciences/programs/graduate/chemistry/instrumentation",
+      "models": [
+        [
+          "Bruker",
+          "NMR",
+          "Ascend 500 MHz with AVANCE NEO"
+        ],
+        [
+          "Agilent",
+          "UV-Vis-NIR",
+          "Cary 5000"
+        ],
+        [
+          "HP",
+          "UV-Vis",
+          "8453 diode array"
+        ],
+        [
+          "Thermo Fisher",
+          "FTIR",
+          "Nicolet 6700 with NXR 9610 FT-Raman"
+        ],
+        [
+          "Shimadzu",
+          "Atomic absorption",
+          "AA-6650"
+        ],
+        [
+          "Varian",
+          "GC",
+          "430"
+        ],
+        [
+          "Agilent",
+          "LC",
+          "1100 series"
+        ],
+        [
+          "Agilent",
+          "LC",
+          "1200 series"
+        ],
+        [
+          "GE",
+          "FPLC",
+          "ÄKTA pure"
+        ],
+        [
+          "HP",
+          "GC-MS",
+          "6890 GC with 5973 MS"
+        ]
+      ]
+    },
+    {
+      "campus": "UC Davis",
+      "lab": "Newman Laboratory for Lipid Mediators",
+      "county": "Yolo",
+      "url": "https://metabolomics.ucdavis.edu/newman-laboratory-lipid-mediators",
+      "models": [
+        [
+          {
+            "LC": "Shimadzu",
+            "MS": "SCIEX"
+          },
+          "LC-MS",
+          "Shimadzu LC with QTRAP 6500"
+        ],
+        [
+          {
+            "LC": "Waters",
+            "MS": "SCIEX"
+          },
+          "LC-MS",
+          "Waters UPLC with QTRAP 4000"
+        ],
+        [
+          {
+            "LC": "Waters",
+            "MS": "Waters"
+          },
+          "LC-MS",
+          "Alliance 2695 with Quattro Micro"
+        ],
+        [
+          "Agilent",
+          "GC-MS",
+          "7890 with 5977 MSD"
+        ],
+        [
+          "Agilent",
+          "GC-MS",
+          "6890N with 5973 MSD-N"
+        ],
+        [
+          "Waters",
+          "LC",
+          "626 HPLC with 717 autosampler and 996 PDA"
+        ]
+      ]
+    },
+    {
+      "campus": "UC Davis",
+      "lab": "Mitchell Lab",
+      "county": "Yolo",
+      "url": "https://mitchell.ucdavis.edu/analytical-capabilities-analyses",
+      "models": [
+        [
+          {
+            "LC": "Agilent",
+            "MS": "Agilent"
+          },
+          "LC-MS",
+          "1290 Infinity with 6460 MS/MS"
+        ],
+        [
+          {
+            "LC": "Agilent",
+            "MS": "Agilent"
+          },
+          "LC-MS",
+          "1290 Infinity with 6500 series QTOF"
+        ],
+        [
+          "Waters",
+          "LC",
+          "Alliance 2690 with 996 PDA and 474 fluorescence detector"
+        ],
+        [
+          "HP",
+          "LC",
+          "1090 with PDA and fluorescence detection"
+        ],
+        [
+          "Agilent",
+          "GC-MS",
+          "5975 Turbo"
+        ],
+        [
+          "Shimadzu",
+          "UV-Vis",
+          "UV-1700 PharmaSpec"
+        ]
+      ]
+    },
+    {
+      "campus": "Stanford",
+      "lab": "Sarafan ChEM-H Metabolomics",
+      "county": "Santa Clara",
+      "url": "https://chemh.stanford.edu/research/nucleus/metabolomics",
+      "models": [
+        [
+          {
+            "LC": "Agilent",
+            "MS": "Agilent"
+          },
+          "LC-MS",
+          "1290 Infinity II UHPLC with 6545 QTOF"
+        ],
+        [
+          {
+            "LC": "Agilent",
+            "MS": "Agilent"
+          },
+          "LC-MS",
+          "1290 Infinity II UHPLC with 6470 triple quadrupole"
+        ],
+        [
+          {
+            "LC": "Thermo Fisher",
+            "MS": "Thermo Fisher"
+          },
+          "LC-MS",
+          "Vanquish UHPLC with Orbitrap ID-X Tribrid"
+        ]
+      ]
+    },
+    {
+      "campus": "Santa Clara University",
+      "lab": "Chemistry and Biochemistry",
+      "county": "Santa Clara",
+      "url": "https://www.scu.edu/cas/chemistry/research/facilities-and-instrumentation/",
+      "models": [
+        [
+          "Rigaku",
+          "XRD",
+          "SmartLab"
+        ],
+        [
+          "Bruker",
+          "NMR",
+          "Avance III 400 MHz"
+        ],
+        [
+          "Shimadzu",
+          "GC",
+          "GC-2014 with autosampler"
+        ],
+        [
+          "Agilent",
+          "LC",
+          "1260 Infinity II preparative LC"
+        ],
+        [
+          {
+            "LC": "Agilent",
+            "MS": "Agilent"
+          },
+          "LC-MS",
+          "1260 Infinity II LC with 6230 TOF"
+        ],
+        [
+          "Shimadzu",
+          "MALDI-MS",
+          "MALDI-8020"
+        ],
+        [
+          "Shimadzu",
+          "GC-MS",
+          "GCMS-QP2010"
+        ],
+        [
+          "Shimadzu",
+          "UV-Vis-NIR",
+          "UV-3600"
+        ],
+        [
+          "Shimadzu",
+          "UV-Vis-NIR",
+          "UV-3101"
+        ],
+        [
+          "Shimadzu",
+          "Atomic absorption",
+          "AA-7000"
+        ],
+        [
+          "Thermo Fisher",
+          "FTIR",
+          "Nicolet iS50 with ATR"
+        ],
+        [
+          "Shimadzu",
+          "FTIR",
+          "IRSpirit"
+        ]
+      ]
+    },
+    {
+      "campus": "UCLA",
+      "lab": "Molecular Instrumentation Center · Mass Spectrometry",
+      "county": "Los Angeles",
+      "url": "https://mic.chem.ucla.edu/ms/",
+      "models": [
+        [
+          "Agilent",
+          "GC-MS",
+          "5975 with EI and CI"
+        ],
+        [
+          {
+            "LC": "Agilent",
+            "MS": "Agilent"
+          },
+          "LC-MS",
+          "1260 Infinity LC with 6545 QTOF"
+        ],
+        [
+          "Agilent",
+          "ICP-MS",
+          "8800 triple quadrupole"
+        ],
+        [
+          {
+            "MS": "SCIEX"
+          },
+          "LC-MS",
+          "QTRAP 4000"
+        ],
+        [
+          {
+            "MS": "Agilent"
+          },
+          "LC-MS",
+          "6460 triple quadrupole"
+        ],
+        [
+          "Thermo Fisher",
+          "MS",
+          "Exactive Plus Orbitrap with DART source"
+        ],
+        [
+          {
+            "LC": "Agilent",
+            "MS": "Agilent"
+          },
+          "LC-MS",
+          "1260 Infinity LC with 6530 QTOF"
+        ],
+        [
+          "Shimadzu",
+          "MALDI-MS",
+          "MALDI-8020"
+        ],
+        [
+          {
+            "LC": "Thermo Fisher",
+            "MS": "Thermo Fisher"
+          },
+          "LC-MS",
+          "Vanquish UPLC with Q Exactive Plus Orbitrap"
+        ],
+        [
+          {
+            "LC": "Thermo Fisher",
+            "MS": "Thermo Fisher"
+          },
+          "LC-MS",
+          "UltiMate 3000 nanoLC with Q Exactive Orbitrap"
+        ]
+      ]
+    },
+    {
+      "campus": "UCLA",
+      "lab": "Nano and Pico Characterization Laboratory",
+      "county": "Los Angeles",
+      "url": "https://npc.cnsi.ucla.edu/",
+      "models": [
+        [
+          "Shimadzu",
+          "ICP-OES",
+          "ICPE-9000"
+        ]
+      ]
+    },
+    {
+      "campus": "Cal State LA",
+      "lab": "Shared equipment · DOE scoping project",
+      "county": "Los Angeles",
+      "url": "https://www.calstatela.edu/research/doescoping/facilities-and-equipment",
+      "models": [
+        [
+          "Bruker",
+          "NMR",
+          "Avance II 400 MHz"
+        ],
+        [
+          "Bruker",
+          "NMR",
+          "Avance 600 MHz solid-state"
+        ],
+        [
+          "Agilent",
+          "GC-MS",
+          "5977B with EI and split FID"
+        ],
+        [
+          "Agilent",
+          "GC-MS",
+          "7000D GC-MS/MS"
+        ],
+        [
+          {
+            "MS": "Thermo Fisher"
+          },
+          "LC-MS",
+          "LCQ Fleet with electrospray"
+        ],
+        [
+          "Waters",
+          "LC",
+          "600 HPLC with 2996 PDA"
+        ],
+        [
+          "PerkinElmer",
+          "ICP-MS",
+          "ELAN DRC"
+        ]
+      ]
+    },
+    {
+      "campus": "Chapman University",
+      "lab": "School of Pharmacy research facilities",
+      "county": "Orange",
+      "url": "https://www.chapman.edu/pharmacy/research/core-facilities.aspx",
+      "models": [
+        [
+          "Shimadzu",
+          "LC",
+          "Preparative HPLC"
+        ],
+        [
+          "Bio-Rad",
+          "FPLC",
+          "NGC medium-pressure system"
+        ],
+        [
+          "Shimadzu",
+          "LC",
+          "Nexera X2 UHPLC"
+        ],
+        [
+          "Shimadzu",
+          "Fluorescence",
+          "RF-5301PC"
+        ],
+        [
+          "Bruker",
+          "FTIR",
+          "ALPHA with Platinum ATR"
+        ],
+        [
+          "Bruker",
+          "NMR",
+          "Avance III HD 400 MHz"
+        ],
+        [
+          "Shimadzu",
+          "UV-Vis",
+          "BioSpec-nano"
+        ],
+        [
+          "Shimadzu",
+          "UV-Vis",
+          "UV-2600"
+        ],
+        [
+          "Bruker",
+          "MS",
+          "Impact II ESI-QTOF"
+        ],
+        [
+          {
+            "MS": "Shimadzu"
+          },
+          "LC-MS",
+          "LCMS-2020 single quadrupole"
+        ],
+        [
+          "Bruker",
+          "MALDI-MS",
+          "Autoflex Speed TOF"
+        ]
+      ]
+    },
+    {
+      "campus": "UC Berkeley",
+      "lab": "Space Sciences Laboratory",
+      "county": "Alameda",
+      "url": "https://vcresearch.berkeley.edu/facilities/ssl-icp-oesms",
+      "models": [
+        [
+          "Thermo Fisher",
+          "ICP-OES",
+          "iCAP 6300 Duo"
+        ],
+        [
+          "Agilent",
+          "ICP-MS",
+          "8800 triple quadrupole"
+        ]
+      ]
+    },
+    {
+      "campus": "UC Berkeley",
+      "lab": "College of Chemistry Microanalytical Facility",
+      "county": "Alameda",
+      "url": "https://vcresearch.berkeley.edu/facilities/access/term/11735",
+      "models": [
+        [
+          "PerkinElmer",
+          "Elemental analysis",
+          "2400 Series II CHNS"
+        ],
+        [
+          "Thermo Fisher",
+          "Elemental analysis",
+          "FlashSmart CHNS"
+        ],
+        [
+          "PerkinElmer",
+          "ICP-OES",
+          "Optima 7000 DV"
+        ]
+      ]
+    },
+    {
+      "campus": "UC Merced",
+      "lab": "Environmental Analytical Laboratory",
+      "county": "Merced",
+      "url": "https://eal.ucmerced.edu/instrumentation",
+      "models": [
+        [
+          "Agilent",
+          "ICP-MS",
+          "7500ce",
+          "https://eal.ucmerced.edu/instruments/icp-ms"
+        ],
+        [
+          "PerkinElmer",
+          "ICP-OES",
+          "Avio 550 Max",
+          "https://eal.ucmerced.edu/instruments/icp-oes"
+        ],
+        [
+          "Shimadzu",
+          "TOC",
+          "TOC-LCSN with total nitrogen analysis",
+          "https://eal.ucmerced.edu/instruments/toc-analyzer"
+        ]
+      ]
+    },
+    {
+      "campus": "UC Merced",
+      "lab": "Biomolecular Mass Spectrometry Facility",
+      "county": "Merced",
+      "url": "https://ccbm.ucmerced.edu/facilities",
+      "models": [
+        [
+          {
+            "LC": "Thermo Fisher",
+            "MS": "Thermo Fisher"
+          },
+          "LC-MS",
+          "Vanquish UHPLC with Q Exactive quadrupole Orbitrap"
+        ]
+      ]
+    },
+    {
+      "campus": "UC Merced",
+      "lab": "Molecular Characterization Facility",
+      "county": "Merced",
+      "url": "https://mbse.ucmerced.edu/facilities",
+      "models": [
+        [
+          "HORIBA",
+          "Fluorescence",
+          "Fluorolog 3"
+        ],
+        [
+          "Bruker",
+          "FTIR",
+          "Vertex 70 with diamond ATR"
+        ],
+        [
+          {
+            "MS": "Thermo Fisher"
+          },
+          "LC-MS",
+          "Exactive Plus for small molecules"
+        ]
+      ]
+    },
+    {
+      "campus": "Cal Poly Humboldt",
+      "lab": "Department of Chemistry",
+      "county": "Humboldt",
+      "url": "https://www.humboldt.edu/chemistry/Instrumentation",
+      "models": [
+        [
+          "Agilent",
+          "UV-Vis",
+          "8453 diode array"
+        ],
+        [
+          "Agilent",
+          "LC",
+          "1100 with multiwavelength and fluorescence detectors"
+        ],
+        [
+          "Edinburgh Instruments",
+          "Fluorescence",
+          "FS5"
+        ],
+        [
+          "PerkinElmer",
+          "Atomic absorption",
+          "400 with autosampler"
+        ],
+        [
+          "Shimadzu",
+          "TOC",
+          "TOC-L with total nitrogen analysis"
+        ],
+        [
+          "Teledyne",
+          "Flash chromatography",
+          "CombiFlash"
+        ]
+      ]
+    },
+    {
+      "campus": "Chico State",
+      "lab": "Chemistry and Biochemistry",
+      "county": "Butte",
+      "url": "https://www.csuchico.edu/academics/college/natural-sciences/departments/chemistry-biochemistry/facilities-instruments.shtml",
+      "models": [
+        [
+          "Thermo Fisher",
+          "GC-MS",
+          "TRACE 1300 with FID and MS"
+        ],
+        [
+          "HP",
+          "GC-MS",
+          "6890 with MS"
+        ],
+        [
+          "Bio-Rad",
+          "FPLC",
+          "BioLogic"
+        ],
+        [
+          "Agilent",
+          "LC",
+          "1100 HPLC with diode array and PL-ELS 2100"
+        ],
+        [
+          "Waters",
+          "LC",
+          "Gradient HPLC with UV-Vis and conductivity detection"
+        ],
+        [
+          "Agilent",
+          "UV-Vis",
+          "8453 diode array"
+        ],
+        [
+          "Hitachi",
+          "Fluorescence",
+          "F-4500"
+        ],
+        [
+          "Bruker",
+          "NMR",
+          "400 MHz"
+        ]
+      ]
+    },
+    {
+      "campus": "Cal State Bakersfield",
+      "lab": "Department of Chemistry",
+      "county": "Kern",
+      "url": "https://csub.edu/chemistry/research-opportunities.shtml",
+      "models": [
+        [
+          "Shimadzu",
+          "GC-MS",
+          "GC-MS with direct probe and chemical ionization"
+        ],
+        [
+          "Shimadzu",
+          "LC",
+          "Gradient HPLC with autosampler"
+        ],
+        [
+          "Bruker",
+          "NMR",
+          "Avance III 400 MHz"
+        ]
+      ]
+    },
+    {
+      "campus": "Cal State San Bernardino",
+      "lab": "Chemistry and Biochemistry",
+      "county": "San Bernardino",
+      "url": "https://www.csusb.edu/chemistry-biochemistry/major-equipment",
+      "models": [
+        [
+          "Agilent",
+          "ICP-OES",
+          "5110 (2016)"
+        ],
+        [
+          "JEOL",
+          "NMR",
+          "ECZ 400 YH (2021)"
+        ],
+        [
+          "Shimadzu",
+          "GC",
+          "GC-2010 (2015 inventory)"
+        ],
+        [
+          "PerkinElmer",
+          "Atomic absorption",
+          "AAnalyst 200 flame (2015 inventory)"
+        ],
+        [
+          "Shimadzu",
+          "GC",
+          "GC-2014 (2015 inventory)"
+        ],
+        [
+          "Shimadzu",
+          "GC-MS",
+          "GCMS-QP2010S (2015 inventory)"
+        ],
+        [
+          "Varian",
+          "GC-MS",
+          "3800 with Saturn 2000 (2015 inventory)"
+        ],
+        [
+          "JASCO",
+          "FTIR",
+          "4200 with ATR (2015 inventory)"
+        ],
+        [
+          "PerkinElmer",
+          "Atomic absorption",
+          "AAnalyst 600 graphite furnace (2015 inventory)"
+        ],
+        [
+          "Metrohm",
+          "IC",
+          "761 (2015 inventory)"
+        ],
+        [
+          "Waters",
+          "LC",
+          "Semi-preparative HPLC with UV-Vis and RI (2015 inventory)"
+        ],
+        [
+          "Shimadzu",
+          "LC",
+          "LC-10AS with UV-Vis (2015 inventory)"
+        ]
+      ]
+    },
+    {
+      "campus": "Sonoma State",
+      "lab": "Department of Chemistry (2020–21 review)",
+      "county": "Sonoma",
+      "url": "https://academicaffairs.sonoma.edu/sites/default/files/chem_2020-2021_program_review_self-study.pdf#page=43",
+      "models": [
+        [
+          "Agilent",
+          "NMR",
+          "400 MHz"
+        ],
+        [
+          "HP",
+          "GC",
+          "GC with FID"
+        ],
+        [
+          "PerkinElmer",
+          "Fluorescence",
+          "LS 50B"
+        ]
+      ]
+    },
+    {
+      "campus": "UC Santa Cruz",
+      "lab": "X-ray Facility",
+      "county": "Santa Cruz",
+      "url": "https://materials.ucsc.edu/research/facilities/",
+      "models": [
+        [
+          "Rigaku",
+          "XRD",
+          "SmartLab"
+        ],
+        [
+          "Bruker",
+          "XRD",
+          "APEX II single crystal"
         ]
       ]
     }

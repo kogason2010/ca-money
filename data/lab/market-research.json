@@ -696,6 +696,31 @@
           "PerkinElmer",
           "LC",
           "Flexar with diode-array detector"
+        ],
+        [
+          "Agilent",
+          "NMR",
+          "600 MHz with HCN and OneNMR probes",
+          null,
+          {
+            "type": "Purchase reported",
+            "years": [],
+            "note": "NSF funding. The department lists 2011 alongside shared use."
+          }
+        ],
+        [
+          {
+            "LC": "Agilent",
+            "MS": "Bruker"
+          },
+          "LC-MS",
+          "1200 HPLC with micrOTOF-Q",
+          null,
+          {
+            "type": "Purchase reported",
+            "years": [],
+            "note": "NSF funding. The department lists 2006 alongside shared use."
+          }
         ]
       ]
     },
@@ -810,9 +835,12 @@
           "Quattro Ultima triple quadrupole (HPLC optional)"
         ],
         [
-          "Thermo Fisher",
-          "MS",
-          "LTQ XL ion trap"
+          {
+            "LC": "Thermo Fisher",
+            "MS": "Thermo Fisher"
+          },
+          "LC-MS",
+          "Vanquish UPLC with LTQ XL ion trap"
         ]
       ]
     },
@@ -1357,18 +1385,14 @@
           "8800 triple quadrupole"
         ],
         [
-          {
-            "MS": "SCIEX"
-          },
-          "LC-MS",
-          "QTRAP 4000"
+          "SCIEX",
+          "MS",
+          "QTRAP 4000 with ESI and APCI"
         ],
         [
-          {
-            "MS": "Agilent"
-          },
-          "LC-MS",
-          "6460 triple quadrupole"
+          "Agilent",
+          "MS",
+          "6460 triple quadrupole with ESI"
         ],
         [
           "Thermo Fisher",
@@ -1732,17 +1756,32 @@
         [
           "Shimadzu",
           "GC-MS",
-          "GC-MS with direct probe and chemical ionization"
+          "GC-MS with direct probe and chemical ionization",
+          null,
+          {
+            "type": "Purchase or upgrade",
+            "note": "The department groups purchases and upgrades together."
+          }
         ],
         [
           "Shimadzu",
           "LC",
-          "Gradient HPLC with autosampler"
+          "Gradient HPLC with autosampler",
+          null,
+          {
+            "type": "Purchase or upgrade",
+            "note": "The department groups purchases and upgrades together."
+          }
         ],
         [
           "Bruker",
           "NMR",
-          "Avance III 400 MHz"
+          "Avance III 400 MHz",
+          null,
+          {
+            "type": "Purchase or upgrade",
+            "note": "The department groups purchases and upgrades together."
+          }
         ]
       ]
     },
@@ -1755,62 +1794,151 @@
         [
           "Agilent",
           "ICP-OES",
-          "5110 (2016)"
+          "5110",
+          null,
+          {
+            "type": "Purchase reported",
+            "years": [
+              2016
+            ]
+          }
         ],
         [
           "JEOL",
           "NMR",
-          "ECZ 400 YH (2021)"
+          "ECZ 400 YH",
+          null,
+          {
+            "type": "Purchase reported",
+            "years": [
+              2021
+            ],
+            "note": "NSF MRI 2018196."
+          }
         ],
         [
           "Shimadzu",
           "GC",
-          "GC-2010 (2015 inventory)"
+          "GC-2010",
+          null,
+          {
+            "type": "Purchase reported",
+            "years": [
+              2015
+            ]
+          }
         ],
         [
           "PerkinElmer",
           "Atomic absorption",
-          "AAnalyst 200 flame (2015 inventory)"
+          "AAnalyst 200 flame",
+          null,
+          {
+            "type": "Purchase reported",
+            "years": [
+              2014
+            ]
+          }
         ],
         [
           "Shimadzu",
           "GC",
-          "GC-2014 (2015 inventory)"
+          "GC-2014",
+          null,
+          {
+            "type": "Purchase reported",
+            "years": [
+              2004,
+              2013
+            ],
+            "note": "The inventory lists the same GC model in two years."
+          }
         ],
         [
           "Shimadzu",
           "GC-MS",
-          "GCMS-QP2010S (2015 inventory)"
+          "GCMS-QP2010S",
+          null,
+          {
+            "type": "Purchase reported",
+            "years": [
+              2009
+            ]
+          }
         ],
         [
           "Varian",
           "GC-MS",
-          "3800 with Saturn 2000 (2015 inventory)"
+          "3800 with Saturn 2000",
+          null,
+          {
+            "type": "Purchase reported",
+            "years": [
+              2008
+            ]
+          }
         ],
         [
           "JASCO",
           "FTIR",
-          "4200 with ATR (2015 inventory)"
+          "4200 with ATR",
+          null,
+          {
+            "type": "Purchase reported",
+            "years": [
+              2008
+            ]
+          }
         ],
         [
           "PerkinElmer",
           "Atomic absorption",
-          "AAnalyst 600 graphite furnace (2015 inventory)"
+          "AAnalyst 600 graphite furnace",
+          null,
+          {
+            "type": "Purchase reported",
+            "years": [
+              2006
+            ]
+          }
         ],
         [
           "Metrohm",
           "IC",
-          "761 (2015 inventory)"
+          "761",
+          null,
+          {
+            "type": "Purchase reported",
+            "years": [
+              2002
+            ],
+            "note": "Two instruments share one model listing."
+          }
         ],
         [
           "Waters",
           "LC",
-          "Semi-preparative HPLC with UV-Vis and RI (2015 inventory)"
+          "Semi-preparative HPLC with UV-Vis and RI",
+          null,
+          {
+            "type": "Purchase reported",
+            "years": [
+              1999
+            ]
+          }
         ],
         [
           "Shimadzu",
           "LC",
-          "LC-10AS with UV-Vis (2015 inventory)"
+          "LC-10AS with UV-Vis",
+          null,
+          {
+            "type": "Purchase reported",
+            "years": [
+              1992
+            ],
+            "note": "The department lists binary and tertiary solvent configurations."
+          }
         ]
       ]
     },
@@ -1839,19 +1967,190 @@
     },
     {
       "campus": "UC Santa Cruz",
-      "lab": "X-ray Facility",
+      "lab": "X-ray Diffraction Lab",
       "county": "Santa Cruz",
-      "url": "https://materials.ucsc.edu/research/facilities/",
+      "url": "https://its.ucsc.edu/telephone/recharge-rates-2020.pdf#page=24",
       "models": [
         [
           "Rigaku",
           "XRD",
-          "SmartLab"
+          "SmartLab powder and thin film diffractometer",
+          "https://chemistry.ucsc.edu/"
         ],
         [
           "Bruker",
           "XRD",
-          "APEX II single crystal"
+          "APEX2 single crystal (2020–21 rates)"
+        ]
+      ]
+    },
+    {
+      "campus": "UC Davis",
+      "lab": "Campus Mass Spectrometry Facilities",
+      "county": "Yolo",
+      "url": "https://cmsf.ucdavis.edu/instrumentation",
+      "models": [
+        [
+          {
+            "MS": "Thermo Fisher"
+          },
+          "LC-MS",
+          "Q Exactive HF Orbitrap with HPLC",
+          null,
+          {
+            "type": "Purchase reported",
+            "years": [],
+            "note": "NIH 1S10OD025271-01A1. The facility calls it new in 2020."
+          }
+        ],
+        [
+          "Bruker",
+          "MALDI-MS",
+          "ultrafleXtreme MALDI TOF/TOF",
+          null,
+          {
+            "type": "Purchase reported",
+            "years": [],
+            "note": "NIH S10OD018913-01A1."
+          }
+        ],
+        [
+          {
+            "LC": "Agilent",
+            "MS": "Agilent"
+          },
+          "LC-MS",
+          "Infinity II HPLC with 6420A triple quadrupole"
+        ]
+      ]
+    },
+    {
+      "campus": "Stanford",
+      "lab": "Stanford University Mass Spectrometry",
+      "county": "Santa Clara",
+      "url": "https://mass-spec.stanford.edu/about/instruments",
+      "models": [
+        [
+          {
+            "MS": "Bruker"
+          },
+          "LC-MS",
+          "timsTOF Ultra nanoLC-MS"
+        ],
+        [
+          {
+            "MS": "SCIEX"
+          },
+          "LC-MS",
+          "7500+ triple quadrupole",
+          null,
+          {
+            "type": "Purchase reported",
+            "years": [],
+            "note": "Stanford C-ShaRP. Installed in late 2024."
+          }
+        ],
+        [
+          {
+            "MS": "Bruker"
+          },
+          "LC-MS",
+          "timsTOF HT nanoLC-MS"
+        ],
+        [
+          "Waters",
+          "MS",
+          "SELECT SERIES Xevo MRT"
+        ],
+        [
+          {
+            "MS": "Thermo Fisher"
+          },
+          "LC-MS",
+          "Orbitrap Eclipse nanoLC-MS",
+          null,
+          {
+            "type": "Purchase reported",
+            "years": [
+              2021
+            ],
+            "note": "NIH 1S10OD030473."
+          }
+        ],
+        [
+          {
+            "MS": "Agilent"
+          },
+          "LC-MS",
+          "6495C triple quadrupole",
+          null,
+          {
+            "type": "Purchase reported",
+            "years": [
+              2023
+            ],
+            "note": "NIH 1S10OD034374."
+          }
+        ],
+        [
+          {
+            "MS": "Thermo Fisher"
+          },
+          "LC-MS",
+          "Exploris 240 LC-MS",
+          null,
+          {
+            "type": "Purchase reported",
+            "years": [],
+            "note": "Stanford C-ShaRP."
+          }
+        ],
+        [
+          {
+            "MS": "Waters"
+          },
+          "LC-MS",
+          "SQD2 single quadrupole"
+        ]
+      ]
+    },
+    {
+      "campus": "UC Santa Barbara",
+      "lab": "Yang Lab",
+      "county": "Santa Barbara",
+      "url": "https://yang.chem.ucsb.edu/equipment",
+      "models": [
+        [
+          "Shimadzu",
+          "LC",
+          "LC-2040C HPLC with PDA"
+        ],
+        [
+          "Agilent",
+          "LC",
+          "1200 HPLC (listed as Infinity 1200)"
+        ],
+        [
+          {
+            "MS": "Shimadzu"
+          },
+          "LC-MS",
+          "LCMS-2020 with reversed-phase HPLC"
+        ],
+        [
+          "Shimadzu",
+          "GC-MS",
+          "GCMS-QP2020"
+        ],
+        [
+          "Shimadzu",
+          "GC",
+          "GC-2030 with chiral columns"
+        ],
+        [
+          "Shimadzu",
+          "UV-Vis",
+          "UV-1800"
         ]
       ]
     }

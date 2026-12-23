@@ -5,17 +5,22 @@ nav { display: flex; flex-wrap: wrap; gap: .5rem 1.2rem; padding-top: 1.35rem; f
 .lede .sub { max-width: 84ch; font-size: 1rem; }
 h2 { font-size: 1.25rem; margin: 0; line-height: 1.3; }
 
-#filters { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)) minmax(0, 1.5fr) auto; gap: .75rem; align-items: end; }
-#filters select, #filters input, .field { min-width: 0; width: 100%; }
+#filters { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: .75rem; align-items: end; }
+#filters select, #filters input[type=search], .field { min-width: 0; width: 100%; }
 #filters select { padding-right: .4rem; }
+#filters .field:has(#site) { grid-column: span 2; }
+.delivery-filter { grid-column: 1 / -1; display: flex; align-items: center; gap: .5rem; font-size: .9rem; cursor: pointer; }
+#destination { width: 1rem; height: 1rem; flex-shrink: 0; accent-color: var(--accent-ink); }
 .frame, .entry, .method { border: 1px solid var(--hair); border-radius: var(--radius-frame); background: var(--surface); }
 .frame { margin-top: 1.25rem; padding: clamp(.8rem, 2.3vw, 1.5rem); }
 .panel-head { align-items: center; }
 .seg button[aria-pressed="true"] { background: var(--ink); color: var(--page); }
 #counts { font-size: .9rem; margin: .3rem 0 0; color: var(--ink-2); }
+#stages, #scope { margin: .75rem 0 .45rem; color: var(--ink-2); line-height: 1.5; }
+#matrix th small, .entry .place { display: block; margin-top: .2rem; color: var(--ink-2); font-size: .8rem; font-weight: 400; }
 #matrix { width: 100%; border-spacing: 4px; font-size: .92rem; }
 #matrix th { font-size: .86rem; font-weight: 600; color: var(--ink-2); padding: .3rem; }
-#matrix th:first-child { width: 16%; min-width: 7rem; position: sticky; left: 0; background: var(--surface); text-align: left; }
+#matrix th:first-child { width: 23%; min-width: 9rem; position: sticky; left: 0; background: var(--surface); text-align: left; }
 #matrix td { min-width: 5.35rem; text-align: center; color: var(--muted); padding: 0; }
 #matrix button {
   background: var(--wash); color: #112b47; border: 0; border-radius: 5px;
@@ -51,7 +56,6 @@ summary { cursor: pointer; }
 .method summary { font-weight: 650; }
 @media (max-width: 1090px) {
   #filters { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .search { grid-column: span 2; }
 }
 @media (max-width: 800px) {
   .entry summary { grid-template-columns: 1fr 1.1fr 1rem; gap: .55rem; padding: .9rem; }
@@ -64,8 +68,7 @@ summary { cursor: pointer; }
 }
 @media (max-width: 660px) {
   #filters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  #filters .search { grid-column: span 1; }
-  #filters button { grid-column: 1 / -1; }
+  .panel-tools { max-width: 100%; flex-wrap: wrap; }
   #matrix th:first-child { min-width: 6.4rem; }
   .entry .amount strong { white-space: nowrap; }
   .breakdown dl { padding: .5rem .7rem; font-size: .9rem; }

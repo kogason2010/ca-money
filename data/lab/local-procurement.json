@@ -6,6 +6,47 @@
     "Metropolitan": "Metropolitan Water District of Southern California",
     "San Diego": "City of San Diego"
   },
+  "sites": {
+    "sd1": {
+      "buyer": "EBMUD",
+      "name": "SD-1 Laboratory",
+      "city": "Oakland",
+      "citySource": "https://www.ebmud.com/application/files/5717/7205/6726/RFQ_2616_-_ICPMS_with_Autosampler_FINAL.pdf#page=3"
+    },
+    "anthony": {
+      "buyer": "OCWD",
+      "name": "Philip L. Anthony Water Quality Laboratory",
+      "city": "Fountain Valley",
+      "citySource": "https://www.ocwd.com/wp-content/uploads/BOD_20260318.pdf#page=52"
+    },
+    "mwd": {
+      "buyer": "Metropolitan",
+      "name": "Water Quality Laboratory",
+      "city": "La Verne",
+      "citySource": "https://www.mwdh2o.com/media/hv3lufvm/wqr22_final_711-screen.pdf#page=7"
+    },
+    "alvarado": {
+      "buyer": "San Diego",
+      "name": "Alvarado Joint Lab",
+      "city": "La Mesa",
+      "address": "5530 Kiowa Drive",
+      "detail": "The city uses La Mesa in the delivery address. The agreement gives separate tax instructions for San Diego.",
+      "citySource": "https://www.sandiego.gov/sites/default/files/87_ss_4280_shimadzu_scientific_instruments.pdf#page=9"
+    },
+    "crime": {
+      "buyer": "San Diego",
+      "name": "Police Crime Lab",
+      "city": "San Diego",
+      "address": "1401 Broadway"
+    },
+    "mwpe": {
+      "buyer": "San Diego",
+      "name": "Wastewater Lab (MWPE)",
+      "city": "La Mesa",
+      "address": "5530 Kiowa Drive",
+      "detail": "This service order names a different lab at the same mailing address as Alvarado."
+    }
+  },
   "records": [
     {
       "date": "2026-10-13",
@@ -18,10 +59,12 @@
       "systems": 1,
       "amountCents": 39779600,
       "title": "LC-MS/MS for PFAS testing",
-      "note": "The SD-1 laboratory contract covers installation, testing, validation and tax. The staff report describes the planned in-house PFAS work.",
+      "note": "The award for one LC-MS/MS under RFQ 2705 includes installation, testing, validation and tax. The lab planned to bring EPA Methods 533 and 537.1 in-house. The award gives no model.",
       "source": "https://www.ebmud.com/application/files/9617/9200/2064/10132026_action_summary.pdf#page=1",
       "ceiling": true,
-      "context": "https://www.ebmud.com/application/files/4417/9159/4002/10132026_regular_staff_reports.pdf#page=29"
+      "context": "https://www.ebmud.com/application/files/4417/9159/4002/10132026_regular_staff_reports.pdf#page=29",
+      "site": "sd1",
+      "locationBasis": "Named in decision"
     },
     {
       "date": "2026-09-08",
@@ -34,10 +77,12 @@
       "systems": 1,
       "amountCents": 25876800,
       "title": "ICP-MS with autosampler",
-      "note": "The board approved a system for the SD-1 laboratory, including tax and validation. The staff report proposes a 7850 to replace the existing 7900.",
+      "note": "The award covers one ICP-MS under RFQ 2616, including tax and validation. Staff proposed a 7850 to replace the lab’s Agilent 7900 purchased in 2016. The award gives no model.",
       "source": "https://www.ebmud.com/application/files/4917/8899/9100/09082026_action_summary.pdf#page=1",
       "ceiling": true,
-      "context": "https://www.ebmud.com/application/files/1717/8857/1216/09082026_regular_staff_reports.pdf#page=27"
+      "context": "https://www.ebmud.com/application/files/1717/8857/1216/09082026_regular_staff_reports.pdf#page=27",
+      "site": "sd1",
+      "locationBasis": "Named in decision"
     },
     {
       "date": "2026-08-25",
@@ -50,9 +95,11 @@
       "systems": 0,
       "amountCents": 10718400,
       "title": "LC-MS/MS maintenance and warranty",
-      "note": "Service for the Sheriff-Coroner from October 2026 through October 2027. The authorization caps the order at $107,184. The staff estimate is $107,183.80.",
+      "note": "The Sheriff-Coroner’s Forensic Division uses LC-MS/MS for toxicology. The authorization covers maintenance, repairs and warranty from October 2026 through October 2027. Staff estimated $107,183.80. The action gives no delivery address.",
       "source": "https://contra-costa.legistar.com/LegislationDetail.aspx?GUID=67462DC3-B693-4B9A-A701-4656FB076DA4&ID=8185269&Options=&Search=",
-      "ceiling": true
+      "ceiling": true,
+      "site": null,
+      "locationBasis": "Buyer only"
     },
     {
       "date": "2026-02-18",
@@ -65,8 +112,11 @@
       "systems": 0,
       "amountCents": 222900,
       "title": "Valve and cooling rack for a PAL injector",
-      "note": "Support equipment for the PAL RSI 537 approved in October 2025. The existing LC-MS/MS system does not count as a new acquisition.",
-      "source": "https://www.ocwd.com/wp-content/uploads/BOD_20260318.pdf#page=107"
+      "note": "The valve and cooling rack complete an existing PAL injector order. Lab staff reported that installation had to wait for these parts.",
+      "source": "https://www.ocwd.com/wp-content/uploads/BOD_20260318.pdf#page=107",
+      "site": "anthony",
+      "locationBasis": "Staff report",
+      "locationSource": "https://www.ocwd.com/wp-content/uploads/WIC_20260211.pdf#page=159"
     },
     {
       "date": "2025-10-15",
@@ -80,7 +130,14 @@
       "amountCents": 6367700,
       "title": "PAL RSI 537 injection system",
       "note": "The board authorized an AB Sciex injector for an existing LC-MS/MS system. The valve and rack have a separate authorization.",
-      "source": "https://www.ocwd.com/wp-content/uploads/BOD_20251119.pdf#page=41"
+      "source": "https://www.ocwd.com/wp-content/uploads/BOD_20251119.pdf#page=41",
+      "site": "anthony",
+      "locationBasis": "Staff report",
+      "locationSource": "https://www.ocwd.com/wp-content/uploads/BOD_20251015.pdf#page=96",
+      "followUp": {
+        "text": "In February 2026, lab staff confirmed the October 2025 injector purchase and reported an installation delay. This was an accessory for an existing LC-MS/MS.",
+        "source": "https://www.ocwd.com/wp-content/uploads/WIC_20260211.pdf#page=159"
+      }
     },
     {
       "date": "2025-07-16",
@@ -93,7 +150,7 @@
       "systems": 0,
       "amountCents": 46668200,
       "title": "Three years of LC-MS support",
-      "note": "The combined ceiling sums the first year and two annual limits for support on existing systems.",
+      "note": "Staff reported three SCIEX LC-MS/MS systems already operating at this lab. The support ceiling combines the first year and two annual limits.",
       "source": "https://www.ocwd.com/wp-content/uploads/BODM_20250716-1.pdf#page=5",
       "ceiling": true,
       "lines": [
@@ -109,7 +166,10 @@
           "FY 2027–28 maximum",
           15941700
         ]
-      ]
+      ],
+      "site": "anthony",
+      "locationBasis": "Staff report",
+      "locationSource": "https://www.ocwd.com/wp-content/uploads/BOD_20250716.pdf#page=129"
     },
     {
       "date": "2024-10-16",
@@ -122,8 +182,14 @@
       "systems": 1,
       "amountCents": 33484500,
       "title": "IC-MS/MS with TSQ Quantis Plus",
-      "note": "The ion chromatograph and triple quadrupole form one system. The package includes an AS-AP autosampler and a Genius XE35 nitrogen generator.",
-      "source": "https://www.ocwd.com/wp-content/uploads/BOD_20241120.pdf#page=43"
+      "note": "Staff proposed replacing a single-quadrupole IC-MS. The new IC and triple quadrupole form one system, including an AS-AP autosampler and a Genius XE35 nitrogen generator.",
+      "source": "https://www.ocwd.com/wp-content/uploads/BOD_20241120.pdf#page=43",
+      "site": "anthony",
+      "locationBasis": "Staff report",
+      "locationSource": "https://www.ocwd.com/wp-content/uploads/BOD_20241016.pdf#page=62",
+      "systemModels": [
+        "TSQ Quantis Plus with IC"
+      ]
     },
     {
       "date": "2024-04-09",
@@ -137,7 +203,9 @@
       "amountCents": 151288200,
       "title": "Four GC-MS systems",
       "note": "Two conventional GC-MS systems and two with solid-phase microextraction. The district publishes one combined price.",
-      "source": "https://www-admin.mwdh2o.com/media/cdxjlhee/april-2024-board-summary-report.pdf#page=1"
+      "source": "https://www.mwdh2o.com/media/cdxjlhee/april-2024-board-summary-report.pdf#page=1",
+      "site": "mwd",
+      "locationBasis": "Named in decision"
     },
     {
       "date": "2024-04-09",
@@ -151,7 +219,9 @@
       "amountCents": 72643200,
       "title": "One LC-MS system",
       "note": "The board summary identifies SCIEX as the supplier. It gives no model or analyzer type.",
-      "source": "https://www-admin.mwdh2o.com/media/cdxjlhee/april-2024-board-summary-report.pdf#page=1"
+      "source": "https://www.mwdh2o.com/media/cdxjlhee/april-2024-board-summary-report.pdf#page=1",
+      "site": "mwd",
+      "locationBasis": "Named in decision"
     },
     {
       "date": "2024-04-09",
@@ -165,7 +235,9 @@
       "amountCents": 66544100,
       "title": "Four ion chromatography systems",
       "note": "The contract covers four IC systems. The board summary does not specify a detector or individual system prices.",
-      "source": "https://www-admin.mwdh2o.com/media/cdxjlhee/april-2024-board-summary-report.pdf#page=1"
+      "source": "https://www.mwdh2o.com/media/cdxjlhee/april-2024-board-summary-report.pdf#page=1",
+      "site": "mwd",
+      "locationBasis": "Named in decision"
     },
     {
       "date": "2023-10-18",
@@ -179,7 +251,10 @@
       "amountCents": 12458100,
       "title": "HPLC with fluorescence and PDA detection",
       "note": "The Waters Technologies package includes a post-column reaction module and two detectors on one HPLC system.",
-      "source": "https://www.ocwd.com/wp-content/uploads/10-18-2023.pdf#page=5"
+      "source": "https://www.ocwd.com/wp-content/uploads/10-18-2023.pdf#page=5",
+      "site": "anthony",
+      "locationBasis": "Staff report",
+      "locationSource": "https://www.ocwd.com/wp-content/uploads/WIC_20231011.pdf#page=54"
     },
     {
       "date": "2023-08-16",
@@ -193,7 +268,13 @@
       "amountCents": 12619800,
       "title": "8890 GC with 5977C single quadrupole",
       "note": "The district authorized one GC-MS system with a stainless-steel ion source.",
-      "source": "https://www.ocwd.com/wp-content/uploads/8-16-2023.pdf#page=8"
+      "source": "https://www.ocwd.com/wp-content/uploads/8-16-2023.pdf#page=8",
+      "site": "anthony",
+      "locationBasis": "Named in decision",
+      "locationSource": "https://www.ocwd.com/wp-content/uploads/BOD_20230816.pdf#page=99",
+      "systemModels": [
+        "8890 GC with 5977C"
+      ]
     },
     {
       "date": "2023-08-16",
@@ -206,7 +287,7 @@
       "systems": 0,
       "amountCents": 23257700,
       "title": "IC and AutoTrace service",
-      "note": "One support agreement covers ion chromatography and sample preparation. The district gives no split by technique.",
+      "note": "Staff reported two IC systems, one IC-MS and eight AutoTrace 280 units already in use. The service agreement gives no price split by technique.",
       "source": "https://www.ocwd.com/wp-content/uploads/8-16-2023.pdf#page=8",
       "ceiling": true,
       "lines": [
@@ -222,7 +303,10 @@
           "FY 2025–26 maximum",
           7365900
         ]
-      ]
+      ],
+      "site": "anthony",
+      "locationBasis": "Staff report",
+      "locationSource": "https://www.ocwd.com/wp-content/uploads/BOD_20230816.pdf#page=103"
     },
     {
       "date": "2022-09-21",
@@ -235,8 +319,11 @@
       "systems": 1,
       "amountCents": 17481600,
       "title": "GC-MS for the water quality laboratory",
-      "note": "The board approved one system. The resolution does not specify a model.",
-      "source": "https://www.ocwd.com/wp-content/uploads/9-21-2022.pdf#page=4"
+      "note": "Staff proposed replacing an older GC-MS. The resolution authorizes one instrument without naming a model.",
+      "source": "https://www.ocwd.com/wp-content/uploads/9-21-2022.pdf#page=4",
+      "site": "anthony",
+      "locationBasis": "Named in decision",
+      "locationSource": "https://www.ocwd.com/wp-content/uploads/bod_20220921.pdf#page=81"
     },
     {
       "date": "2022-07-20",
@@ -250,7 +337,10 @@
       "amountCents": 7596000,
       "title": "IC, IC-MS and AutoTrace 280 support",
       "note": "The FY 2022–23 agreement covers multiple platforms. The district gives no split by instrument.",
-      "source": "https://www.ocwd.com/wp-content/uploads/7-20-2022.pdf#page=3"
+      "source": "https://www.ocwd.com/wp-content/uploads/7-20-2022.pdf#page=3",
+      "site": "anthony",
+      "locationBasis": "Staff report",
+      "locationSource": "https://www.ocwd.com/wp-content/uploads/bod_20220720.pdf#page=54"
     },
     {
       "date": "2022-03-25",
@@ -263,8 +353,8 @@
       "systems": 1,
       "amountCents": 57983713,
       "title": "LCMS-8060 triple quadrupole and five years of service",
-      "note": "The city signed on March 25, 2022. The new system supports Pure Water monitoring, including PFAS such as PFOA and PFOS. Page 13 gives pre-tax prices. The attached sole-source request estimates $624,774.51 after 7.75% tax. Section 3.1 cites the agreement ceiling or the purchase order amount.",
-      "source": "https://www.sandiego.gov/sites/default/files/87_ss_4280_shimadzu_scientific_instruments.pdf#page=1",
+      "note": "The city signed on March 25, 2022. The agreement covers one new LCMS-8060 for Pure Water monitoring and five years of service for it and the unit purchased in 2016. Page 13 gives pre-tax prices. Section 3.1 cites the agreement ceiling or the purchase order amount.",
+      "source": "https://www.sandiego.gov/sites/default/files/87_ss_4280_shimadzu_scientific_instruments.pdf#page=4",
       "lines": [
         [
           "New LCMS-8060",
@@ -280,7 +370,17 @@
         ]
       ],
       "context": "https://www.sandiego.gov/sites/default/files/87_ss_4280_shimadzu_scientific_instruments.pdf#page=13",
-      "capCents": 63000000
+      "capCents": 63000000,
+      "site": "alvarado",
+      "locationBasis": "Contract delivery",
+      "locationSource": "https://www.sandiego.gov/sites/default/files/87_ss_4280_shimadzu_scientific_instruments.pdf#page=9",
+      "followUp": {
+        "text": "The sole-source request identifies the earlier purchase and estimates the new package at $624,774.51 including 7.75% tax.",
+        "source": "https://www.sandiego.gov/sites/default/files/87_ss_4280_shimadzu_scientific_instruments.pdf#page=35"
+      },
+      "systemModels": [
+        "LCMS-8060"
+      ]
     },
     {
       "date": "2021-11-17",
@@ -293,9 +393,16 @@
       "systems": 1,
       "amountCents": null,
       "title": "LC-MS/MS for the water quality laboratory",
-      "note": "The resolution authorizes one system from AB Sciex without a price. The staff proposal pairs a QTRAP 6500+ with an Agilent 1260 Infinity II LC. Its quote is excluded from reported amounts.",
+      "note": "The resolution authorizes one AB Sciex system without stating a price. The staff proposal pairs a QTRAP 6500+ with an Agilent 1260 Infinity II LC. The configuration is a proposal.",
       "source": "https://www.ocwd.com/wp-content/uploads/11-17-2021.pdf#page=5",
-      "context": "https://www.ocwd.com/wp-content/uploads/wic_20211110.pdf#page=33"
+      "context": "https://www.ocwd.com/wp-content/uploads/wic_20211110.pdf#page=33",
+      "site": "anthony",
+      "locationBasis": "Named in decision",
+      "followUp": {
+        "text": "A later OCWD report lists a maximum for this resolution. The original minutes omit the price. The later ceiling is shown separately from the action amount.",
+        "source": "https://www.ocwd.com/wp-content/uploads/WIC_20260211.pdf#page=160",
+        "ceilingCents": 49654000
+      }
     },
     {
       "date": "2021-03-09",
@@ -308,9 +415,12 @@
       "systems": 1,
       "amountCents": 12851500,
       "title": "ICP optical emission spectrometer",
-      "note": "The tax-inclusive award covers one ICP-OES instrument under RFQ 2102.",
+      "note": "The tax-inclusive award covers one ICP-OES under RFQ 2102. Staff refer to the district laboratory without identifying a specific site. No location is inferred from the later SD-1 awards.",
       "source": "https://www.ebmud.com/application/files/5916/1557/9027/030921_action_summary.pdf#page=1",
-      "ceiling": true
+      "ceiling": true,
+      "site": null,
+      "locationBasis": "Buyer only",
+      "context": "https://www.ebmud.com/application/files/7416/1499/6767/030921_Regular_Mtg_Staff_Reports.pdf#page=23"
     },
     {
       "date": "2018-03-21",
@@ -323,8 +433,10 @@
       "systems": 0,
       "amountCents": 2691825,
       "title": "LC-MS/MS extended warranty renewal",
-      "note": "The Alvarado laboratory renewed annual coverage for an existing system. The order gives no model.",
-      "source": "https://apps.sandiego.gov/directories/purchasing/pdf/pos/2018/4500098564.pdf#page=1"
+      "note": "The PO names Alvarado under ship-to and a separate billing office. It renews LC-MS/MS coverage without naming a model. Checked against the city’s indexed PO text. The archive link returned 404 during the December 2026 review.",
+      "source": "https://apps.sandiego.gov/directories/purchasing/pdf/pos/2018/4500098564.pdf#page=1",
+      "site": "alvarado",
+      "locationBasis": "PO ship-to"
     },
     {
       "date": "2016-05-25",
@@ -337,8 +449,13 @@
       "systems": 1,
       "amountCents": 4786987,
       "title": "GC-2010 Plus with HS-20 headspace sampler",
-      "note": "The Police Department crime lab ordered one GC with flame ionization detection. The package includes LabSolutions and accessories.",
-      "source": "https://apps.sandiego.gov/directories/purchasing/pdf/pos/2016/4500077764.pdf#page=1"
+      "note": "The PO names the Police Crime Lab as the recipient. A flame ionization detector, HS-20 sampler, LabSolutions and accessories accompany one GC. Checked against the city’s indexed PO text. The archive link returned 404 during the December 2026 review.",
+      "source": "https://apps.sandiego.gov/directories/purchasing/pdf/pos/2016/4500077764.pdf#page=1",
+      "site": "crime",
+      "locationBasis": "PO ship-to",
+      "systemModels": [
+        "GC-2010 Plus with HS-20"
+      ]
     },
     {
       "date": "2014-10-07",
@@ -351,7 +468,7 @@
       "systems": 2,
       "amountCents": 6161964,
       "title": "TOC-LCPH and TOC-VWP analyzers",
-      "note": "The Alvarado laboratory ordered two carbon analyzers with autosamplers. The price lines reflect the package discount. The order total includes shipping and tax.",
+      "note": "The WALA ship-to block names Alvarado. Two separate lines specify one carbon analyzer each with an autosampler. The order total includes the package discount, shipping and tax.",
       "source": "https://www.sandiego.gov/sites/default/files/legacy/purchasing/pdf/pos/2015/4500058489.pdf#page=1",
       "lines": [
         [
@@ -370,6 +487,12 @@
           "Tax",
           446072
         ]
+      ],
+      "site": "alvarado",
+      "locationBasis": "PO ship-to",
+      "systemModels": [
+        "TOC-LCPH",
+        "TOC-VWP"
       ]
     },
     {
@@ -383,7 +506,7 @@
       "systems": 1,
       "amountCents": 13579463,
       "title": "7890B GC with 5977A detector",
-      "note": "The Alvarado laboratory order includes sample preparation equipment, installation, a two-year warranty and tax.",
+      "note": "The WALA ship-to block names Alvarado. The 7890B and 5977A form one GC-MS. The package also covers sample preparation, installation, a two-year warranty and tax.",
       "source": "https://www.sandiego.gov/sites/default/files/legacy/purchasing/pdf/pos/2014/4500049462.pdf#page=1",
       "lines": [
         [
@@ -402,6 +525,11 @@
           "Tax",
           935766
         ]
+      ],
+      "site": "alvarado",
+      "locationBasis": "PO ship-to",
+      "systemModels": [
+        "7890B GC with 5977A"
       ]
     },
     {
@@ -426,7 +554,9 @@
           "WQCS service",
           2000000
         ]
-      ]
+      ],
+      "site": "mwpe",
+      "locationBasis": "PO ship-to"
     }
   ]
 }

@@ -83,7 +83,7 @@ const quantity = (n, one, many) => n + " " + (n === 1 ? one : many);
 function modelRecords(sites) {
   // A single front end can use one vendor's pumps and another's autosampler.
   // Never infer a component from another instrument listed by the same lab.
-  return sites.flatMap((site, id) => site.models.map(([supplier, tech, model, source]) => {
+  return sites.flatMap((site, id) => site.models.map(([supplier, tech, model, source, report]) => {
     const coupled = tech === "LC-MS";
     const lc = coupled && supplier.LC ? [supplier.LC].flat() : [];
     const ms = coupled && supplier.MS ? [supplier.MS] : [];
@@ -95,18 +95,19 @@ function modelRecords(sites) {
     return {
       id, campus: site.campus, lab: site.lab, county: site.county, vendors, LC: lc, MS: ms,
       front, detector, label, tech, model, url: source || site.url,
+      basis: report?.type || "Listing only", years: report?.years || [], note: report?.note || "",
       search: [site.campus, site.lab, site.county, new URL(site.url).hostname.split(".").at(-2),
-        ...vendors, tech, model].map(normalize)
+        ...vendors, tech, model, ...(report?.years || []).map(String)].map(normalize)
     };
   })).sort((a, b) => a.campus.localeCompare(b.campus) || a.lab.localeCompare(b.lab) || a.model.localeCompare(b.model));
 }
 
 function exportModels(rows) {
   const lines = [["Campus", "Facility", "County", "Technique", "Model", "Listed brands",
-    "LC suppliers in LC-MS", "MS supplier in LC-MS", "Source"]];
+    "LC suppliers in LC-MS", "MS supplier in LC-MS", "Source", "Campus evidence", "Purchase or acquisition years", "Evidence note"]];
   for (const r of rows) {
     lines.push([r.campus, r.lab, r.county, r.tech, r.model, r.vendors.join(" | "),
-      r.LC.join(" | "), r.MS.join(" | "), r.url]);
+      r.LC.join(" | "), r.MS.join(" | "), r.url, r.basis, r.years.join(" | "), r.note]);
   }
   const quote = value => '"' + value.replaceAll('"', '""') + '"';
   const csv = lines.map(line => line.map(quote).join(",")).join("\r\n");
@@ -199,12 +200,15 @@ function evidence(rows) {
   byId("export-models").disabled = !rows.length;
   byId("export-models").onclick = () => exportModels(rows);
   if (!rows.length) return;
-  header(models, ["Campus and lab", "County", "Vendor", "Technique", "Model and source"]);
+  header(models, ["Campus and lab", "County", "Vendor", "Technique", "Model and source", "Campus evidence"]);
   const listings = models.createTBody();
   for (const r of rows) {
     const tr = listings.insertRow();
     for (const v of [r.campus + " · " + r.lab, r.county, r.label, r.tech]) tr.insertCell().textContent = v;
     tr.insertCell().append(link(r.model, r.url));
+    const result = tr.insertCell();
+    result.textContent = [r.basis, ...r.years].join(" · ");
+    if (r.note) result.append(el("br"), el("small", r.note));
   }
 }
 
@@ -214,7 +218,7 @@ function setupFacilities(sites) {
   addOptions("vendor", unique(records.flatMap(r => r.vendors)));
   const county = byId("county"), axis = byId("axis"), tech = byId("tech");
   const component = byId("component"), vendor = byId("vendor"), query = byId("query");
-  const clearPair = byId("clear-pair");
+  const clearPair = byId("clear-pair"), basis = byId("evidence-filter");
   let pair = null;
   function selectCounty(name) {
     county.value = county.value === name ? "" : name;
@@ -231,6 +235,7 @@ function setupFacilities(sites) {
     clearPair.hidden = !pair;
     if (pair) clearPair.textContent = "Clear pairing · " + pair.lc + " LC × " + pair.ms + " MS";
     const candidates = records.filter(r => (!tech.value || tech.value === r.tech)
+      && (!basis.value || r.basis === basis.value)
       && (!pair || (r.front === pair.lc && r.detector === pair.ms))
       && terms.every(q => r.search.some(field => field.includes(q))));
     const inCounty = r => !county.value || county.value === r.county;
@@ -243,6 +248,7 @@ function setupFacilities(sites) {
     const counties = new Set(rows.map(r => r.county)).size;
     byId("count").textContent = quantity(rows.length, "model listing", "model listings") + " across " +
       quantity(facilityCount(rows), "facility", "facilities") + " in " + quantity(counties, "county", "counties") + "." +
+      " " + rows.filter(r => r.basis === "Purchase reported").length + " with a reported purchase." +
       (omitted ? " Excluded " + omitted + " with no named " + part + " supplier." : "");
     map(countyList(statewide, county.value, selectCounty), county.value);
     comparison(rows, axis.value, vendor.value, part, (group, supplier) => {
@@ -268,12 +274,12 @@ function setupFacilities(sites) {
     if (axis.value === "pair" && tech.value !== "LC-MS") axis.value = "county";
     draw();
   };
-  vendor.onchange = component.onchange = () => { pair = null; draw(); };
+  vendor.onchange = component.onchange = basis.onchange = () => { pair = null; draw(); };
   county.onchange = draw;
   query.oninput = draw;
   clearPair.onclick = () => { pair = null; draw(); axis.focus(); };
   byId("reset").onclick = () => {
-    for (const field of [tech, vendor, county, query, component]) field.value = "";
+    for (const field of [tech, vendor, county, query, component, basis]) field.value = "";
     axis.value = "county";
     pair = null;
     draw();

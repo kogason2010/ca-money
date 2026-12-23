@@ -16,7 +16,7 @@
   </nav>
   <header class="lede">
     <h1>Local instrument procurement</h1>
-    <p class="sub">Compare selected California agency approvals and orders from 2013 to 2026. Counts reflect the systems named in these documents. They cannot establish statewide market share or confirm delivery.</p>
+    <p class="sub">See which labs agencies named in orders, agreements and board decisions from 2013 to 2026. These records identify intended destinations. None confirms delivery or payment for a new system.</p>
   </header>
   <p id="status" role="status">Loading local records…</p>
   <div id="explorer" hidden>
@@ -26,8 +26,13 @@
       <label class="field">Technique<select id="family"><option value="">All techniques</option></select></label>
       <label class="field">Year<select id="year"><option value="">All years</option></select></label>
       <label class="field">Purchase scope<select id="kind"><option value="">All types</option></select></label>
-      <label class="field search">Search records<input type="search" id="query" placeholder="Model or PO"></label>
+      <label class="field">Document stage<select id="stage"><option value="">All stages</option></select></label>
+      <label class="field">Lab or destination<select id="site"><option value="">All locations</option></select></label>
+      <label class="field">System model<select id="model"><option value="">All records</option></select></label>
+      <label class="field">Location evidence<select id="locationBasis"><option value="">All evidence</option></select></label>
+      <label class="field search">Search records<input type="search" id="query" placeholder="City, model or PO"></label>
       <button class="ghost" type="reset">Reset</button>
+      <label class="delivery-filter"><input type="checkbox" id="destination"> Only systems with a ship-to or contract delivery address</label>
     </form>
     <section class="frame" aria-labelledby="comparison">
       <div class="panel-head">
@@ -37,13 +42,15 @@
         </div>
         <div class="panel-tools">
           <label class="sr-only" for="axis">Group rows by</label>
-          <select id="axis"><option value="buyer">By agency</option><option value="family">By technique</option></select>
+          <select id="axis"><option value="site">By lab or destination</option><option value="buyer">By agency</option><option value="family">By technique</option><option value="stage">By stage</option></select>
           <div class="seg" role="group" aria-label="Measure">
-            <button id="systems" type="button" aria-pressed="true">New systems</button>
+            <button id="systems" type="button" aria-pressed="true">Systems named</button>
             <button id="records" type="button" aria-pressed="false">Records</button>
           </div>
         </div>
       </div>
+      <p id="stages" class="hint"></p>
+      <p id="scope" class="hint" hidden></p>
       <div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable supplier comparison">
         <table id="matrix"></table>
       </div>
@@ -63,10 +70,13 @@
     </section>
     <details class="method">
       <summary>How to interpret this sample</summary>
+      <p>PO ship-to and contract delivery use the address in the shipping instructions. A named lab identifies the intended user from a decision or its staff report. Its city comes from the agency’s own records. Buyer-only entries stay unlocated. Billing offices, agency headquarters and supplier ZIP codes never determine a lab location.</p>
+      <p>La Mesa is the mailing city on the Kiowa Drive documents. The water and wastewater labs at that address have separate receiving names. A service ship-to address alone gives no evidence of a new system.</p>
       <p>These selected public records document decisions by named buyers. The sample cannot establish statewide market share, annual demand or current equipment inventories. An agency can serve more than one county. Dates use the board action, order or city signature, even when minutes appear in a later packet.</p>
+      <p>System model uses only models identified in the controlling document. For a coupled system the source may identify just one component. Selecting a model counts only the matching systems and retains the full document amount. Free-text search includes entire records, including staff proposals and comparisons with earlier equipment.</p>
       <p>A record covers one supplier on one action or order. A board item can award several contracts. Each new analytical system counts once, including a coupled chromatograph and mass spectrometer. Multiple detectors, replacement parts, injectors and coverage of older systems add no units. Mixed service agreements remain under Multiple.</p>
       <p>Supplier means the named counterparty. A system can include components from other manufacturers. Amounts are nominal US dollars. The table preserves tax, shipping and service in a package where the document includes them. No price is inferred from a proposal or allocated across units.</p>
-      <p>The CSV contains one row per matching supplier record and keeps the amount basis, contract ceiling, source links and any itemization together. Use the linked documents for contract terms.</p>
+      <p>The CSV keeps each record’s lab, location evidence, source links and any itemization together. A later report can clarify an earlier decision. Its ceiling stays separate from the amount in the original action. Use the linked documents for contract terms.</p>
     </details>
   </div>
 </main>

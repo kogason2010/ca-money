@@ -48,7 +48,7 @@ h1{margin:.8rem 0}nav{display:flex;flex-wrap:wrap;gap:.5rem 1rem}
 <div id="filing" aria-live="polite"></div></section>
 <section id="facilities" aria-labelledby="facility-title">
   <h2 id="facility-title">California instrument map</h2>
-  <p>Find labs by model, supplier or technique. Each county counts distinct facilities in this sample of university listings. A listing cannot confirm current use, unit sales or statewide market share.</p>
+  <p>Each county counts university labs in this sample. Choose <strong>Purchase reported</strong> for equipment the university says it bought. For agency orders and signed agreements, <a href="local-procurement.html?destination=1">see documented delivery addresses</a>.</p>
   <div class="controls">
     <label>Compare by<select id="axis">
       <option value="county">County × vendor</option><option value="tech">Technique × vendor</option>
@@ -60,6 +60,12 @@ h1{margin:.8rem 0}nav{display:flex;flex-wrap:wrap;gap:.5rem 1rem}
     </select></label>
     <label>Vendor<select id="vendor"><option value="">All vendors</option></select></label>
     <label>County<select id="county"><option value="">All counties</option></select></label>
+    <label>Campus evidence<select id="evidence-filter">
+      <option value="">All listings</option>
+      <option>Purchase reported</option>
+      <option>Purchase or upgrade</option>
+      <option>Listing only</option>
+    </select></label>
     <label>Search listings<input type="search" id="query" placeholder="Model or lab"></label>
     <button class="ghost" id="reset" type="button">Reset filters</button>
   </div>
@@ -101,8 +107,9 @@ h1{margin:.8rem 0}nav{display:flex;flex-wrap:wrap;gap:.5rem 1rem}
     <table id="models" aria-label="Instrument evidence"></table>
   </div>
   <details><summary>How listings and suppliers are counted</summary>
-    <p>One facility is a department or named lab at a campus. Several models at the same facility count once per cell. A facility can appear in several cells. University pages vary in age and breadth. Unlisted counties have unknown coverage.</p>
-    <p>Each LC-MS listing stays on one row. The LC and MS columns in the CSV retain the named brands. Select LC × MS suppliers to see combinations. When pumps and an autosampler come from different suppliers, the pair table groups them together on the LC side. The vendor filter can find either supplier. Unspecified components receive no vendor credit.</p>
+    <p>Purchase reported requires an explicit purchase statement or purchase-year column. Purchase or upgrade means the source groups those together. Listing only means purchase evidence was not established. A grant, installation date or catalog year alone cannot establish a purchase date. Years refer to the acquisition of the listed equipment, never a confirmed sale by a particular dealer.</p>
+    <p>One facility is a department or named lab at a campus. Several models at the same facility count once per cell. A facility can appear in several cells. A model listed more than once can have several purchase years. These counts cannot establish unit sales, current installations or market share. University pages vary in age and breadth. Unlisted counties have unknown coverage.</p>
+    <p>An MS with no documented LC connection stays in MS. Each LC-MS listing stays on one row. The LC and MS columns in the CSV retain the named brands. Select LC × MS suppliers to see combinations. When pumps and an autosampler come from different suppliers, the pair table groups them together on the LC side. The vendor filter can find either supplier. Unspecified components receive no vendor credit.</p>
     <p>Brand names include legacy labels such as HP and Micromass. Dionex appears under Thermo Fisher. Equipment listed separately at the same lab does not imply a pairing. A mass spectrometer with only an optional HPLC is listed under MS. Open a model link to check its source.</p>
   </details>
 </section>

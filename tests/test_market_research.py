@@ -95,7 +95,8 @@ class MarketResearchTests(unittest.TestCase):
                 key = (technique, model.casefold(), str(vendor))
                 self.assertNotIn(key, seen)
                 seen.add(key)
-                url = urlsplit(override[0] if override else site["url"])
+                self.assertLessEqual(len(override), 2)
+                url = urlsplit(override[0] if override and override[0] else site["url"])
                 self.assertEqual(url.scheme, "https")
                 self.assertTrue(url.hostname.endswith(".edu"), model)
 
@@ -108,8 +109,37 @@ class MarketResearchTests(unittest.TestCase):
             keys = [(tech, model.casefold()) for _, tech, model, *_ in site["models"]]
             self.assertEqual(len(keys), len(set(keys)), site["lab"])
         self.assertEqual(len({site["county"] for site in self.facilities}), 18)
-        self.assertEqual(len(self.facilities), 37)
-        self.assertEqual(sum(len(site["models"]) for site in self.facilities), 216)
+        self.assertEqual(len(self.facilities), 40)
+        self.assertEqual(sum(len(site["models"]) for site in self.facilities), 235)
+
+    def test_campus_purchase_evidence(self):
+        purchases = {}
+        upgrades = []
+        for site in self.facilities:
+            for _, _, model, *extra in site["models"]:
+                if len(extra) < 2:
+                    continue
+                report = extra[1]
+                if report["type"] == "Purchase or upgrade":
+                    upgrades.append(site["campus"])
+                    self.assertNotIn("years", report)
+                    continue
+                self.assertEqual(report["type"], "Purchase reported")
+                years = report["years"]
+                self.assertTrue(years or report.get("note"))
+                self.assertEqual(years, sorted(set(years)))
+                for year in years:
+                    self.assertIs(type(year), int)
+                    self.assertTrue(1900 <= year <= 2026)
+                purchases[site["campus"], model] = years
+        self.assertEqual(upgrades, ["Cal State Bakersfield"] * 3)
+        self.assertEqual(len(purchases), 20)
+        self.assertEqual(purchases["Cal State San Bernardino", "GC-2014"], [2004, 2013])
+        self.assertEqual(purchases["Cal State San Bernardino", "GCMS-QP2010S"], [2009])
+        self.assertEqual(purchases["Stanford", "6495C triple quadrupole"], [2023])
+        # An installation year alone cannot supply a purchase year.
+        self.assertEqual(purchases["Stanford", "7500+ triple quadrupole"], [])
+        self.assertNotIn(("Stanford", "timsTOF Ultra nanoLC-MS"), purchases)
 
     def test_source_specific_component_assignment(self):
         def models(campus, lab):
@@ -129,6 +159,12 @@ class MarketResearchTests(unittest.TestCase):
         ucsd = models("UC San Diego", "Molecular Mass")
         self.assertEqual(find(ucsd, "LCQdeca")[0], {"LC": "HP", "MS": "Thermo Fisher"})
         self.assertEqual(find(ucsd, "Quattro Ultima")[1], "MS")
+        self.assertEqual(find(ucsd, "LTQ XL")[:2],
+                         [{"LC": "Thermo Fisher", "MS": "Thermo Fisher"}, "LC-MS"])
+        ucla = models("UCLA", "Molecular Instrumentation")
+        for model in ("6460", "QTRAP 4000"):
+            self.assertEqual(find(ucla, model)[1], "MS")
+        self.assertEqual(find(ucla, "6545")[1], "LC-MS")
         # The Chapman listing identifies the MS but never names a coupled LC.
         self.assertEqual(find(models("Chapman University", "Pharmacy"), "LCMS-2020")[0], {"MS": "Shimadzu"})
         ucsf = models("UC San Francisco", "Hair Analytical")

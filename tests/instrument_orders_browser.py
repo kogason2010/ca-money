@@ -21,9 +21,9 @@ def check_payments(page, index, category):
     assert page.locator("#pay-table tfoot td").all_text_contents() == expected, (year, category)
 
 
-def exported_row(page):
+def exported_row(page, button="#download"):
     with page.expect_download() as download:
-        page.click("#download")
+        page.click(button)
     with download.value.path().open(encoding="utf-8", newline="") as handle:
         row, = csv.DictReader(handle)
         return row
@@ -35,10 +35,51 @@ def check_local_procurement(page):
     data = page.request.get(sys.argv[1] + "data/lab/local-procurement.json").json()
     rows = data["records"]
     assert len(rows) == page.locator(".entry").count()
-    assert f"{sum(row['systems'] for row in rows)} new systems" in page.locator("#counts").inner_text()
+    assert f"{sum(row['systems'] for row in rows)} systems named" in page.locator("#counts").inner_text()
 
+    assert page.locator("#axis").input_value() == "site"
+    assert "4 on purchase orders · 1 in signed agreements · 12 in awards · 5 in approvals" in page.locator("#stages").inner_text()
+    assert "1 system without a named site" in page.locator("#counts").inner_text()
+    page.check("#destination")
+    assert "5 systems named" in page.locator("#counts").inner_text()
+    assert page.locator(".entry").count() == 4
+    assert page.locator("#matrix tbody tr").count() == 2
+    assert "0 in awards" in page.locator("#stages").inner_text()
+    page.select_option("#model", "TOC-LCPH")
+    assert "1 system named" in page.locator("#counts").inner_text()
+    assert page.locator("#matrix tbody button").inner_text() == "1"
+    toc = exported_row(page)
+    assert (toc["Selected systems"], toc["Systems named"], toc["Selected model"]) == ("1", "2", "TOC-LCPH")
+    assert toc["Document amount USD"] == "61619.64"
+    assert "7850" not in page.locator("#model").inner_text()
+    assert "6500" not in page.locator("#model").inner_text()
+    page.click("#filters [type=reset]")
+    assert not page.is_checked("#destination")
+    # The buyer is San Diego, but the two analyzers ship to the La Mesa mailing address.
+    page.select_option("#stage", "Order")
+    page.fill("#query", "La Mesa")
+    assert "3 systems named" in page.locator("#counts").inner_text()
+    assert page.locator(".entry").count() == 4
+    page.get_by_role("button", name="La Mesa · Alvarado Joint Lab, Shimadzu, 2 systems", exact=True).click()
+    assert page.locator(".entry").count() == 2  # Includes a zero-unit warranty.
+    page.select_option("#kind", "System")
+    order = exported_row(page)
+    assert order["Reference"] == "PO 4500058489" and order["Systems named"] == "2"
+    assert order["City"] == "La Mesa" and order["Delivery address"] == "5530 Kiowa Drive"
+    assert order["Location evidence"] == "PO ship-to" and order["New system receipt"] == "Unverified"
+    page.click("#filters [type=reset]")
+    page.select_option("#locationBasis", "Buyer only")
+    page.select_option("#buyer", "EBMUD")
+    order = exported_row(page)
+    assert order["Reference"] == "Motion 038-21"
+    assert not any(order[field] for field in ("Lab or destination", "City", "Location source", "City source"))
+    page.click("#filters [type=reset]")
+    page.select_option("#site", "mwd")
+    assert "9 systems named" in page.locator("#counts").inner_text()
+    assert page.locator("#matrix tbody tr").count() == 1
+    page.click("#filters [type=reset]")
     # Verify both measures for every cell, including zeros and absent records.
-    for axis in ("buyer", "family"):
+    for axis in ("buyer", "family", "stage"):
         page.select_option("#axis", axis)
         for metric in ("systems", "records"):
             page.click("#" + metric)
@@ -57,7 +98,7 @@ def check_local_procurement(page):
     page.select_option("#axis", "buyer")
     assert page.get_by_role("button", name="Metropolitan, Agilent, 1 record", exact=True).count() == 1
     page.click("#systems")
-    page.get_by_role("button", name="Metropolitan, Agilent, 4 new systems", exact=True).click()
+    page.get_by_role("button", name="Metropolitan, Agilent, 4 systems", exact=True).click()
     assert "Item 7-1 (1)" in page.locator(".entry[open]").inner_text()
     assert page.locator("#vendor").input_value() == "Agilent"
     page.click("#example")
@@ -66,13 +107,18 @@ def check_local_procurement(page):
     for price in ("$359,784.28", "$579,837.13", "$624,774.51", "$630,000.00"):
         assert price in entry.inner_text()
     row = exported_row(page)
-    assert row["New systems"] == "1" and row["Supplier"] == "Shimadzu"
+    assert row["Systems named"] == "1" and row["Supplier"] == "Shimadzu"
+    assert row["Location evidence"] == "Contract delivery" and row["Location source"].endswith("#page=9")
+    assert row["City"] == "La Mesa" and row["Stage"] == "Agreement"
     assert row["Document amount USD"] == "579837.13"
     assert row["Separate agreement ceiling USD"] == "630000.00"
     assert "359784.28" in row["Breakdown USD"] and row["Supporting document"].endswith("#page=13")
     page.fill("#query", "QTRAP 6500")
     assert "Price unstated" in entry.inner_text()
-    assert exported_row(page)["Document amount USD"] == ""
+    assert "proposals" in page.locator("#scope").inner_text()
+    row = exported_row(page)
+    assert row["Document amount USD"] == "" and row["Later reported ceiling USD"] == "496540.00"
+    assert row["Additional source"].endswith("#page=160") and row["City"] == "Fountain Valley"
     page.fill("#query", "no-matching-record")
     assert page.locator("#download").is_disabled()
     assert not page.locator("#matrix tbody tr").count()
@@ -80,7 +126,7 @@ def check_local_procurement(page):
     page.select_option("#kind", "Service")
     page.select_option("#vendor", "Shimadzu")
     page.select_option("#year", "2026")
-    page.get_by_role("button", name="Contra Costa, Shimadzu, 0 new systems", exact=True).click()
+    page.get_by_role("button", name="Contra Costa, Shimadzu, 0 systems", exact=True).click()
     assert "Maximum" in entry.inner_text() and "$107,184.00" in entry.inner_text()
     page.set_viewport_size({"width": 360, "height": 800})
     page.click("#filters [type=reset]")
@@ -88,6 +134,9 @@ def check_local_procurement(page):
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
     page.click("#example")
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    page.goto(sys.argv[1] + "local-procurement.html?destination=1")
+    page.wait_for_selector("#matrix tbody tr")
+    assert page.is_checked("#destination") and page.locator(".entry").count() == 4
     page.route("**/local-procurement.json", lambda route: route.fulfill(status=503))
     page.reload()
     page.get_by_text("Local records could not be loaded.", exact=False).wait_for()
@@ -128,7 +177,7 @@ def check_facility_matrix(page, sites, axis):
 def check_facilities(page):
     page.wait_for_selector("#county-map path")
     sites = page.request.get(sys.argv[1] + "data/lab/market-research.json").json()["facilities"]
-    assert "216 model listings across 37 facilities in 18 counties" in page.locator("#count").inner_text()
+    assert "235 model listings across 40 facilities in 18 counties" in page.locator("#count").inner_text()
     assert page.locator("#county-map path").count() == 58
     assert page.locator("#county-map [role=button]").count() == 18
     for name in {s["county"] for s in sites}:
@@ -136,6 +185,22 @@ def check_facilities(page):
         row = page.locator("#county-list tbody tr").filter(has=page.get_by_role("button", name=name, exact=True))
         assert row.locator("td").all_text_contents() == [str(len(labs)), str(sum(len(s["models"]) for s in labs))]
         assert page.locator(f'#county-map [data-county="{name}"]').get_attribute("data-level") == str(min(len(labs), 5))
+    page.select_option("#evidence-filter", "Purchase reported")
+    assert "20 model listings across 4 facilities in 4 counties" in page.locator("#count").inner_text()
+    assert page.locator("#county-map [role=button]").count() == 4
+    page.fill("#query", "Shimadzu GC-2014")
+    row = exported_row(page, "#export-models")
+    assert row["County"] == "San Bernardino" and row["Purchase or acquisition years"] == "2004 | 2013"
+    page.fill("#query", "7500")
+    row = exported_row(page, "#export-models")
+    assert row["Campus"] == "Stanford" and row["Campus evidence"] == "Purchase reported"
+    assert row["Purchase or acquisition years"] == "" and "2024" in row["Evidence note"]
+    assert not row["LC suppliers in LC-MS"] and row["MS supplier in LC-MS"] == "SCIEX"
+    page.fill("#query", "")
+    page.select_option("#evidence-filter", "Purchase or upgrade")
+    assert page.locator("#models tbody tr").count() == 3
+    page.click("#reset")
+    assert page.locator("#evidence-filter").input_value() == ""
     for axis in ("county", "tech", "pair"):
         check_facility_matrix(page, sites, axis)
     assert page.locator("#tech").input_value() == "LC-MS"
@@ -169,32 +234,32 @@ def check_facilities(page):
     assert page.locator("#county").input_value() == ""
     page.click("#reset")
     page.select_option("#axis", "tech")
-    page.get_by_role("button", name="LC-MS, Waters, listed facilities: 5", exact=True).click()
-    assert page.locator("#models tbody tr").count() == 10
-    assert "5 facilities" in page.locator("#count").inner_text()
+    page.get_by_role("button", name="LC-MS, Waters, listed facilities: 6", exact=True).click()
+    assert page.locator("#models tbody tr").count() == 11
+    assert "6 facilities" in page.locator("#count").inner_text()
     page.select_option("#component", "MS")
-    assert page.locator("#models tbody tr").count() == 7
+    assert page.locator("#models tbody tr").count() == 8
     page.select_option("#vendor", "Shimadzu")
     assert "LCMS-2050" in page.locator("#models tbody").inner_text()
-    assert page.locator("#models tbody tr").count() == 3
+    assert page.locator("#models tbody tr").count() == 4
     page.select_option("#component", "LC")
     assert page.locator("#models tbody tr").count() == 6
     assert "Micromass (MS)" in page.locator("#models tbody").inner_text()
     assert "Hair Analytical Lab" in page.locator("#models tbody").inner_text()
     page.select_option("#vendor", "")
-    assert "Excluded 6 with no named LC supplier" in page.locator("#count").inner_text()
-    assert page.locator("#models tbody tr").count() == 40
+    assert "Excluded 13 with no named LC supplier" in page.locator("#count").inner_text()
+    assert page.locator("#models tbody tr").count() == 43
     page.select_option("#component", "")
-    assert page.locator("#models tbody tr").count() == 46
+    assert page.locator("#models tbody tr").count() == 56
     assert page.get_by_role("button", name="LC-MS, Evosep, listed facilities: 1", exact=True).count() == 1
     page.select_option("#tech", "GC")
     assert not page.locator("#component").is_visible()
     page.click("#reset")
     for query in ["LCMS-2020", "shimadzu LCMS2020", "LCMS 2020"]:
         page.fill("#query", query)
-        assert page.locator("#models tbody tr").count() == 2
+        assert page.locator("#models tbody tr").count() == 3
         links = page.locator("#models tbody a").evaluate_all("links => links.map(a => a.hostname)")
-        assert sorted(links) == ["www.chapman.edu", "www.sharedinstrumentation.ucsb.edu"]
+        assert sorted(links) == ["www.chapman.edu", "www.sharedinstrumentation.ucsb.edu", "yang.chem.ucsb.edu"]
     page.fill("#query", "UCSB 2050")
     assert page.locator("#models tbody tr").count() == 1
     assert "Nexera analytical" in page.locator("#models tbody").inner_text()
@@ -208,7 +273,7 @@ def check_facilities(page):
     page.route("**/ca-counties.topo.json", lambda route: route.fulfill(status=503))
     page.reload()
     page.get_by_text("County map unavailable.", exact=False).wait_for()
-    assert page.locator("#models tbody tr").count() == 216
+    assert page.locator("#models tbody tr").count() == 235
     assert page.locator("#county-list tbody tr").count() == 18
     assert page.locator("#filing tbody tr").count()
 

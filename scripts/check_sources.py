@@ -82,7 +82,8 @@ qtof esi-qtof nanolc-ms msd msd-n maldi maldi-tof ms/ms semi-preparative accurat
 
 # ------------------------------------------------------------------ matching
 def plain(text: str) -> str:
-    """Without accents, so ÄKTA and AKTA are the same."""
+    """Without accents or trademark signs, so ÄKTA is AKTA and "Orbitrap™ Astral" is "Orbitrap Astral"."""
+    text = re.sub("[™®℠©]", " ", text)
     return "".join(c for c in unicodedata.normalize("NFKD", text) if not unicodedata.combining(c))
 
 

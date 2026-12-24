@@ -271,12 +271,7 @@
       1
      ]
     ],
-    "UV": [
-     [
-      "UV-1900i",
-      2
-     ]
-    ],
+    "UV": [],
     "FTIR": [
      [
       "IRXross",
@@ -590,7 +585,7 @@
       3
      ],
      [
-      "Cindion Combustion IC",
+      "Cindion",
       3
      ]
     ],

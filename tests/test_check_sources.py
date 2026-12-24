@@ -18,7 +18,7 @@ class SourceCheckTests(unittest.TestCase):
         for text in ("LC-20301", "GLC-2030", "LC-2040"):
             self.assertIsNone(cs.flexible("LC-2030").search(text), text)
         for term, text in {"FlashSmart": "Thermo Flash Smart analyzer", "GC-2010": "Shimadzu 2010 GC", "GCMS-QP2010S": "Shimadzu QP 2010S GCMS",
-                           "IRSpirit": "Shimadzu IR Spirit (4)", "timsTOF": "Bruker TIMS-TOF HT", "ÄKTA": "GE AKTA Pure"}.items():
+                           "IRSpirit": "Shimadzu IR Spirit (4)", "timsTOF": "Bruker TIMS-TOF HT", "ÄKTA": "GE AKTA Pure", "Orbitrap Astral": "Orbitrap™ Astral™ MS"}.items():
             self.assertTrue(cs.flexible(term).search(cs.plain(text)), term)
         self.assertIsNone(cs.flexible("GC-2010").search("Shimadzu GC-2014 (2010)"))
         self.assertTrue(cs.flexible("6500+").search("QTRAP 6500 +"))

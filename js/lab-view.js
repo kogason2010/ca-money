@@ -219,10 +219,14 @@ function renderDetail() {
       el("tbody", {}, vendors.map((v) => el("tr", {}, el("td", { text: v[1] }), el("td", { class: "num", text: money(v[2]) })))))),
     el("h3", { text: "Accounts" }),
     el("div", { class: "table-wrap" }, el("table", { class: "data" },
-      el("thead", {}, el("tr", {}, el("th", { text: "Account" }), el("th", { text: "Purchase type" }), el("th", { class: "num", text: "Amount" }))),
+      el("thead", {}, el("tr", {}, el("th", { text: "Account" }), el("th", { text: "Expense category" }), el("th", { class: "num", text: "Amount" }))),
       el("tbody", {}, accounts.slice(0, 25).map((a) => el("tr", {}, el("td", { text: `${a[1]} ${a[2]}` }), el("td", { text: typeLabel(a[3]) }),
         el("td", { class: "num", text: money(a[4]) })))))),
   );
+  const repeated = (doc.repeated || []).find((r) => r[0] === ci);
+  if (repeated) {
+    host.append(el("p", { class: "small-note", id: "lab-repeated", text: `${repeated[1].toLocaleString("en-US")} accounting line${repeated[1] === 1 ? "" : "s"} (${money(repeated[2] / 100)} net) in this total repeat${repeated[1] === 1 ? "s" : ""} another line in every column. The files don't show whether that's an error or separate units on one invoice.` }));
+  }
   if (accounts.length > 25) host.append(el("p", { class: "small-note", text: `The 25 largest of ${accounts.length} accounts. The CSV download has every payment group.` }));
 }
 
@@ -374,14 +378,31 @@ function renderChips() {
   }, s.label)));
 }
 
+/** Payees that were considered and not counted, with amounts, so the choice can be checked. */
+function renderLeftOut() {
+  const item = $("#lab-left-out-item");
+  const groups = index.leftOut || [];
+  item.hidden = !groups.length;
+  if (!groups.length) return;
+  const latest = index.default;
+  const total = (g) => Object.values(g.cents).reduce((s, v) => s + v, 0);
+  chartTable($("#lab-left-out"), "Payees considered and not counted",
+    [{ label: "Payee" }, { label: "Why it isn't counted" }, { label: dash(latest), num: true }, { label: "All years", num: true }],
+    [...groups].sort((a, b) => total(b) - total(a)).map((g) => ({
+      key: g.label, cells: [g.label, g.why, money((g.cents[latest] || 0) / 100), money(total(g) / 100)],
+    })), { current: null });
+}
+
 function renderChecks() {
   const li = $("#lab-checks");
   if (!li) return;
   const st = index.stats || {};
   const nFiles = Object.keys(index.sourceFiles || {}).length;
   const when = new Date(index.generatedAt).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" });
-  li.textContent = `Latest update (${when}): all ${nFiles} monthly vendor files were read, ${(st.rows || 0).toLocaleString("en-US")} payments in all, of which ${(st.matched || 0).toLocaleString("en-US")} went to the ${Object.keys(index.companyInfo).length} companies listed here.`
-    + (st.skipped ? ` ${st.skipped} matching rows couldn't be read.` : " Every matching row could be read.");
+  li.textContent = `Latest update (${when}): all ${nFiles} monthly vendor files were read, ${(st.rows || 0).toLocaleString("en-US")} accounting lines in all (one invoice can take several), of which ${(st.matched || 0).toLocaleString("en-US")} went to the ${Object.keys(index.companyInfo).length} companies listed here.`
+    + (st.skipped ? ` ${st.skipped} matching rows couldn't be read.` : " Every matching row could be read.")
+    + (st.repeatedRows ? ` ${st.repeatedRows.toLocaleString("en-US")} of those lines, ${money(st.repeatedCents / 100)} net, repeat another line in every column. They are counted, because the files don't show whether they are errors or separate units on one invoice.` : "");
+  renderLeftOut();
   const list = $("#lab-company-list");
   if (list) {
     list.replaceChildren(...Object.entries(index.segments).map(([k, s]) => {

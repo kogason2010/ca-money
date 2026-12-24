@@ -149,7 +149,7 @@ for by in range(2016, 2026):
     ldoc = {"schema": 1, "unit": "cents", "fiscalYear": fy, "beginYear": by, "periods": periods, "complete": len(periods) == 12,
             "through": "June" if len(periods) == 12 else "November 2025", "generatedAt": "2026-12-01T00:00:00Z",
             "companies": [list(companies[c]) for c in used], "departments": lab_depts[:n_d],
-            "flows": flows, "vendors": vendors, "accounts": accounts,
+            "flows": flows, "vendors": vendors, "accounts": accounts, "repeated": [[i, 2, 5000] for i in range(len(used))],
             "totals": {"cents": sum(f[3] for f in flows), "rows": len(flows) * 7}}
     (out / "lab" / f"fy{fy}.json").write_text(json.dumps(ldoc))
     entries.append({"fiscalYear": fy, "beginYear": by, "file": f"fy{fy}.json", "complete": ldoc["complete"], "through": ldoc["through"],
@@ -159,6 +159,8 @@ entries.sort(key=lambda e: -e["beginYear"])
     "schema": 1, "companiesVersion": "test", "generatedAt": "2026-12-01T00:00:00Z", "default": "2024-25",
     "source": {"name": "synthetic", "url": "", "filesUpdated": ""}, "segments": segments,
     "companyInfo": {c: {"segment": seg, "note": "synthetic company"} for c, seg in companies},
-    "purchaseTypes": [list(t) for t in lab.PURCHASE_TYPES], "stats": {"rows": 1000, "matched": 100, "skipped": 0},
+    "purchaseTypes": [list(t) for t in lab.PURCHASE_TYPES], "stats": {"rows": 1000, "matched": 100, "skipped": 0, "repeatedRows": 3, "repeatedCents": 123456},
+    "leftOut": [{"label": "Example Clinical", "why": "Clinical diagnostics", "payees": ["EXAMPLE CLINICAL INC"], "cents": {"2023-24": 100000, "2024-25": 250000}},
+                {"label": "Example Software", "why": "Laboratory software", "payees": ["EXAMPLE SOFTWARE"], "cents": {"2023-24": 900000}}],
     "sourceFiles": {"Vendor_FY24P01.csv": ["x", 1]}, "years": entries}))
 print("synthetic data written to", out)

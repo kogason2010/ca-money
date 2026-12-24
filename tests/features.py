@@ -287,6 +287,12 @@ with sync_playwright() as p:
             page.click("#lab-csv")
         rows = list(csv.DictReader(io.StringIO(open(dl.value.path(), encoding="utf-8").read())))
         check(sum(Decimal(r["amount"]) for r in rows) * 100 == ldoc["totals"]["cents"], "analytical chemistry CSV adds up to the year's total")
+        left_out = lab_index.get("leftOut", [])
+        page.evaluate("() => { document.querySelector('#lab-view details.about').open = true; }")
+        check(page.locator("#lab-left-out tbody tr").count() == len(left_out)
+              and page.locator("#lab-left-out-item").is_visible() == bool(left_out), f"payees not counted are listed ({len(left_out)})")
+        repeated = lab_index["stats"].get("repeatedRows", 0)
+        check(("repeat another line" in page.locator("#lab-checks").inner_text()) == bool(repeated), "repeated lines are disclosed when there are any")
         bars = page.locator("#lab-main-chart .bar-row")
         n_companies = len({f[1] for f in ldoc["flows"] if ldoc["companies"][f[1]][1] in segs_on})
         check(bars.count() == min(20, n_companies), f"company chart shows the top companies ({bars.count()} of {n_companies})")
@@ -299,6 +305,8 @@ with sync_playwright() as p:
         names = [v[1] for v in ldoc["vendors"] if v[0] == ci]
         shown = page.evaluate("() => [...document.querySelectorAll('#lab-detail-tables table')[0].querySelectorAll('tbody td:first-child')].map((td) => td.textContent)")
         check(sorted(shown) == sorted(names), f"company page lists every vendor name counted ({len(names)})")
+        repeats = any(r[0] == ci for r in ldoc.get("repeated", []))
+        check((page.locator("#lab-repeated").count() == 1) == repeats, "a company's repeated lines are disclosed when there are any")
         # turning a kind of company off removes its companies
         page.goto(base + "#view=lab")
         page.wait_for_selector("#lab-main-chart svg")

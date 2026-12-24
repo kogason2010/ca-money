@@ -149,7 +149,7 @@ for by in range(2016, 2026):
     ldoc = {"schema": 1, "unit": "cents", "fiscalYear": fy, "beginYear": by, "periods": periods, "complete": len(periods) == 12,
             "through": "June" if len(periods) == 12 else "November 2025", "generatedAt": "2026-12-01T00:00:00Z",
             "companies": [list(companies[c]) for c in used], "departments": lab_depts[:n_d],
-            "flows": flows, "vendors": vendors, "accounts": accounts,
+            "flows": flows, "vendors": vendors, "accounts": accounts, "repeated": [[i, 2, 5000] for i in range(len(used))],
             "totals": {"cents": sum(f[3] for f in flows), "rows": len(flows) * 7}}
     (out / "lab" / f"fy{fy}.json").write_text(json.dumps(ldoc))
     entries.append({"fiscalYear": fy, "beginYear": by, "file": f"fy{fy}.json", "complete": ldoc["complete"], "through": ldoc["through"],

@@ -442,6 +442,7 @@ class LabTests(unittest.TestCase):
         lab.aggregate(lab.rows_of(io.StringIO(text)), years, lc.Matcher(), counts, left, seen)
         self.assertEqual(counts, {"rows": 7, "matched": 3, "skipped": 0, "repeatedRows": 1, "repeatedMilli": 10004})
         self.assertEqual(sum(years[2024]["flows"].values()), 31008)   # repeated lines stay in the total
+        self.assertEqual(lab.build_year(2024, years[2024], {5})["repeated"], [[0, 1, 1000]])
         [group] = lab.left_out_list(left, {2023, 2024})
         self.assertEqual((group["label"], group["cents"]), ("Revvity", {"2023-24": -100, "2024-25": 1400}))
         self.assertEqual(group["payees"], ["REVVITY HEALTH SCIENCES INC", "REVVITY OMICS INC"])

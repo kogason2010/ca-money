@@ -218,7 +218,7 @@ def cmd_survey(args):
 # ------------------------------------------------------------------ build
 def new_year():
     return {"flows": defaultdict(int), "vendors": defaultdict(int), "accounts": defaultdict(int),
-            "depts": {}, "rows": 0}
+            "depts": {}, "rows": 0, "repeated": defaultdict(lambda: [0, 0])}
 
 
 def aggregate(rows, years: dict, matcher, counts: dict, left_out: dict | None = None, seen: set | None = None) -> int:
@@ -265,6 +265,8 @@ def aggregate(rows, years: dict, matcher, counts: dict, left_out: dict | None = 
             if mark in seen:
                 counts["repeatedRows"] += 1
                 counts["repeatedMilli"] += amt
+                b["repeated"][company][0] += 1
+                b["repeated"][company][1] += amt
             seen.add(mark)
     counts["rows"] += n
     return n
@@ -295,6 +297,8 @@ def build_year(fy: int, b: dict, file_periods: set[int]) -> dict:
         "companies": [[c, lc.COMPANIES[c]["segment"]] for c in companies],
         "departments": [[bu, *b["depts"][bu]] for bu in bus],
         "flows": flows, "vendors": vendors, "accounts": accounts,
+        # [company, lines, cents]: lines identical to an earlier one in every column (included in the totals)
+        "repeated": sorted([cidx[c], n, cents(v)] for c, (n, v) in b["repeated"].items()),
         "totals": {"cents": sum(f[3] for f in flows), "rows": b["rows"]},
     }
 

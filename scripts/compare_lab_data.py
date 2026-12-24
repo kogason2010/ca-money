@@ -17,7 +17,7 @@ import sys
 from collections import defaultdict
 from pathlib import Path
 
-FIELDS = ("companies", "departments", "flows", "vendors", "accounts", "totals")
+FIELDS = ("companies", "departments", "flows", "vendors", "accounts", "repeated", "totals")
 INDEX_FIELDS = ("companyInfo", "purchaseTypes", "leftOut", "stats", "years")
 
 
@@ -52,13 +52,17 @@ def compare(before, after):
         was = old.get(fy, {}).get("totals", {}).get("cents", 0)
         now = doc["totals"]["cents"]
         lines.append(f"{fy}: {usd(was)} -> {usd(now)} ({len(doc['companies'])} companies)")
+    repeats = sorted(((c, n, fy, doc["companies"][i][0]) for fy, doc in new.items() for i, n, c in doc.get("repeated", [])),
+                     key=lambda r: -abs(r[0]))
+    lines.append("Largest amounts in lines that repeat another line in every column")
+    lines += [f"  {fy} {name}: {n} lines, {usd(c)}" for c, n, fy, name in repeats[:25]]
     if new_index["sourceFiles"] != old_index["sourceFiles"]:
         return lines + ["::notice::Open FI$Cal files have changed. Skipping comparison with the older snapshot."], []
     problems = []
     if new_index["companiesVersion"] == old_index["companiesVersion"]:
         if old.keys() != new.keys():
             problems.append("the fiscal years differ")
-        problems += [f"{fy} {f}" for fy in old if fy in new for f in FIELDS if old[fy][f] != new[fy][f]]
+        problems += [f"{fy} {f}" for fy in old if fy in new for f in FIELDS if old[fy].get(f) != new[fy].get(f)]
         problems += [f"index {f}" for f in INDEX_FIELDS if old_index.get(f) != new_index.get(f)]
         return lines, problems
 

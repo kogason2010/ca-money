@@ -223,6 +223,10 @@ function renderDetail() {
       el("tbody", {}, accounts.slice(0, 25).map((a) => el("tr", {}, el("td", { text: `${a[1]} ${a[2]}` }), el("td", { text: typeLabel(a[3]) }),
         el("td", { class: "num", text: money(a[4]) })))))),
   );
+  const repeated = (doc.repeated || []).find((r) => r[0] === ci);
+  if (repeated) {
+    host.append(el("p", { class: "small-note", id: "lab-repeated", text: `${repeated[1].toLocaleString("en-US")} accounting line${repeated[1] === 1 ? "" : "s"} (${money(repeated[2] / 100)} net) in this total repeat${repeated[1] === 1 ? "s" : ""} another line in every column. The files don't show whether that's an error or separate units on one invoice.` }));
+  }
   if (accounts.length > 25) host.append(el("p", { class: "small-note", text: `The 25 largest of ${accounts.length} accounts. The CSV download has every payment group.` }));
 }
 

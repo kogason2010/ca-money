@@ -305,6 +305,8 @@ with sync_playwright() as p:
         names = [v[1] for v in ldoc["vendors"] if v[0] == ci]
         shown = page.evaluate("() => [...document.querySelectorAll('#lab-detail-tables table')[0].querySelectorAll('tbody td:first-child')].map((td) => td.textContent)")
         check(sorted(shown) == sorted(names), f"company page lists every vendor name counted ({len(names)})")
+        repeats = any(r[0] == ci for r in ldoc.get("repeated", []))
+        check((page.locator("#lab-repeated").count() == 1) == repeats, "a company's repeated lines are disclosed when there are any")
         # turning a kind of company off removes its companies
         page.goto(base + "#view=lab")
         page.wait_for_selector("#lab-main-chart svg")

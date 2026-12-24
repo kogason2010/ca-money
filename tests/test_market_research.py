@@ -110,7 +110,7 @@ class MarketResearchTests(unittest.TestCase):
             self.assertEqual(len(keys), len(set(keys)), site["lab"])
         self.assertEqual(len({site["county"] for site in self.facilities}), 18)
         self.assertEqual(len(self.facilities), 40)
-        self.assertEqual(sum(len(site["models"]) for site in self.facilities), 235)
+        self.assertEqual(sum(len(site["models"]) for site in self.facilities), 237)
 
     def test_campus_purchase_evidence(self):
         purchases = {}
@@ -133,7 +133,7 @@ class MarketResearchTests(unittest.TestCase):
                     self.assertTrue(1900 <= year <= 2026)
                 purchases[site["campus"], model] = years
         self.assertEqual(upgrades, ["Cal State Bakersfield"] * 3)
-        self.assertEqual(len(purchases), 20)
+        self.assertEqual(len(purchases), 21)
         self.assertEqual(purchases["Cal State San Bernardino", "GC-2014"], [2004, 2013])
         self.assertEqual(purchases["Cal State San Bernardino", "GCMS-QP2010S"], [2009])
         self.assertEqual(purchases["Stanford", "6495C triple quadrupole"], [2023])

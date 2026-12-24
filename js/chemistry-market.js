@@ -1,4 +1,7 @@
 import { countyMap } from "./facility-map.js";
+import { loadSourceCheck, caution, overall } from "./source-check.js";
+
+let check = null;
 
 const el = (tag, text) => {
   const item = document.createElement(tag);
@@ -75,6 +78,10 @@ function showFiling(company) {
   const sources = el("p"); sources.id = "sources";
   for (const [label, url] of company.sources) sources.append(link(label, url));
   host.append(sources);
+  const labels = [["Total"], [company.scope], ...groups.flatMap(g => g.rows)].map(r => r[0]);
+  const keys = unique(labels.flatMap(label => [company.prior, company.period].map(year => [company.name, label, year].join(" | "))));
+  const verified = overall(check, keys, "figure", "figures");
+  if (verified) host.append(el("p", verified));
 }
 const normalize = value => value.normalize("NFKD").toLowerCase().replace(/[^a-z0-9]/g, "");
 const facilityCount = rows => new Set(rows.map(r => r.id)).size;
@@ -93,6 +100,7 @@ function modelRecords(sites) {
     const label = !coupled ? supplier : front === detector ? front + " (LC and MS)"
       : front + " (LC) · " + detector + " (MS)";
     return {
+      key: [site.campus, site.lab, tech, model].join(" | "),
       id, campus: site.campus, lab: site.lab, county: site.county, vendors, LC: lc, MS: ms,
       front, detector, label, tech, model, url: source || site.url,
       basis: report?.type || "Listing only", years: report?.years || [], note: report?.note || "",
@@ -205,7 +213,10 @@ function evidence(rows) {
   for (const r of rows) {
     const tr = listings.insertRow();
     for (const v of [r.campus + " · " + r.lab, r.county, r.label, r.tech]) tr.insertCell().textContent = v;
-    tr.insertCell().append(link(r.model, r.url));
+    const source = tr.insertCell();
+    source.append(link(r.model, r.url));
+    const warning = caution(check, r.key, "Model");
+    if (warning) source.append(el("br"), el("small", warning));
     const result = tr.insertCell();
     result.textContent = [r.basis, ...r.years].join(" · ");
     if (r.note) result.append(el("br"), el("small", r.note));
@@ -250,6 +261,7 @@ function setupFacilities(sites) {
       quantity(facilityCount(rows), "facility", "facilities") + " in " + quantity(counties, "county", "counties") + "." +
       " " + rows.filter(r => r.basis === "Purchase reported").length + " with a reported purchase." +
       (omitted ? " Excluded " + omitted + " with no named " + part + " supplier." : "");
+    byId("source-check").textContent = overall(check, rows.map(r => r.key), "listing", "listings");
     map(countyList(statewide, county.value, selectCounty), county.value);
     comparison(rows, axis.value, vendor.value, part, (group, supplier) => {
       if (axis.value === "pair") pair = {lc: group, ms: supplier};
@@ -288,7 +300,8 @@ function setupFacilities(sites) {
   if (location.hash === "#facilities") byId("facilities").scrollIntoView();
 }
 try {
-  const response = await fetch("data/lab/market-research.json");
+  const [response, sourceCheck] = await Promise.all([fetch("data/lab/market-research.json"), loadSourceCheck()]);
+  check = sourceCheck;
   if (!response.ok) throw Error(response.status);
   const {companies, facilities} = await response.json();
   addOptions("issuer", companies.map(c => c.name));

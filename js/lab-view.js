@@ -401,7 +401,7 @@ function renderChecks() {
   const when = new Date(index.generatedAt).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" });
   li.textContent = `Latest update (${when}): all ${nFiles} monthly vendor files were read, ${(st.rows || 0).toLocaleString("en-US")} accounting lines in all (one invoice can take several), of which ${(st.matched || 0).toLocaleString("en-US")} went to the ${Object.keys(index.companyInfo).length} companies listed here.`
     + (st.skipped ? ` ${st.skipped} matching rows couldn't be read.` : " Every matching row could be read.")
-    + (st.repeatedRows ? ` ${st.repeatedRows.toLocaleString("en-US")} of those lines, ${money(st.repeatedCents / 100)} net, repeat another line in every column. They are counted, because the files don't show whether they are errors or separate units on one invoice.` : "");
+    + (st.repeatedRows ? ` ${st.repeatedRows.toLocaleString("en-US")} of those lines, ${money(st.repeatedCents / 100)} net, repeat another line in every column${st.repeatedAcrossFiles == null ? "" : st.repeatedAcrossFiles ? `, ${st.repeatedAcrossFiles.toLocaleString("en-US")} of them in a different monthly file` : ", always within the same monthly file"}. They are counted, because the files don't show whether they are errors or separate units on one invoice.` : "");
   renderLeftOut();
   const list = $("#lab-company-list");
   if (list) {

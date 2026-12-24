@@ -174,10 +174,39 @@ def check_facility_matrix(page, sites, axis):
     assert page.locator("#geo tbody td").all_text_contents() == values, axis
 
 
+def check_sources(browser, base):
+    """Source-check results appear beside the claims, and the pages work without them."""
+    results = {
+        "Fresno State | Department of Chemistry and Biochemistry | UV-Vis | UV-1800": {"kind": "listing", "status": "missing", "note": "x", "lastFound": "2026-12-09"},
+        "UC Merced | Environmental Analytical Laboratory | ICP-MS | 7500ce": {"kind": "listing", "status": "unreachable", "note": "HTTP 403"},
+        "Stanford | Environmental Measurements Facility | GC | GC-2014": {"kind": "listing", "status": "found"},
+        "Shimadzu | Total | March 31, 2026": {"kind": "figure", "status": "found"},
+        "EBMUD | 2026-10-13 | Motion 161-26": {"kind": "purchase", "status": "found"},
+    }
+    page = browser.new_page()
+    page.route("**/source-check.json", lambda r: r.fulfill(json={"checkedAt": "2027-01-09", "results": results}))
+    page.goto(base + "chemistry-market.html")
+    page.wait_for_selector("#models tbody tr")
+    assert page.locator("#source-check").inner_text() == ("Source check, Jan 9, 2027: 1 of 3 listings found in the linked sources, "
+                                                          "1 not found, 1 in sources that didn't open.")
+    assert "1 of 1 figure found" in page.locator("#filing").inner_text()
+    row = page.locator("#models tbody tr", has_text="Fresno State").filter(has_text="UV-1800")
+    assert "not found in the source on Jan 9, 2027" in row.inner_text() and "Last confirmed Dec 9, 2026" in row.inner_text()
+    assert "Jan 9" not in page.locator("#models tbody tr", has_text="Environmental Measurements").filter(has_text="GC-2014").inner_text()
+    page.goto(base + "local-procurement.html")
+    page.locator(".entry summary").first.click()
+    assert "Supplier and amount found in the source on Jan 9, 2027" in page.locator(".entry").first.inner_text()
+    page.route("**/source-check.json", lambda r: r.fulfill(status=404))
+    page.goto(base + "chemistry-market.html")
+    page.wait_for_selector("#models tbody tr")
+    assert page.locator("#source-check").inner_text() == ""
+    page.close()
+
+
 def check_facilities(page):
     page.wait_for_selector("#county-map path")
     sites = page.request.get(sys.argv[1] + "data/lab/market-research.json").json()["facilities"]
-    assert "235 model listings across 40 facilities in 18 counties" in page.locator("#count").inner_text()
+    assert "237 model listings across 40 facilities in 18 counties" in page.locator("#count").inner_text()
     assert page.locator("#county-map path").count() == 58
     assert page.locator("#county-map [role=button]").count() == 18
     for name in {s["county"] for s in sites}:
@@ -186,7 +215,7 @@ def check_facilities(page):
         assert row.locator("td").all_text_contents() == [str(len(labs)), str(sum(len(s["models"]) for s in labs))]
         assert page.locator(f'#county-map [data-county="{name}"]').get_attribute("data-level") == str(min(len(labs), 5))
     page.select_option("#evidence-filter", "Purchase reported")
-    assert "20 model listings across 4 facilities in 4 counties" in page.locator("#count").inner_text()
+    assert "21 model listings across 4 facilities in 4 counties" in page.locator("#count").inner_text()
     assert page.locator("#county-map [role=button]").count() == 4
     page.fill("#query", "Shimadzu GC-2014")
     row = exported_row(page, "#export-models")
@@ -273,7 +302,7 @@ def check_facilities(page):
     page.route("**/ca-counties.topo.json", lambda route: route.fulfill(status=503))
     page.reload()
     page.get_by_text("County map unavailable.", exact=False).wait_for()
-    assert page.locator("#models tbody tr").count() == 235
+    assert page.locator("#models tbody tr").count() == 237
     assert page.locator("#county-list tbody tr").count() == 18
     assert page.locator("#filing tbody tr").count()
 
@@ -336,6 +365,7 @@ with sync_playwright() as pw:
     assert "39.2%" in first.inner_text()
     assert "59.2%" in page.locator("#filing tr").filter(has_text="Pharmaceutical").inner_text()
     check_facilities(page)
+    check_sources(browser, sys.argv[1])
     check_local_procurement(page)
     assert not errors, errors
     browser.close()

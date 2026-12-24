@@ -1,0 +1,32 @@
+{
+ "note": "Pages that refuse automated requests, read separately and compared with every claim that cites them. Some were read from a stored copy up to a few months old. Add a date only after comparing each claim.",
+ "pages": {
+  "https://metabolomics.ucdavis.edu/hammock-laboratory-inflammatory-metabolism": {
+   "date": "2026-12-23"
+  },
+  "https://metabolomics.ucdavis.edu/newman-laboratory-lipid-mediators": {
+   "date": "2026-12-23"
+  },
+  "https://mitchell.ucdavis.edu/analytical-capabilities-analyses": {
+   "date": "2026-12-23"
+  },
+  "https://mic.chem.ucla.edu/ms/": {
+   "date": "2026-12-23"
+  },
+  "https://cmsf.ucdavis.edu/instrumentation": {
+   "date": "2026-12-23"
+  },
+  "https://ccbm.ucmerced.edu/facilities": {
+   "date": "2026-12-23"
+  },
+  "https://mbse.ucmerced.edu/facilities": {
+   "date": "2026-12-23"
+  },
+  "https://www.sec.gov/Archives/edgar/data/1000697/000119312526062604/R44.htm": {
+   "date": "2026-12-23"
+  },
+  "https://www.sec.gov/Archives/edgar/data/97745/000009774526000018/tmo-20251231.htm": {
+   "date": "2026-12-23"
+  }
+ }
+}

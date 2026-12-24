@@ -39,13 +39,15 @@ La Mesa is the mailing city in the delivery instructions. The city on the agreem
 
 OCWD’s [2021 resolution](https://www.ocwd.com/wp-content/uploads/11-17-2021.pdf#page=5) omits the price. A [later report](https://www.ocwd.com/wp-content/uploads/WIC_20260211.pdf#page=160) describes a $496,540 ceiling. It stays separate from the original document amount. [Operating equipment](https://www.ocwd.com/wp-content/uploads/BOD_20250716.pdf#page=129) and a [subsequent injector purchase](https://www.ocwd.com/wp-content/uploads/WIC_20260211.pdf#page=159) corroborate laboratory activity. They cannot establish a particular instrument’s serial number or a new MS acquisition.
 
+On December 23, 2026, three of the 23 source links returned 404: the OCWD minutes of November 17, 2021 and the San Diego orders 4500098564 and 4500077764. Contra Costa's record blocks automated requests and was not re-read. The other 19 documents still show the supplier and amount.
+
 ## Campus evidence
 
-The [campus data](market-research.json) has 235 model listings at 40 facilities. Twenty listings have explicit campus purchase statements. Another three are described as purchases or upgrades. The remaining 212 are listings only. Each row describes a model or setup, so multiple units and multiple years can occupy a single row.
+The [campus data](market-research.json) has 237 model listings at 40 facilities. Twenty-one listings have explicit campus purchase statements. Another three are described as purchases or upgrades. The remaining 213 are listings only. Each row describes a model or setup, so multiple units and multiple years can occupy a single row.
 
 | Campus | Purchase reports | Source and qualification |
 | --- | ---: | --- |
-| Cal State San Bernardino | 12 | [Major equipment](https://www.csusb.edu/chemistry-biochemistry/major-equipment) gives purchase years separately from its 2015 inventory date. GC-2014 appears in 2004 and 2013. The LC-10AS configurations share one listing. |
+| Cal State San Bernardino | 13 | [Major equipment](https://www.csusb.edu/chemistry-biochemistry/major-equipment) gives purchase years separately from its 2015 inventory date. GC-2014 appears in 2004 and 2013. The LC-10AS configurations share one listing. |
 | Cal State Northridge | 2 | [Chemistry and Biochemistry](https://www.csun.edu/science-mathematics/chemistry-biochemistry/research-laboratories/instrumentation-facilities) identifies NSF purchase funding for a 600 MHz NMR and a Bruker MS with Agilent HPLC. Dates in parentheses describe shared equipment and are not used as purchase dates. |
 | UC Davis | 2 | [Campus Mass Spectrometry Facilities](https://cmsf.ucdavis.edu/instrumentation) identifies two NIH-funded purchases. The adjacent Agilent 6420A has no such statement. |
 | Stanford | 4 | [Stanford University Mass Spectrometry](https://mass-spec.stanford.edu/about/instruments) identifies four purchases. The SCIEX 7500+ installation in late 2024 does not establish its purchase year. |

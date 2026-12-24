@@ -718,10 +718,6 @@
     {
      "label": "Orbitrap Exploris GC and GC-MS offers",
      "url": "https://www.thermofisher.com/br/pt/home/o/a/light-up-your-bench-light-up-your-bottom-line.html"
-    },
-    {
-     "label": "Trace elemental analysis, Brazil",
-     "url": "https://www.thermofisher.com/br/pt/home/industrial/spectroscopy-elemental-isotope-analysis/trace-elemental-analysis.html"
     }
    ],
    "lines": {
@@ -799,10 +795,6 @@
      [
       "iCAP TQe",
       8
-     ],
-     [
-      "iCAP RQplus",
-      14
      ]
     ],
     "ICP-OES": [
@@ -838,10 +830,6 @@
     "UV": [
      [
       "GENESYS 50",
-      12
-     ],
-     [
-      "NanoDrop One",
       12
      ]
     ]

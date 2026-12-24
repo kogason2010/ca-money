@@ -1,5 +1,5 @@
 {
- "note": "Pages that refuse automated requests, read separately and compared with every claim that cites them. Some were read from a stored copy up to a few months old. Add a date only after comparing each claim.",
+ "note": "Pages that refuse automated requests, read separately and compared with every claim that cites them. Some were read from a stored copy up to a few months old. Add a date only after comparing each claim. \"how\": \"search excerpt\" means the names were read in the page text a search engine returned, not on the full page.",
  "pages": {
   "https://metabolomics.ucdavis.edu/hammock-laboratory-inflammatory-metabolism": {
    "date": "2026-12-23"
@@ -48,6 +48,86 @@
   },
   "https://www.perkinelmer.com/fr-ca/corporate-and-newsroom": {
    "date": "2026-12-24"
+  },
+  "https://www.agilent.com/cs/library/datasheets/public/ds-product-comparison-lc-tq-5994-8481en-agilent.pdf": {
+   "date": "2026-12-24",
+   "how": "search excerpt"
+  },
+  "https://agilent.com/en/product/liquid-chromatography-mass-spectrometry-lc-ms/intelligence-that-inspires": {
+   "date": "2026-12-24",
+   "how": "search excerpt"
+  },
+  "https://www.agilent.com/en-us/products/gas-chromatography/gc-systems": {
+   "date": "2026-12-24",
+   "how": "search excerpt"
+  },
+  "https://agilent.com/en/support/gas-chromatography/gas-chromatography-faqs": {
+   "date": "2026-12-24",
+   "how": "search excerpt"
+  },
+  "https://www.agilent.com/cs/library/brochures/br-8850-gc-5994-7404en-agilent.pdf": {
+   "date": "2026-12-24",
+   "how": "search excerpt"
+  },
+  "https://agilent.com/en/product/gas-chromatography-mass-spectrometry-gc-ms/gc-mc-solutions": {
+   "date": "2026-12-24",
+   "how": "search excerpt"
+  },
+  "https://www.agilent.com/en/p/spectroscopy/atomic/aas/spectrophotometers/55b-aa": {
+   "date": "2026-12-24",
+   "how": "search excerpt"
+  },
+  "https://www.agilent.com/en/p/spectroscopy/atomic/aas/spectrophotometers/240fs-aa": {
+   "date": "2026-12-24",
+   "how": "search excerpt"
+  },
+  "https://www.waters.com/nextgen/us/en/products/chromatography/chromatography-systems/acquity-upc2-system.html": {
+   "date": "2026-12-24",
+   "how": "search excerpt"
+  },
+  "https://www.perkinelmer.com/ie/consumables-and-accessories-reference-guides": {
+   "date": "2026-12-24",
+   "how": "search excerpt"
+  },
+  "https://www.perkinelmer.com/pl/consumables-and-accessories-reference-guides": {
+   "date": "2026-12-24",
+   "how": "search excerpt"
+  },
+  "https://perkinelmer.com/category/water": {
+   "date": "2026-12-24",
+   "how": "search excerpt"
+  },
+  "https://perkinelmer.com/product/nexion-2200-icp-ms-N8170012": {
+   "date": "2026-12-24",
+   "how": "search excerpt"
+  },
+  "https://bruker.com/optics": {
+   "date": "2026-12-24",
+   "how": "search excerpt"
+  },
+  "https://www.bruker.com/s2puma": {
+   "date": "2026-12-24",
+   "how": "search excerpt"
+  },
+  "https://www.bruker.com/en/products-and-solutions/elemental-analyzers/xrf-spectrometers/s6-jaguar.html": {
+   "date": "2026-12-24",
+   "how": "search excerpt"
+  },
+  "https://www.bruker.com/s8tiger": {
+   "date": "2026-12-24",
+   "how": "search excerpt"
+  },
+  "https://bruker.com/fr/products-and-solutions/mass-spectrometry/timstof/timstof-ultra.html": {
+   "date": "2026-12-24",
+   "how": "search excerpt"
+  },
+  "https://pdf.medicalexpo.com/pdf/bruker-daltonics-inc/neoflex/75820-293734.html": {
+   "date": "2026-12-24",
+   "how": "search excerpt"
+  },
+  "https://ir.bruker.com/press-releases/press-release-details/2026/Bruker-Unveils-New-NMR-Products-and-Workflow-Solutions-at-ENC-2026/default.aspx": {
+   "date": "2026-12-24",
+   "how": "search excerpt"
   }
  }
 }

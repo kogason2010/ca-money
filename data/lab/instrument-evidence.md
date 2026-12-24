@@ -39,6 +39,8 @@ La Mesa is the mailing city in the delivery instructions. The city on the agreem
 
 OCWD’s [2021 resolution](https://www.ocwd.com/wp-content/uploads/11-17-2021.pdf#page=5) omits the price. A [later report](https://www.ocwd.com/wp-content/uploads/WIC_20260211.pdf#page=160) describes a $496,540 ceiling. It stays separate from the original document amount. [Operating equipment](https://www.ocwd.com/wp-content/uploads/BOD_20250716.pdf#page=129) and a [subsequent injector purchase](https://www.ocwd.com/wp-content/uploads/WIC_20260211.pdf#page=159) corroborate laboratory activity. They cannot establish a particular instrument’s serial number or a new MS acquisition.
 
+On December 23, 2026, three of the 23 source links returned 404: the OCWD minutes of November 17, 2021 and the San Diego orders 4500098564 and 4500077764. Contra Costa's record blocks automated requests and was not re-read. The other 19 documents still show the supplier and amount.
+
 ## Campus evidence
 
 The [campus data](market-research.json) has 237 model listings at 40 facilities. Twenty-one listings have explicit campus purchase statements. Another three are described as purchases or upgrades. The remaining 213 are listings only. Each row describes a model or setup, so multiple units and multiple years can occupy a single row.

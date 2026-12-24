@@ -63,7 +63,9 @@ def compare(before, after):
         if old.keys() != new.keys():
             problems.append("the fiscal years differ")
         problems += [f"{fy} {f}" for fy in old if fy in new for f in FIELDS if old[fy].get(f) != new[fy].get(f)]
-        problems += [f"index {f}" for f in INDEX_FIELDS if old_index.get(f) != new_index.get(f)]
+        # A newer build may report more, but whatever was published before must be the same.
+        problems += [f"index {f}" for f in INDEX_FIELDS if f != "stats" and old_index.get(f) != new_index.get(f)]
+        problems += [f"index stats {k}" for k, v in old_index["stats"].items() if new_index["stats"].get(k) != v]
         return lines, problems
 
     was, now = payees(old), payees(new)

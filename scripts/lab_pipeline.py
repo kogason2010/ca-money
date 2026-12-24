@@ -57,7 +57,7 @@ FILE_URL = BLOB + "MonthlyVendorTransactionFiles/Vendor_FY{yy:02d}P{pp:02d}.csv"
 SOURCE_PAGE = "https://open.fiscal.ca.gov/monthly_vendor_transaction.html"
 ROOT = Path(__file__).resolve().parent.parent
 DATA_DIR = ROOT / "data" / "lab"
-SCHEMA = 2
+SCHEMA = 3
 FIRST_FILE_YEAR = 2016
 
 csv.field_size_limit(1 << 24)

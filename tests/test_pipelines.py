@@ -439,12 +439,15 @@ class LabTests(unittest.TestCase):
         text = ",".join(lab.NEEDED) + "\n" + "".join([
             row("AGILENT TECHNOLOGIES INC", "10.004"), row("AGILENT TECHNOLOGIES INC", "10.004"), row("AGILENT TECHNOLOGIES INC", "11"),
             row("REVVITY OMICS INC", "7"), row("REVVITY OMICS INC", "7"), row("REVVITY HEALTH SCIENCES INC", "-1", "2023"), row("SOMEONE ELSE", "5")])
-        years, left, seen = {}, defaultdict(int), set()
-        counts = {"rows": 0, "matched": 0, "skipped": 0, "repeatedRows": 0, "repeatedMilli": 0}
-        lab.aggregate(lab.rows_of(io.StringIO(text)), years, lc.Matcher(), counts, left, seen)
-        self.assertEqual(counts, {"rows": 7, "matched": 3, "skipped": 0, "repeatedRows": 1, "repeatedMilli": 10004})
+        years, left, seen = {}, defaultdict(int), {}
+        counts = {"rows": 0, "matched": 0, "skipped": 0, "repeatedRows": 0, "repeatedAcrossFiles": 0, "repeatedMilli": 0}
+        lab.aggregate(lab.rows_of(io.StringIO(text)), years, lc.Matcher(), counts, left, seen, "P01")
+        self.assertEqual(counts, {"rows": 7, "matched": 3, "skipped": 0, "repeatedRows": 1, "repeatedAcrossFiles": 0, "repeatedMilli": 10004})
         self.assertEqual(sum(years[2024]["flows"].values()), 31008)   # repeated lines stay in the total
         self.assertEqual(lab.build_year(2024, years[2024], {5})["repeated"], [[0, 1, 1000]])
+        again = ",".join(lab.NEEDED) + "\n" + row("AGILENT TECHNOLOGIES INC", "11")
+        lab.aggregate(lab.rows_of(io.StringIO(again)), {}, lc.Matcher(), counts, None, seen, "P02")
+        self.assertEqual((counts["repeatedRows"], counts["repeatedAcrossFiles"]), (2, 1))
         [group] = lab.left_out_list(left, {2023, 2024})
         self.assertEqual((group["label"], group["cents"]), ("Revvity", {"2023-24": -100, "2024-25": 1400}))
         self.assertEqual(group["payees"], ["REVVITY HEALTH SCIENCES INC", "REVVITY OMICS INC"])

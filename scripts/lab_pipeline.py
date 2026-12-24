@@ -221,14 +221,17 @@ def new_year():
             "depts": {}, "rows": 0, "repeated": defaultdict(lambda: [0, 0])}
 
 
-def aggregate(rows, years: dict, matcher, counts: dict, left_out: dict | None = None, seen: set | None = None) -> int:
+def aggregate(rows, years: dict, matcher, counts: dict, left_out: dict | None = None, seen: dict | None = None,
+              source: str = "") -> int:
     """Add the rows paid to listed companies into years[fiscal year].
 
     left_out collects what was paid to payees that are deliberately not counted,
     as (label, payee, fiscal year) -> thousandths of a dollar. seen holds a
     fingerprint of every counted row, to report rows that repeat an earlier one
     in every column. They are still counted: two identical lines can be two
-    units on one invoice, and the files don't say which are which.
+    units on one invoice, and the files don't say which are which. A line that
+    repeats one in a different monthly file (source) is counted separately,
+    because that would point to the same line being published twice.
     """
     n = 0
     for ix, r in rows:
@@ -267,7 +270,8 @@ def aggregate(rows, years: dict, matcher, counts: dict, left_out: dict | None = 
                 counts["repeatedMilli"] += amt
                 b["repeated"][company][0] += 1
                 b["repeated"][company][1] += amt
-            seen.add(mark)
+                counts["repeatedAcrossFiles"] += seen[mark] != source
+            seen.setdefault(mark, source)
     counts["rows"] += n
     return n
 
@@ -352,11 +356,11 @@ def cmd_build(args):
     log(f"lab: reading {len(files)} vendor files")
     matcher = lc.Matcher()
     years: dict[int, dict] = {}
-    counts = {"rows": 0, "matched": 0, "skipped": 0, "repeatedRows": 0, "repeatedMilli": 0}
+    counts = {"rows": 0, "matched": 0, "skipped": 0, "repeatedRows": 0, "repeatedAcrossFiles": 0, "repeatedMilli": 0}
     left_out: dict = defaultdict(int)
-    seen: set = set()
+    seen: dict = {}
     for f in files:
-        stream(f, lambda rows: aggregate(rows, years, matcher, counts, left_out, seen))
+        stream(f, lambda rows: aggregate(rows, years, matcher, counts, left_out, seen, f["file"]))
     counts["repeatedCents"] = cents(counts.pop("repeatedMilli"))
     # Only file years that Open FI$Cal publishes files for (rows dated outside them are rare corrections).
     file_years = {f["fileYear"] for f in files}

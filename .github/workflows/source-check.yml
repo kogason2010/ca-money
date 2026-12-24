@@ -1,0 +1,27 @@
+name: Check research sources
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - "scripts/check_sources.py"
+      - "data/lab/market-research.json"
+      - "data/lab/local-procurement.json"
+      - ".github/workflows/source-check.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  sources:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils
+      - name: Look for every listed model, figure and amount in its source
+        run: python scripts/check_sources.py --report

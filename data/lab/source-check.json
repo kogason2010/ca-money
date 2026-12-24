@@ -1,0 +1,1974 @@
+{
+ "schema": 1,
+ "checkedAt": "2026-12-24",
+ "counts": {
+  "listing": {
+   "found": 195,
+   "page": 0,
+   "reviewed": 38,
+   "missing": 0,
+   "unreachable": 4
+  },
+  "figure": {
+   "found": 32,
+   "page": 0,
+   "reviewed": 46,
+   "missing": 0,
+   "unreachable": 0
+  },
+  "purchase": {
+   "found": 19,
+   "page": 0,
+   "reviewed": 0,
+   "missing": 0,
+   "unreachable": 4
+  },
+  "link": {
+   "found": 16,
+   "page": 0,
+   "reviewed": 0,
+   "missing": 0,
+   "unreachable": 0
+  }
+ },
+ "results": {
+  "UC Santa Barbara | BioPACIFIC MIP Synthetic Chemistry Facility | LC-MS | Nexera analytical HPLC with PDA and LCMS-2050": {
+   "kind": "listing",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "UC Santa Barbara | BioPACIFIC MIP Synthetic Chemistry Facility | LC-MS | Nexera preparative HPLC with LCMS-2020": {
+   "kind": "listing",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "UC Santa Barbara | BioPACIFIC MIP Synthetic Chemistry Facility | Flash chromatography | Selekt with ELSD": {
+   "kind": "listing",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "Stanford | Environmental Measurements Facility | GC | GC-2014": {
+   "kind": "listing",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "Stanford | Environmental Measurements Facility | TOC | TOC-L with TN": {
+   "kind": "listing",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "Stanford | Environmental Measurements Facility | ICP-OES | iCAP 6300": {
+   "kind": "listing",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "Stanford | Environmental Measurements Facility | ICP-MS | iCAP RQ": {
+   "kind": "listing",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "Stanford | Environmental Measurements Facility | IC | Dionex ICS-6000": {
+   "kind": "listing",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "Stanford | Environmental Measurements Facility | IC | Dionex DX-500": {
+   "kind": "listing",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "Stanford | Environmental Measurements Facility | Discrete analysis | Gallery": {
+   "kind": "listing",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "Stanford | Environmental Measurements Facility | Elemental analysis | FlashSmart soil NC": {
+   "kind": "listing",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "Stanford | Environmental Measurements Facility | XRD | MiniFlex 600": {
+   "kind": "listing",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "Stanford | Environmental Measurements Facility | XRF | XEPOS HE": {
+   "kind": "listing",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "Stanford | Environmental Measurements Facility | XRF | Vanta handheld": {
+   "kind": "listing",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "Cal State Fullerton | Chemistry and Biochemistry | LC | LC-2030": {
+   "kind": "listing",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "Cal State Fullerton | Chemistry and Biochemistry | UV-Vis | UV-2450": {
+   "kind": "listing",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "Cal State Fullerton | Chemistry and Biochemistry | ICP-OES | 5800": {
+   "kind": "listing",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "Cal State Fullerton | Chemistry and Biochemistry | FTIR | Summit X": {
+   "kind": "listing",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "Cal State Fullerton | Chemistry and Biochemistry | LC-MS | UltiMate 3000 with Q Exactive Focus": {
+   "kind": "listing",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "Cal State Fullerton | Chemistry and Biochemistry | GC | SCION 436": {
+   "kind": "listing",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "Cal State Fullerton | Chemistry and Biochemistry | XRD | D8 Advance": {
+   "kind": "listing",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "Cal State Fullerton | Chemistry and Biochemistry | UV-Vis-NIR | V-770": {
+   "kind": "listing",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "Cal State Fullerton | Chemistry and Biochemistry | GC-MS | 7890A GC in a GC-MS system": {
+   "kind": "listing",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "Cal State Fullerton | Chemistry and Biochemistry | NMR | 400 MHz": {
+   "kind": "listing",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "Cal State Fullerton | Chemistry and Biochemistry | XRD | MiniFlex": {
+   "kind": "listing",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "Cal State Fullerton | Chemistry and Biochemistry | FPLC | ÄKTA pure": {
+   "kind": "listing",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "UC Irvine | Mass Spectrometry Facility (2024 poster) | LC-MS | ACQUITY Xevo G2-XS QTOF": {
+   "kind": "listing",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "UC Irvine | Mass Spectrometry Facility (2024 poster) | LC-MS | ACQUITY TQ-Absolute Premier": {
+   "kind": "listing",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "UC Irvine | Mass Spectrometry Facility (2024 poster) | LC-MS | ACQUITY QDa with PDA": {
+   "kind": "listing",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "UC Irvine | Mass Spectrometry Facility (2024 poster) | GC-MS | GC-MS/FID with thermal desorption": {
+   "kind": "listing",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "UC Irvine | Mass Spectrometry Facility (2024 poster) | MALDI-MS | iMScope imaging mass spectrometer": {
+   "kind": "listing",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "UC Irvine | Mass Spectrometry Facility (2024 poster) | MALDI-MS | ultrafleXtreme": {
+   "kind": "listing",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "UC Davis | Hammock Laboratory | LC-MS | ACQUITY UPLC with Xevo TQ-S": {
+   "kind": "listing",
+   "status": "reviewed",
+   "note": "HTTP 403",
+   "reviewed": "2026-12-23",
+   "lastFound": "2026-12-23"
+  },
+  "UC Davis | Hammock Laboratory | GC-MS | 7890 with 5975 MSD": {
+   "kind": "listing",
+   "status": "reviewed",
+   "note": "HTTP 403",
+   "reviewed": "2026-12-23",
+   "lastFound": "2026-12-23"
+  },
+  "UC Davis | Hammock Laboratory | LC-MS | UPLC with Quattro Premier": {
+   "kind": "listing",
+   "status": "reviewed",
+   "note": "HTTP 403",
+   "reviewed": "2026-12-23",
+   "lastFound": "2026-12-23"
+  },
+  "UC Davis | Hammock Laboratory | LC-MS | Shimadzu LC (listed as AP10) with Quattro Ultima": {
+   "kind": "listing",
+   "status": "reviewed",
+   "note": "HTTP 403",
+   "reviewed": "2026-12-23",
+   "lastFound": "2026-12-23"
+  },
+  "UC Davis | Hammock Laboratory | LC-MS | 2795 HPLC with LCT TOF": {
+   "kind": "listing",
+   "status": "reviewed",
+   "note": "HTTP 403",
+   "reviewed": "2026-12-23",
+   "lastFound": "2026-12-23"
+  },
+  "UC Davis | Hammock Laboratory | LC-MS | HP 1200 with QTRAP 4000": {
+   "kind": "listing",
+   "status": "reviewed",
+   "note": "HTTP 403",
+   "reviewed": "2026-12-23",
+   "lastFound": "2026-12-23"
+  },
+  "UC Davis | Hammock Laboratory | LC-MS | HP 1200 and 1200 NanoLC with QSTAR XL": {
+   "kind": "listing",
+   "status": "reviewed",
+   "note": "HTTP 403",
+   "reviewed": "2026-12-23",
+   "lastFound": "2026-12-23"
+  },
+  "UC Davis | Hammock Laboratory | GC-MS | 6890 with 5973 MSD and purge-and-trap": {
+   "kind": "listing",
+   "status": "reviewed",
+   "note": "HTTP 403",
+   "reviewed": "2026-12-23",
+   "lastFound": "2026-12-23"
+  },
+  "UC Davis | Hammock Laboratory | GC-MS | GCQ ion trap": {
+   "kind": "listing",
+   "status": "reviewed",
+   "note": "HTTP 403",
+   "reviewed": "2026-12-23",
+   "lastFound": "2026-12-23"
+  },
+  "UC Riverside | Environmental Sciences Research Laboratory | TOC | TOC-V": {
+   "kind": "listing",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "UC Riverside | Environmental Sciences Research Laboratory | ICP-OES | Optima 7300 DV": {
+   "kind": "listing",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "San Diego State | Zhao Food Chemistry Lab | LC | LC-2060C 3D": {
+   "kind": "listing",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "San Diego State | Zhao Food Chemistry Lab | GC-MS | 8890 with 5977C MSD and Gerstel odor detection port": {
+   "kind": "listing",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "San Diego State | Zhao Food Chemistry Lab | ICP-OES | 5800": {
+   "kind": "listing",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "San Diego State | Gu Lab | GC | Tracera GC-2010 Plus with BID-2010 Plus": {
+   "kind": "listing",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "San Diego State | Gu Lab | UV-Vis | Cary 60": {
+   "kind": "listing",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "Cal State Northridge | Chemistry and Biochemistry | GC | 7820A with 7697A headspace sampler": {
+   "kind": "listing",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "Cal State Northridge | Chemistry and Biochemistry | LC | Flexar with diode-array detector": {
+   "kind": "listing",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "Cal State Northridge | Chemistry and Biochemistry | NMR | 600 MHz with HCN and OneNMR probes": {
+   "kind": "listing",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "Cal State Northridge | Chemistry and Biochemistry | LC-MS | 1200 HPLC with micrOTOF-Q": {
+   "kind": "listing",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "Sacramento State | Department of Chemistry | LC | 1100 series HPLC with diode-array detector": {
+   "kind": "listing",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "Sacramento State | Department of Chemistry | GC | 6890 with FID": {
+   "kind": "listing",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "Sacramento State | Department of Chemistry | GC-MS | 7890A with 5975 MS": {
+   "kind": "listing",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "Sacramento State | Department of Chemistry | UV-Vis | UV-2401PC": {
+   "kind": "listing",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "Sacramento State | Department of Chemistry | Fluorescence | RF-5301PC": {
+   "kind": "listing",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "Sacramento State | Department of Chemistry | IC | Dionex ICS-1100": {
+   "kind": "listing",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "Sacramento State | Department of Chemistry | UV-Vis | GENESYS 10S": {
+   "kind": "listing",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "Sacramento State | Department of Chemistry | Atomic absorption | AA 700": {
+   "kind": "listing",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "Sacramento State | Department of Chemistry | Atomic absorption | AA 800": {
+   "kind": "listing",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "Sacramento State | Department of Chemistry | FTIR | FTIR 2000": {
+   "kind": "listing",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "Sacramento State | Department of Chemistry | FTIR | RX-1": {
+   "kind": "listing",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "Sacramento State | Department of Chemistry | NMR | Avance-I 300 MHz": {
+   "kind": "listing",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "Sacramento State | Department of Chemistry | NMR | Avance-III 500 MHz": {
+   "kind": "listing",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "UC San Diego | Molecular Mass Spectrometry Facility | MALDI-MS | Autoflex Max MALDI-TOF": {
+   "kind": "listing",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "UC San Diego | Molecular Mass Spectrometry Facility | GC-MS | 7820A with 5977B MSD": {
+   "kind": "listing",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "UC San Diego | Molecular Mass Spectrometry Facility | LC-MS | 1260 Infinity Binary LC with 6230 Accurate-Mass TOF": {
+   "kind": "listing",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "UC San Diego | Molecular Mass Spectrometry Facility | LC-MS | 1100 LC with LCQdeca and diode-array detection": {
+   "kind": "listing",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "UC San Diego | Molecular Mass Spectrometry Facility | MS | Quattro Ultima triple quadrupole (HPLC optional)": {
+   "kind": "listing",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "UC San Diego | Molecular Mass Spectrometry Facility | LC-MS | Vanquish UPLC with LTQ XL ion trap": {
+   "kind": "listing",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "UC San Diego | Biomolecular Mass Spectrometry Facility | LC-MS | Evosep One with timsTOF HT": {
+   "kind": "listing",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "UC San Diego | Biomolecular Mass Spectrometry Facility | LC-MS | Evosep One with timsTOF Ultra 2 SCP": {
+   "kind": "listing",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "UC San Diego | Biomolecular Mass Spectrometry Facility | LC-MS | Vanquish Neo with Orbitrap Lumos": {
+   "kind": "listing",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "UC San Diego | Biomolecular Mass Spectrometry Facility | LC-MS | Vanquish Neo with Orbitrap Exploris 480": {
+   "kind": "listing",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "Fresno State | Department of Chemistry and Biochemistry | UV-Vis | UV-1800": {
+   "kind": "listing",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "Fresno State | Department of Chemistry and Biochemistry | LC | LC-10 HPLC with RF-10 fluorescence detector": {
+   "kind": "listing",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "Fresno State | Department of Chemistry and Biochemistry | Fluorescence | LS 50": {
+   "kind": "listing",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "Fresno State | Department of Chemistry and Biochemistry | ICP-OES | Optima 2000 DV": {
+   "kind": "listing",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "Fresno State | Department of Chemistry and Biochemistry | GC-MS | 7890 with 5975": {
+   "kind": "listing",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "Fresno State | Department of Chemistry and Biochemistry | GC-MS | 6890 with 5973": {
+   "kind": "listing",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "Fresno State | Department of Chemistry and Biochemistry | GC | 6890 with FID": {
+   "kind": "listing",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "Fresno State | Department of Chemistry and Biochemistry | GC | 6850 with FID": {
+   "kind": "listing",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "Fresno State | Department of Chemistry and Biochemistry | LC-MS | API 2000 LC-MS/MS": {
+   "kind": "listing",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "Fresno State | Department of Chemistry and Biochemistry | Capillary electrophoresis | P/ACE MDQ": {
+   "kind": "listing",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "Fresno State | Department of Chemistry and Biochemistry | GC-MS | 3800 with Saturn 2100T": {
+   "kind": "listing",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "Fresno State | Department of Chemistry and Biochemistry | MALDI-MS | autoflex II TOF/TOF": {
+   "kind": "listing",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "Fresno State | Department of Chemistry and Biochemistry | MS | micrOTOF-Q II": {
+   "kind": "listing",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "Fresno State | Department of Chemistry and Biochemistry | MS | HCT ultra ion trap ETD II": {
+   "kind": "listing",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "Fresno State | Department of Chemistry and Biochemistry | LC | nanoLC-2D": {
+   "kind": "listing",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "UC San Francisco | Drug Research Unit | LC-MS | ACQUITY I-Class UPLC with Triple Quad 6500+": {
+   "kind": "listing",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "UC San Francisco | Drug Research Unit | LC-MS | LC-20ADXR UFLC with API 5000": {
+   "kind": "listing",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "UC San Francisco | Drug Research Unit | LC | ACQUITY Classic UPLC with PDA": {
+   "kind": "listing",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "UC San Francisco | Drug Research Unit | LC | ACQUITY I-Class UPLC with PDA": {
+   "kind": "listing",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "UC San Francisco | Drug Research Unit | LC | 1525 with 2707 autosampler and 2487 UV detector": {
+   "kind": "listing",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "UC San Francisco | Gerona Lab | LC-MS | 1260 Infinity with 6550 iFunnel QTOF": {
+   "kind": "listing",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "UC San Francisco | Gerona Lab | LC-MS | 1260 Infinity with Triple Quad 5500": {
+   "kind": "listing",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "UC San Francisco | Hair Analytical Lab | LC-MS | 1290 Infinity II UHPLC with 6495A triple quadrupole": {
+   "kind": "listing",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "UC San Francisco | Hair Analytical Lab | LC-MS | 1290 Infinity II UHPLC with 6495D triple quadrupole": {
+   "kind": "listing",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "UC San Francisco | Hair Analytical Lab | LC-MS | ExionLC UHPLC with 7500+ (LC listed as ExcionLC)": {
+   "kind": "listing",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "UC San Francisco | Hair Analytical Lab | LC-MS | Shimadzu 10 Series pumps and Waters 717 Plus autosampler with Quattro Ultima": {
+   "kind": "listing",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "UC San Francisco | Hair Analytical Lab | LC | Prominence HPLC with UV and fluorescence detection": {
+   "kind": "listing",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "UC San Francisco | Sandler-Moore Mass Spectrometry Core | MS | TripleTOF 5600": {
+   "kind": "listing",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "UC San Francisco | Sandler-Moore Mass Spectrometry Core | MS | TripleTOF 6600": {
+   "kind": "listing",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "UC San Francisco | Sandler-Moore Mass Spectrometry Core | LC | nanoLC Ultra 2Dplus": {
+   "kind": "listing",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "UC San Francisco | Sandler-Moore Mass Spectrometry Core | LC | 1260 Infinity quaternary LC with UV and fraction collector": {
+   "kind": "listing",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "University of San Francisco | Chemistry | NMR | Ascend 500 MHz with AVANCE NEO": {
+   "kind": "listing",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "University of San Francisco | Chemistry | UV-Vis-NIR | Cary 5000": {
+   "kind": "listing",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "University of San Francisco | Chemistry | UV-Vis | 8453 diode array": {
+   "kind": "listing",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "University of San Francisco | Chemistry | FTIR | Nicolet 6700 with NXR 9610 FT-Raman": {
+   "kind": "listing",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "University of San Francisco | Chemistry | Atomic absorption | AA-6650": {
+   "kind": "listing",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "University of San Francisco | Chemistry | GC | 430": {
+   "kind": "listing",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "University of San Francisco | Chemistry | LC | 1100 series": {
+   "kind": "listing",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "University of San Francisco | Chemistry | LC | 1200 series": {
+   "kind": "listing",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "University of San Francisco | Chemistry | FPLC | ÄKTA pure": {
+   "kind": "listing",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "University of San Francisco | Chemistry | GC-MS | 6890 GC with 5973 MS": {
+   "kind": "listing",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "UC Davis | Newman Laboratory for Lipid Mediators | LC-MS | Shimadzu LC with QTRAP 6500": {
+   "kind": "listing",
+   "status": "reviewed",
+   "note": "HTTP 403",
+   "reviewed": "2026-12-23",
+   "lastFound": "2026-12-23"
+  },
+  "UC Davis | Newman Laboratory for Lipid Mediators | LC-MS | Waters UPLC with QTRAP 4000": {
+   "kind": "listing",
+   "status": "reviewed",
+   "note": "HTTP 403",
+   "reviewed": "2026-12-23",
+   "lastFound": "2026-12-23"
+  },
+  "UC Davis | Newman Laboratory for Lipid Mediators | LC-MS | Alliance 2695 with Quattro Micro": {
+   "kind": "listing",
+   "status": "reviewed",
+   "note": "HTTP 403",
+   "reviewed": "2026-12-23",
+   "lastFound": "2026-12-23"
+  },
+  "UC Davis | Newman Laboratory for Lipid Mediators | GC-MS | 7890 with 5977 MSD": {
+   "kind": "listing",
+   "status": "reviewed",
+   "note": "HTTP 403",
+   "reviewed": "2026-12-23",
+   "lastFound": "2026-12-23"
+  },
+  "UC Davis | Newman Laboratory for Lipid Mediators | GC-MS | 6890N with 5973 MSD-N": {
+   "kind": "listing",
+   "status": "reviewed",
+   "note": "HTTP 403",
+   "reviewed": "2026-12-23",
+   "lastFound": "2026-12-23"
+  },
+  "UC Davis | Newman Laboratory for Lipid Mediators | LC | 626 HPLC with 717 autosampler and 996 PDA": {
+   "kind": "listing",
+   "status": "reviewed",
+   "note": "HTTP 403",
+   "reviewed": "2026-12-23",
+   "lastFound": "2026-12-23"
+  },
+  "UC Davis | Mitchell Lab | LC-MS | 1290 Infinity with 6460 MS/MS": {
+   "kind": "listing",
+   "status": "reviewed",
+   "note": "HTTP 403",
+   "reviewed": "2026-12-23",
+   "lastFound": "2026-12-23"
+  },
+  "UC Davis | Mitchell Lab | LC-MS | 1290 Infinity with 6500 series QTOF": {
+   "kind": "listing",
+   "status": "reviewed",
+   "note": "HTTP 403",
+   "reviewed": "2026-12-23",
+   "lastFound": "2026-12-23"
+  },
+  "UC Davis | Mitchell Lab | LC | Alliance 2690 with 996 PDA and 474 fluorescence detector": {
+   "kind": "listing",
+   "status": "reviewed",
+   "note": "HTTP 403",
+   "reviewed": "2026-12-23",
+   "lastFound": "2026-12-23"
+  },
+  "UC Davis | Mitchell Lab | LC | 1090 with PDA and fluorescence detection": {
+   "kind": "listing",
+   "status": "reviewed",
+   "note": "HTTP 403",
+   "reviewed": "2026-12-23",
+   "lastFound": "2026-12-23"
+  },
+  "UC Davis | Mitchell Lab | GC-MS | 5975 Turbo": {
+   "kind": "listing",
+   "status": "reviewed",
+   "note": "HTTP 403",
+   "reviewed": "2026-12-23",
+   "lastFound": "2026-12-23"
+  },
+  "UC Davis | Mitchell Lab | UV-Vis | UV-1700 PharmaSpec": {
+   "kind": "listing",
+   "status": "reviewed",
+   "note": "HTTP 403",
+   "reviewed": "2026-12-23",
+   "lastFound": "2026-12-23"
+  },
+  "Stanford | Sarafan ChEM-H Metabolomics | LC-MS | 1290 Infinity II UHPLC with 6545 QTOF": {
+   "kind": "listing",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "Stanford | Sarafan ChEM-H Metabolomics | LC-MS | 1290 Infinity II UHPLC with 6470 triple quadrupole": {
+   "kind": "listing",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "Stanford | Sarafan ChEM-H Metabolomics | LC-MS | Vanquish UHPLC with Orbitrap ID-X Tribrid": {
+   "kind": "listing",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "Santa Clara University | Chemistry and Biochemistry | XRD | SmartLab": {
+   "kind": "listing",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "Santa Clara University | Chemistry and Biochemistry | NMR | Avance III 400 MHz": {
+   "kind": "listing",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "Santa Clara University | Chemistry and Biochemistry | GC | GC-2014 with autosampler": {
+   "kind": "listing",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "Santa Clara University | Chemistry and Biochemistry | LC | 1260 Infinity II preparative LC": {
+   "kind": "listing",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "Santa Clara University | Chemistry and Biochemistry | LC-MS | 1260 Infinity II LC with 6230 TOF": {
+   "kind": "listing",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "Santa Clara University | Chemistry and Biochemistry | MALDI-MS | MALDI-8020": {
+   "kind": "listing",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "Santa Clara University | Chemistry and Biochemistry | GC-MS | GCMS-QP2010": {
+   "kind": "listing",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "Santa Clara University | Chemistry and Biochemistry | UV-Vis-NIR | UV-3600": {
+   "kind": "listing",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "Santa Clara University | Chemistry and Biochemistry | UV-Vis-NIR | UV-3101": {
+   "kind": "listing",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "Santa Clara University | Chemistry and Biochemistry | Atomic absorption | AA-7000": {
+   "kind": "listing",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "Santa Clara University | Chemistry and Biochemistry | FTIR | Nicolet iS50 with ATR": {
+   "kind": "listing",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "Santa Clara University | Chemistry and Biochemistry | FTIR | IRSpirit": {
+   "kind": "listing",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "Santa Clara University | Chemistry and Biochemistry | FTIR | IRAffinity-1S (listed as IRAFFINITY-IS)": {
+   "kind": "listing",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "UCLA | Molecular Instrumentation Center · Mass Spectrometry | GC-MS | 5975 with EI and CI": {
+   "kind": "listing",
+   "status": "reviewed",
+   "note": "timed out",
+   "reviewed": "2026-12-23",
+   "lastFound": "2026-12-23"
+  },
+  "UCLA | Molecular Instrumentation Center · Mass Spectrometry | LC-MS | 1260 Infinity LC with 6545 QTOF": {
+   "kind": "listing",
+   "status": "reviewed",
+   "note": "timed out",
+   "reviewed": "2026-12-23",
+   "lastFound": "2026-12-23"
+  },
+  "UCLA | Molecular Instrumentation Center · Mass Spectrometry | ICP-MS | 8800 triple quadrupole": {
+   "kind": "listing",
+   "status": "reviewed",
+   "note": "timed out",
+   "reviewed": "2026-12-23",
+   "lastFound": "2026-12-23"
+  },
+  "UCLA | Molecular Instrumentation Center · Mass Spectrometry | MS | QTRAP 4000 with ESI and APCI": {
+   "kind": "listing",
+   "status": "reviewed",
+   "note": "timed out",
+   "reviewed": "2026-12-23",
+   "lastFound": "2026-12-23"
+  },
+  "UCLA | Molecular Instrumentation Center · Mass Spectrometry | MS | 6460 triple quadrupole with ESI": {
+   "kind": "listing",
+   "status": "reviewed",
+   "note": "timed out",
+   "reviewed": "2026-12-23",
+   "lastFound": "2026-12-23"
+  },
+  "UCLA | Molecular Instrumentation Center · Mass Spectrometry | MS | Exactive Plus Orbitrap with DART source": {
+   "kind": "listing",
+   "status": "reviewed",
+   "note": "timed out",
+   "reviewed": "2026-12-23",
+   "lastFound": "2026-12-23"
+  },
+  "UCLA | Molecular Instrumentation Center · Mass Spectrometry | LC-MS | 1260 Infinity LC with 6530 QTOF": {
+   "kind": "listing",
+   "status": "reviewed",
+   "note": "timed out",
+   "reviewed": "2026-12-23",
+   "lastFound": "2026-12-23"
+  },
+  "UCLA | Molecular Instrumentation Center · Mass Spectrometry | MALDI-MS | MALDI-8020": {
+   "kind": "listing",
+   "status": "reviewed",
+   "note": "timed out",
+   "reviewed": "2026-12-23",
+   "lastFound": "2026-12-23"
+  },
+  "UCLA | Molecular Instrumentation Center · Mass Spectrometry | LC-MS | Vanquish UPLC with Q Exactive Plus Orbitrap": {
+   "kind": "listing",
+   "status": "reviewed",
+   "note": "timed out",
+   "reviewed": "2026-12-23",
+   "lastFound": "2026-12-23"
+  },
+  "UCLA | Molecular Instrumentation Center · Mass Spectrometry | LC-MS | UltiMate 3000 nanoLC with Q Exactive Orbitrap": {
+   "kind": "listing",
+   "status": "reviewed",
+   "note": "timed out",
+   "reviewed": "2026-12-23",
+   "lastFound": "2026-12-23"
+  },
+  "UCLA | Nano and Pico Characterization Laboratory | ICP-OES | ICPE-9000": {
+   "kind": "listing",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "Cal State LA | Shared equipment · DOE scoping project | NMR | Avance II 400 MHz": {
+   "kind": "listing",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "Cal State LA | Shared equipment · DOE scoping project | NMR | Avance 600 MHz solid-state": {
+   "kind": "listing",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "Cal State LA | Shared equipment · DOE scoping project | GC-MS | 5977B with EI and split FID": {
+   "kind": "listing",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "Cal State LA | Shared equipment · DOE scoping project | GC-MS | 7000D GC-MS/MS": {
+   "kind": "listing",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "Cal State LA | Shared equipment · DOE scoping project | LC-MS | LCQ Fleet with electrospray": {
+   "kind": "listing",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "Cal State LA | Shared equipment · DOE scoping project | LC | 600 HPLC with 2996 PDA": {
+   "kind": "listing",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "Cal State LA | Shared equipment · DOE scoping project | ICP-MS | ELAN DRC": {
+   "kind": "listing",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "Chapman University | School of Pharmacy research facilities | LC | Preparative HPLC": {
+   "kind": "listing",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "Chapman University | School of Pharmacy research facilities | FPLC | NGC medium-pressure system": {
+   "kind": "listing",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "Chapman University | School of Pharmacy research facilities | LC | Nexera X2 UHPLC": {
+   "kind": "listing",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "Chapman University | School of Pharmacy research facilities | Fluorescence | RF-5301PC": {
+   "kind": "listing",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "Chapman University | School of Pharmacy research facilities | FTIR | ALPHA with Platinum ATR": {
+   "kind": "listing",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "Chapman University | School of Pharmacy research facilities | NMR | Avance III HD 400 MHz": {
+   "kind": "listing",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "Chapman University | School of Pharmacy research facilities | UV-Vis | BioSpec-nano": {
+   "kind": "listing",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "Chapman University | School of Pharmacy research facilities | UV-Vis | UV-2600": {
+   "kind": "listing",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "Chapman University | School of Pharmacy research facilities | MS | Impact II ESI-QTOF": {
+   "kind": "listing",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "Chapman University | School of Pharmacy research facilities | LC-MS | LCMS-2020 single quadrupole": {
+   "kind": "listing",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "Chapman University | School of Pharmacy research facilities | MALDI-MS | Autoflex Speed TOF": {
+   "kind": "listing",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "UC Berkeley | Space Sciences Laboratory | ICP-OES | iCAP 6300 Duo": {
+   "kind": "listing",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "UC Berkeley | Space Sciences Laboratory | ICP-MS | 8800 triple quadrupole": {
+   "kind": "listing",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "UC Berkeley | College of Chemistry Microanalytical Facility | Elemental analysis | 2400 Series II CHNS": {
+   "kind": "listing",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "UC Berkeley | College of Chemistry Microanalytical Facility | Elemental analysis | FlashSmart CHNS": {
+   "kind": "listing",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "UC Berkeley | College of Chemistry Microanalytical Facility | ICP-OES | Optima 7000 DV": {
+   "kind": "listing",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "UC Merced | Environmental Analytical Laboratory | ICP-MS | 7500ce": {
+   "kind": "listing",
+   "status": "unreachable",
+   "note": "HTTP 403"
+  },
+  "UC Merced | Environmental Analytical Laboratory | ICP-OES | Avio 550 Max": {
+   "kind": "listing",
+   "status": "unreachable",
+   "note": "HTTP 403"
+  },
+  "UC Merced | Environmental Analytical Laboratory | TOC | TOC-LCSN with total nitrogen analysis": {
+   "kind": "listing",
+   "status": "unreachable",
+   "note": "HTTP 403"
+  },
+  "UC Merced | Biomolecular Mass Spectrometry Facility | LC-MS | Vanquish UHPLC with Q Exactive quadrupole Orbitrap": {
+   "kind": "listing",
+   "status": "reviewed",
+   "note": "HTTP 403",
+   "reviewed": "2026-12-23",
+   "lastFound": "2026-12-23"
+  },
+  "UC Merced | Molecular Characterization Facility | Fluorescence | Fluorolog 3": {
+   "kind": "listing",
+   "status": "reviewed",
+   "note": "HTTP 403",
+   "reviewed": "2026-12-23",
+   "lastFound": "2026-12-23"
+  },
+  "UC Merced | Molecular Characterization Facility | FTIR | Vertex 70 with diamond ATR": {
+   "kind": "listing",
+   "status": "reviewed",
+   "note": "HTTP 403",
+   "reviewed": "2026-12-23",
+   "lastFound": "2026-12-23"
+  },
+  "UC Merced | Molecular Characterization Facility | LC-MS | Exactive Plus for small molecules": {
+   "kind": "listing",
+   "status": "reviewed",
+   "note": "HTTP 403",
+   "reviewed": "2026-12-23",
+   "lastFound": "2026-12-23"
+  },
+  "Cal Poly Humboldt | Department of Chemistry | UV-Vis | 8453 diode array": {
+   "kind": "listing",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "Cal Poly Humboldt | Department of Chemistry | LC | 1100 with multiwavelength and fluorescence detectors": {
+   "kind": "listing",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "Cal Poly Humboldt | Department of Chemistry | Fluorescence | FS5": {
+   "kind": "listing",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "Cal Poly Humboldt | Department of Chemistry | Atomic absorption | 400 with autosampler": {
+   "kind": "listing",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "Cal Poly Humboldt | Department of Chemistry | TOC | TOC-L with total nitrogen analysis": {
+   "kind": "listing",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "Cal Poly Humboldt | Department of Chemistry | Flash chromatography | CombiFlash": {
+   "kind": "listing",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "Chico State | Chemistry and Biochemistry | GC-MS | TRACE 1300 with FID and MS": {
+   "kind": "listing",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "Chico State | Chemistry and Biochemistry | GC-MS | 6890 with MS": {
+   "kind": "listing",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "Chico State | Chemistry and Biochemistry | FPLC | BioLogic": {
+   "kind": "listing",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "Chico State | Chemistry and Biochemistry | LC | 1100 HPLC with diode array and PL-ELS 2100": {
+   "kind": "listing",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "Chico State | Chemistry and Biochemistry | LC | Gradient HPLC with UV-Vis and conductivity detection": {
+   "kind": "listing",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "Chico State | Chemistry and Biochemistry | UV-Vis | 8453 diode array": {
+   "kind": "listing",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "Chico State | Chemistry and Biochemistry | Fluorescence | F-4500": {
+   "kind": "listing",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "Chico State | Chemistry and Biochemistry | NMR | 400 MHz": {
+   "kind": "listing",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "Cal State Bakersfield | Department of Chemistry | GC-MS | GC-MS with direct probe and chemical ionization": {
+   "kind": "listing",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "Cal State Bakersfield | Department of Chemistry | LC | Gradient HPLC with autosampler": {
+   "kind": "listing",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "Cal State Bakersfield | Department of Chemistry | NMR | Avance III 400 MHz": {
+   "kind": "listing",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "Cal State San Bernardino | Chemistry and Biochemistry | ICP-OES | 5110": {
+   "kind": "listing",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "Cal State San Bernardino | Chemistry and Biochemistry | NMR | ECZ 400 YH": {
+   "kind": "listing",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "Cal State San Bernardino | Chemistry and Biochemistry | GC | GC-2010": {
+   "kind": "listing",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "Cal State San Bernardino | Chemistry and Biochemistry | Atomic absorption | AAnalyst 200 flame": {
+   "kind": "listing",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "Cal State San Bernardino | Chemistry and Biochemistry | GC | GC-2014": {
+   "kind": "listing",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "Cal State San Bernardino | Chemistry and Biochemistry | GC-MS | GCMS-QP2010S": {
+   "kind": "listing",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "Cal State San Bernardino | Chemistry and Biochemistry | GC-MS | 3800 with Saturn 2000": {
+   "kind": "listing",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "Cal State San Bernardino | Chemistry and Biochemistry | FTIR | 4200 with ATR": {
+   "kind": "listing",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "Cal State San Bernardino | Chemistry and Biochemistry | Atomic absorption | AAnalyst 600 graphite furnace": {
+   "kind": "listing",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "Cal State San Bernardino | Chemistry and Biochemistry | IC | 761": {
+   "kind": "listing",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "Cal State San Bernardino | Chemistry and Biochemistry | LC | Semi-preparative HPLC with UV-Vis and RI": {
+   "kind": "listing",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "Cal State San Bernardino | Chemistry and Biochemistry | LC | LC-10AS with UV-Vis": {
+   "kind": "listing",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "Cal State San Bernardino | Chemistry and Biochemistry | GC | GC-17A capillary (listed as 17A)": {
+   "kind": "listing",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "Sonoma State | Department of Chemistry (2020–21 review) | NMR | 400 MHz": {
+   "kind": "listing",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "Sonoma State | Department of Chemistry (2020–21 review) | GC | GC with FID": {
+   "kind": "listing",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "Sonoma State | Department of Chemistry (2020–21 review) | Fluorescence | LS 50B": {
+   "kind": "listing",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "UC Santa Cruz | X-ray Diffraction Lab | XRD | SmartLab powder and thin film diffractometer": {
+   "kind": "listing",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "UC Santa Cruz | X-ray Diffraction Lab | XRD | APEX2 single crystal (2020–21 rates)": {
+   "kind": "listing",
+   "status": "unreachable",
+   "note": "HTTP 404"
+  },
+  "UC Davis | Campus Mass Spectrometry Facilities | LC-MS | Q Exactive HF Orbitrap with HPLC": {
+   "kind": "listing",
+   "status": "reviewed",
+   "note": "HTTP 403",
+   "reviewed": "2026-12-23",
+   "lastFound": "2026-12-23"
+  },
+  "UC Davis | Campus Mass Spectrometry Facilities | MALDI-MS | ultrafleXtreme MALDI TOF/TOF": {
+   "kind": "listing",
+   "status": "reviewed",
+   "note": "HTTP 403",
+   "reviewed": "2026-12-23",
+   "lastFound": "2026-12-23"
+  },
+  "UC Davis | Campus Mass Spectrometry Facilities | LC-MS | Infinity II HPLC with 6420A triple quadrupole": {
+   "kind": "listing",
+   "status": "reviewed",
+   "note": "HTTP 403",
+   "reviewed": "2026-12-23",
+   "lastFound": "2026-12-23"
+  },
+  "Stanford | Stanford University Mass Spectrometry | LC-MS | timsTOF Ultra nanoLC-MS": {
+   "kind": "listing",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "Stanford | Stanford University Mass Spectrometry | LC-MS | 7500+ triple quadrupole": {
+   "kind": "listing",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "Stanford | Stanford University Mass Spectrometry | LC-MS | timsTOF HT nanoLC-MS": {
+   "kind": "listing",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "Stanford | Stanford University Mass Spectrometry | MS | SELECT SERIES Xevo MRT": {
+   "kind": "listing",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "Stanford | Stanford University Mass Spectrometry | LC-MS | Orbitrap Eclipse nanoLC-MS": {
+   "kind": "listing",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "Stanford | Stanford University Mass Spectrometry | LC-MS | 6495C triple quadrupole": {
+   "kind": "listing",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "Stanford | Stanford University Mass Spectrometry | LC-MS | Exploris 240 LC-MS": {
+   "kind": "listing",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "Stanford | Stanford University Mass Spectrometry | LC-MS | SQD2 single quadrupole": {
+   "kind": "listing",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "UC Santa Barbara | Yang Lab | LC | LC-2040C HPLC with PDA": {
+   "kind": "listing",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "UC Santa Barbara | Yang Lab | LC | 1200 HPLC (listed as Infinity 1200)": {
+   "kind": "listing",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "UC Santa Barbara | Yang Lab | LC-MS | LCMS-2020 with reversed-phase HPLC": {
+   "kind": "listing",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "UC Santa Barbara | Yang Lab | GC-MS | GCMS-QP2020": {
+   "kind": "listing",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "UC Santa Barbara | Yang Lab | GC | GC-2030 with chiral columns": {
+   "kind": "listing",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "UC Santa Barbara | Yang Lab | UV-Vis | UV-1800": {
+   "kind": "listing",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "Shimadzu | Total | March 31, 2025": {
+   "kind": "figure",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "Shimadzu | Total | March 31, 2026": {
+   "kind": "figure",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "Shimadzu | Analytical & Measuring Instruments | March 31, 2025": {
+   "kind": "figure",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "Shimadzu | Analytical & Measuring Instruments | March 31, 2026": {
+   "kind": "figure",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "Shimadzu | LC, MS and GC combined | March 31, 2025": {
+   "kind": "figure",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "Shimadzu | LC, MS and GC combined | March 31, 2026": {
+   "kind": "figure",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "Shimadzu | Other analytical and measuring products | March 31, 2025": {
+   "kind": "figure",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "Shimadzu | Other analytical and measuring products | March 31, 2026": {
+   "kind": "figure",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "Shimadzu | Japan | March 31, 2025": {
+   "kind": "figure",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "Shimadzu | Japan | March 31, 2026": {
+   "kind": "figure",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "Shimadzu | Outside Japan | March 31, 2025": {
+   "kind": "figure",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "Shimadzu | Outside Japan | March 31, 2026": {
+   "kind": "figure",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "Shimadzu | North America | March 31, 2025": {
+   "kind": "figure",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "Shimadzu | North America | March 31, 2026": {
+   "kind": "figure",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "Shimadzu | Europe | March 31, 2025": {
+   "kind": "figure",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "Shimadzu | Europe | March 31, 2026": {
+   "kind": "figure",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "Shimadzu | China | March 31, 2025": {
+   "kind": "figure",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "Shimadzu | China | March 31, 2026": {
+   "kind": "figure",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "Shimadzu | Other Asian countries excluding India | March 31, 2025": {
+   "kind": "figure",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "Shimadzu | Other Asian countries excluding India | March 31, 2026": {
+   "kind": "figure",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "Shimadzu | India | March 31, 2025": {
+   "kind": "figure",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "Shimadzu | India | March 31, 2026": {
+   "kind": "figure",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "Waters | Total | December 31, 2024": {
+   "kind": "figure",
+   "status": "reviewed",
+   "note": "not found: 2,958,387; HTTP 403",
+   "reviewed": "2026-12-23",
+   "lastFound": "2026-12-23"
+  },
+  "Waters | Total | December 31, 2025": {
+   "kind": "figure",
+   "status": "reviewed",
+   "note": "not found: 3,165,286; HTTP 403",
+   "reviewed": "2026-12-23",
+   "lastFound": "2026-12-23"
+  },
+  "Waters | Waters product and service lines, excluding TA | December 31, 2024": {
+   "kind": "figure",
+   "status": "reviewed",
+   "note": "not found: 2,604,421; HTTP 403",
+   "reviewed": "2026-12-23",
+   "lastFound": "2026-12-23"
+  },
+  "Waters | Waters product and service lines, excluding TA | December 31, 2025": {
+   "kind": "figure",
+   "status": "reviewed",
+   "note": "not found: 2,813,446; HTTP 403",
+   "reviewed": "2026-12-23",
+   "lastFound": "2026-12-23"
+  },
+  "Waters | Instrument systems | December 31, 2024": {
+   "kind": "figure",
+   "status": "reviewed",
+   "note": "not found: 1,032,493; HTTP 403",
+   "reviewed": "2026-12-23",
+   "lastFound": "2026-12-23"
+  },
+  "Waters | Instrument systems | December 31, 2025": {
+   "kind": "figure",
+   "status": "reviewed",
+   "note": "not found: 1,101,826; HTTP 403",
+   "reviewed": "2026-12-23",
+   "lastFound": "2026-12-23"
+  },
+  "Waters | Chemistry consumables | December 31, 2024": {
+   "kind": "figure",
+   "status": "reviewed",
+   "note": "not found: 565,481; HTTP 403",
+   "reviewed": "2026-12-23",
+   "lastFound": "2026-12-23"
+  },
+  "Waters | Chemistry consumables | December 31, 2025": {
+   "kind": "figure",
+   "status": "reviewed",
+   "note": "not found: 631,458; HTTP 403",
+   "reviewed": "2026-12-23",
+   "lastFound": "2026-12-23"
+  },
+  "Waters | Waters service | December 31, 2024": {
+   "kind": "figure",
+   "status": "reviewed",
+   "note": "not found: 1,006,447; HTTP 403",
+   "reviewed": "2026-12-23",
+   "lastFound": "2026-12-23"
+  },
+  "Waters | Waters service | December 31, 2025": {
+   "kind": "figure",
+   "status": "reviewed",
+   "note": "not found: 1,080,162; HTTP 403",
+   "reviewed": "2026-12-23",
+   "lastFound": "2026-12-23"
+  },
+  "Waters | Waters products and service | December 31, 2024": {
+   "kind": "figure",
+   "status": "reviewed",
+   "note": "not found: 2,604,421; HTTP 403",
+   "reviewed": "2026-12-23",
+   "lastFound": "2026-12-23"
+  },
+  "Waters | Waters products and service | December 31, 2025": {
+   "kind": "figure",
+   "status": "reviewed",
+   "note": "not found: 2,813,446; HTTP 403",
+   "reviewed": "2026-12-23",
+   "lastFound": "2026-12-23"
+  },
+  "Waters | TA instrument systems | December 31, 2024": {
+   "kind": "figure",
+   "status": "reviewed",
+   "note": "not found: 246,202; HTTP 403",
+   "reviewed": "2026-12-23",
+   "lastFound": "2026-12-23"
+  },
+  "Waters | TA instrument systems | December 31, 2025": {
+   "kind": "figure",
+   "status": "reviewed",
+   "note": "not found: 243,816; HTTP 403",
+   "reviewed": "2026-12-23",
+   "lastFound": "2026-12-23"
+  },
+  "Waters | TA service | December 31, 2024": {
+   "kind": "figure",
+   "status": "reviewed",
+   "note": "not found: 107,764; HTTP 403",
+   "reviewed": "2026-12-23",
+   "lastFound": "2026-12-23"
+  },
+  "Waters | TA service | December 31, 2025": {
+   "kind": "figure",
+   "status": "reviewed",
+   "note": "not found: 108,024; HTTP 403",
+   "reviewed": "2026-12-23",
+   "lastFound": "2026-12-23"
+  },
+  "Waters | Pharmaceutical | December 31, 2024": {
+   "kind": "figure",
+   "status": "reviewed",
+   "note": "not found: 1,718,899; HTTP 403",
+   "reviewed": "2026-12-23",
+   "lastFound": "2026-12-23"
+  },
+  "Waters | Pharmaceutical | December 31, 2025": {
+   "kind": "figure",
+   "status": "reviewed",
+   "note": "not found: 1,873,362; HTTP 403",
+   "reviewed": "2026-12-23",
+   "lastFound": "2026-12-23"
+  },
+  "Waters | Industrial | December 31, 2024": {
+   "kind": "figure",
+   "status": "reviewed",
+   "note": "not found: 908,486; HTTP 403",
+   "reviewed": "2026-12-23",
+   "lastFound": "2026-12-23"
+  },
+  "Waters | Industrial | December 31, 2025": {
+   "kind": "figure",
+   "status": "reviewed",
+   "note": "not found: 961,154; HTTP 403",
+   "reviewed": "2026-12-23",
+   "lastFound": "2026-12-23"
+  },
+  "Waters | Academic and government | December 31, 2024": {
+   "kind": "figure",
+   "status": "reviewed",
+   "note": "not found: 331,002; HTTP 403",
+   "reviewed": "2026-12-23",
+   "lastFound": "2026-12-23"
+  },
+  "Waters | Academic and government | December 31, 2025": {
+   "kind": "figure",
+   "status": "reviewed",
+   "note": "not found: 330,770; HTTP 403",
+   "reviewed": "2026-12-23",
+   "lastFound": "2026-12-23"
+  },
+  "Waters | United States | December 31, 2024": {
+   "kind": "figure",
+   "status": "reviewed",
+   "note": "not found: 933,926; HTTP 403",
+   "reviewed": "2026-12-23",
+   "lastFound": "2026-12-23"
+  },
+  "Waters | United States | December 31, 2025": {
+   "kind": "figure",
+   "status": "reviewed",
+   "note": "not found: 965,782; HTTP 403",
+   "reviewed": "2026-12-23",
+   "lastFound": "2026-12-23"
+  },
+  "Waters | Other Americas | December 31, 2024": {
+   "kind": "figure",
+   "status": "reviewed",
+   "note": "not found: 181,854; HTTP 403",
+   "reviewed": "2026-12-23",
+   "lastFound": "2026-12-23"
+  },
+  "Waters | Other Americas | December 31, 2025": {
+   "kind": "figure",
+   "status": "reviewed",
+   "note": "not found: 195,731; HTTP 403",
+   "reviewed": "2026-12-23",
+   "lastFound": "2026-12-23"
+  },
+  "Waters | Europe | December 31, 2024": {
+   "kind": "figure",
+   "status": "reviewed",
+   "note": "not found: 873,385; HTTP 403",
+   "reviewed": "2026-12-23",
+   "lastFound": "2026-12-23"
+  },
+  "Waters | Europe | December 31, 2025": {
+   "kind": "figure",
+   "status": "reviewed",
+   "note": "not found: 963,376; HTTP 403",
+   "reviewed": "2026-12-23",
+   "lastFound": "2026-12-23"
+  },
+  "Waters | China | December 31, 2024": {
+   "kind": "figure",
+   "status": "reviewed",
+   "note": "not found: 396,599; HTTP 403",
+   "reviewed": "2026-12-23",
+   "lastFound": "2026-12-23"
+  },
+  "Waters | China | December 31, 2025": {
+   "kind": "figure",
+   "status": "reviewed",
+   "note": "not found: 437,468; HTTP 403",
+   "reviewed": "2026-12-23",
+   "lastFound": "2026-12-23"
+  },
+  "Waters | Other Asia | December 31, 2024": {
+   "kind": "figure",
+   "status": "reviewed",
+   "note": "not found: 572,623; HTTP 403",
+   "reviewed": "2026-12-23",
+   "lastFound": "2026-12-23"
+  },
+  "Waters | Other Asia | December 31, 2025": {
+   "kind": "figure",
+   "status": "reviewed",
+   "note": "not found: 602,929; HTTP 403",
+   "reviewed": "2026-12-23",
+   "lastFound": "2026-12-23"
+  },
+  "Agilent | Total | October 31, 2025": {
+   "kind": "figure",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "Agilent | Total | October 31, 2026": {
+   "kind": "figure",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "Agilent | All three operating segments | October 31, 2025": {
+   "kind": "figure",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "Agilent | All three operating segments | October 31, 2026": {
+   "kind": "figure",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "Agilent | Life Sciences and Diagnostics Markets | October 31, 2025": {
+   "kind": "figure",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "Agilent | Life Sciences and Diagnostics Markets | October 31, 2026": {
+   "kind": "figure",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "Agilent | Agilent CrossLab | October 31, 2025": {
+   "kind": "figure",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "Agilent | Agilent CrossLab | October 31, 2026": {
+   "kind": "figure",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "Agilent | Applied Markets | October 31, 2025": {
+   "kind": "figure",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "Agilent | Applied Markets | October 31, 2026": {
+   "kind": "figure",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "Thermo Fisher | Total | December 31, 2024": {
+   "kind": "figure",
+   "status": "reviewed",
+   "note": "HTTP 403",
+   "reviewed": "2026-12-23",
+   "lastFound": "2026-12-23"
+  },
+  "Thermo Fisher | Total | December 31, 2025": {
+   "kind": "figure",
+   "status": "reviewed",
+   "note": "HTTP 403",
+   "reviewed": "2026-12-23",
+   "lastFound": "2026-12-23"
+  },
+  "Thermo Fisher | Analytical Instruments | December 31, 2024": {
+   "kind": "figure",
+   "status": "reviewed",
+   "note": "HTTP 403",
+   "reviewed": "2026-12-23",
+   "lastFound": "2026-12-23"
+  },
+  "Thermo Fisher | Analytical Instruments | December 31, 2025": {
+   "kind": "figure",
+   "status": "reviewed",
+   "note": "HTTP 403",
+   "reviewed": "2026-12-23",
+   "lastFound": "2026-12-23"
+  },
+  "Thermo Fisher | Chromatography and mass spectrometry | December 31, 2024": {
+   "kind": "figure",
+   "status": "reviewed",
+   "note": "HTTP 403",
+   "reviewed": "2026-12-23",
+   "lastFound": "2026-12-23"
+  },
+  "Thermo Fisher | Chromatography and mass spectrometry | December 31, 2025": {
+   "kind": "figure",
+   "status": "reviewed",
+   "note": "HTTP 403",
+   "reviewed": "2026-12-23",
+   "lastFound": "2026-12-23"
+  },
+  "Thermo Fisher | Chemical analysis | December 31, 2024": {
+   "kind": "figure",
+   "status": "reviewed",
+   "note": "HTTP 403",
+   "reviewed": "2026-12-23",
+   "lastFound": "2026-12-23"
+  },
+  "Thermo Fisher | Chemical analysis | December 31, 2025": {
+   "kind": "figure",
+   "status": "reviewed",
+   "note": "HTTP 403",
+   "reviewed": "2026-12-23",
+   "lastFound": "2026-12-23"
+  },
+  "Thermo Fisher | Electron microscopy | December 31, 2024": {
+   "kind": "figure",
+   "status": "reviewed",
+   "note": "HTTP 403",
+   "reviewed": "2026-12-23",
+   "lastFound": "2026-12-23"
+  },
+  "Thermo Fisher | Electron microscopy | December 31, 2025": {
+   "kind": "figure",
+   "status": "reviewed",
+   "note": "HTTP 403",
+   "reviewed": "2026-12-23",
+   "lastFound": "2026-12-23"
+  },
+  "Thermo Fisher | External customers | December 31, 2024": {
+   "kind": "figure",
+   "status": "reviewed",
+   "note": "HTTP 403",
+   "reviewed": "2026-12-23",
+   "lastFound": "2026-12-23"
+  },
+  "Thermo Fisher | External customers | December 31, 2025": {
+   "kind": "figure",
+   "status": "reviewed",
+   "note": "HTTP 403",
+   "reviewed": "2026-12-23",
+   "lastFound": "2026-12-23"
+  },
+  "Thermo Fisher | Sales to other Thermo Fisher segments | December 31, 2024": {
+   "kind": "figure",
+   "status": "reviewed",
+   "note": "HTTP 403",
+   "reviewed": "2026-12-23",
+   "lastFound": "2026-12-23"
+  },
+  "Thermo Fisher | Sales to other Thermo Fisher segments | December 31, 2025": {
+   "kind": "figure",
+   "status": "reviewed",
+   "note": "HTTP 403",
+   "reviewed": "2026-12-23",
+   "lastFound": "2026-12-23"
+  },
+  "EBMUD | 2026-10-13 | Motion 161-26": {
+   "kind": "purchase",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "https://www.ebmud.com/application/files/4417/9159/4002/10132026_regular_staff_reports.pdf": {
+   "kind": "link",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "https://www.ebmud.com/application/files/5717/7205/6726/RFQ_2616_-_ICPMS_with_Autosampler_FINAL.pdf": {
+   "kind": "link",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "EBMUD | 2026-09-08 | Motion 144-26": {
+   "kind": "purchase",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "https://www.ebmud.com/application/files/1717/8857/1216/09082026_regular_staff_reports.pdf": {
+   "kind": "link",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "Contra Costa | 2026-08-25 | File 26-3619": {
+   "kind": "purchase",
+   "status": "unreachable",
+   "note": "HTTP 403"
+  },
+  "OCWD | 2026-02-18 | Resolution 26-2-37": {
+   "kind": "purchase",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "https://www.ocwd.com/wp-content/uploads/WIC_20260211.pdf": {
+   "kind": "link",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "https://www.ocwd.com/wp-content/uploads/BOD_20260318.pdf": {
+   "kind": "link",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "OCWD | 2025-10-15 | Resolution 25-10-184": {
+   "kind": "purchase",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "https://www.ocwd.com/wp-content/uploads/BOD_20251015.pdf": {
+   "kind": "link",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "OCWD | 2025-07-16 | Resolution 25-7-116": {
+   "kind": "purchase",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "https://www.ocwd.com/wp-content/uploads/BOD_20250716.pdf": {
+   "kind": "link",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "OCWD | 2024-10-16 | Resolution 24-10-127": {
+   "kind": "purchase",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "https://www.ocwd.com/wp-content/uploads/BOD_20241016.pdf": {
+   "kind": "link",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "Metropolitan | 2024-04-09 | Item 7-1 (1)": {
+   "kind": "purchase",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "https://www.mwdh2o.com/media/hv3lufvm/wqr22_final_711-screen.pdf": {
+   "kind": "link",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "Metropolitan | 2024-04-09 | Item 7-1 (2)": {
+   "kind": "purchase",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "Metropolitan | 2024-04-09 | Item 7-1 (3)": {
+   "kind": "purchase",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "OCWD | 2023-10-18 | Resolution 23-10-142": {
+   "kind": "purchase",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "https://www.ocwd.com/wp-content/uploads/WIC_20231011.pdf": {
+   "kind": "link",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "OCWD | 2023-08-16 | Resolution 23-8-107": {
+   "kind": "purchase",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "https://www.ocwd.com/wp-content/uploads/BOD_20230816.pdf": {
+   "kind": "link",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "OCWD | 2023-08-16 | Resolution 23-8-108": {
+   "kind": "purchase",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "OCWD | 2022-09-21 | Resolution 22-9-129": {
+   "kind": "purchase",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "https://www.ocwd.com/wp-content/uploads/bod_20220921.pdf": {
+   "kind": "link",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "OCWD | 2022-07-20 | Resolution 22-7-89": {
+   "kind": "purchase",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "https://www.ocwd.com/wp-content/uploads/bod_20220720.pdf": {
+   "kind": "link",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "San Diego | 2022-03-25 | Agreement 87 SS 4280": {
+   "kind": "purchase",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "https://www.sandiego.gov/sites/default/files/87_ss_4280_shimadzu_scientific_instruments.pdf": {
+   "kind": "link",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "OCWD | 2021-11-17 | Resolution 21-11-167": {
+   "kind": "purchase",
+   "status": "unreachable",
+   "note": "HTTP 404"
+  },
+  "https://www.ocwd.com/wp-content/uploads/wic_20211110.pdf": {
+   "kind": "link",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "EBMUD | 2021-03-09 | Motion 038-21": {
+   "kind": "purchase",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "https://www.ebmud.com/application/files/7416/1499/6767/030921_Regular_Mtg_Staff_Reports.pdf": {
+   "kind": "link",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "San Diego | 2018-03-21 | PO 4500098564": {
+   "kind": "purchase",
+   "status": "unreachable",
+   "note": "HTTP 404"
+  },
+  "San Diego | 2016-05-25 | PO 4500077764": {
+   "kind": "purchase",
+   "status": "unreachable",
+   "note": "HTTP 404"
+  },
+  "San Diego | 2014-10-07 | PO 4500058489": {
+   "kind": "purchase",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "San Diego | 2014-01-10 | PO 4500049462": {
+   "kind": "purchase",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "San Diego | 2013-07-05 | PO 4500042158": {
+   "kind": "purchase",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  }
+ }
+}

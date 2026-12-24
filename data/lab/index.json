@@ -1,7 +1,7 @@
 {
- "schema": 2,
+ "schema": 3,
  "companiesVersion": "4",
- "generatedAt": "2026-12-24T06:04:12Z",
+ "generatedAt": "2026-12-24T06:40:11Z",
  "default": "2025-26",
  "source": {
   "name": "Open FI$Cal monthly vendor transaction files",
@@ -856,6 +856,7 @@
   "matched": 64724,
   "skipped": 0,
   "repeatedRows": 1353,
+  "repeatedAcrossFiles": 0,
   "repeatedCents": 408907358
  },
  "sourceFiles": {

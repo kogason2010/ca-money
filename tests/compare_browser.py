@@ -24,7 +24,7 @@ with sync_playwright() as p:
     toc = page.locator('[data-line="TOC"] td').first
     assert toc.locator("summary").inner_text() == f"In California: {listed + 1}"      # plus San Diego's 2014 order
     assert "None in the pages checked" in page.locator('[data-line="TOC"] td').nth(1).inner_text()
-    assert "Offered. No model named" in page.locator('[data-line="AA"] td').first.inner_text()
+    assert "Offered. No model named" in page.locator('[data-line="RAMAN"] td').first.inner_text()
 
     page.click('[data-show="both"]')
     both = page.locator("#lines tbody").count()
@@ -48,7 +48,7 @@ with sync_playwright() as p:
         assert page.locator("#lines tbody").count() and "undefined" not in text, (a, b)
     page.goto(base + "compare.html#a=Thermo+Fisher+Scientific&b=Bruker")
     page.wait_for_function("document.querySelector('#b').value === 'Bruker'")
-    assert "Current models not checked" in page.locator('[data-line="FTIR"] td').first.inner_text()
+    assert "Current models not checked" in page.locator('[data-line="XRF"] td').first.inner_text()
     assert "weren't checked" in page.locator("#overlap").inner_text()
     page.click("#swap")
     assert page.input_value("#a") == "Bruker"

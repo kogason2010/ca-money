@@ -164,7 +164,7 @@
  ],
  "companies": {
   "Shimadzu": {
-   "scope": "Shimadzu's 2026 overview names every technology. Its product pages checked here name only some of the models.",
+   "scope": "Shimadzu's 2026 overview names every technology. The models come from its product pages, which name examples rather than the full range.",
    "sources": [
     {
      "label": "Analytical Intelligence products",
@@ -177,6 +177,18 @@
     {
      "label": "Company overview, 2026",
      "url": "https://www.ssi.shimadzu.com/sites/ssi.shimadzu.com/files/pim/pim_document_file/ssi/brochures/21589/2026_CompanyOverview.pdf"
+    },
+    {
+     "label": "Related products, microorganisms",
+     "url": "https://shimadzu.com/an/industries/life-science/microorganisms/related-information.html"
+    },
+    {
+     "label": "Related products, carbon neutrality",
+     "url": "https://shimadzu.com/an/industries/carbon-neutrality/related-information.html"
+    },
+    {
+     "label": "UV-i Selection",
+     "url": "https://www.ssi.shimadzu.com/products/uv-vis/uv-vis-nir-spectroscopy/uv-i-selection/index.html"
     }
    ],
    "lines": {
@@ -202,7 +214,12 @@
       1
      ]
     ],
-    "SFC": [],
+    "SFC": [
+     [
+      "Nexera UC",
+      5
+     ]
+    ],
     "IC": [
      [
       "Nexera IC",
@@ -235,6 +252,10 @@
      [
       "Brevis GC-2050",
       1
+     ],
+     [
+      "GC-2010 Pro",
+      5
      ]
     ],
     "GC-MS": [
@@ -245,10 +266,28 @@
      [
       "GCMS-TQ RX Series",
       1
+     ],
+     [
+      "GCMS-QP2020 NX",
+      5
      ]
     ],
-    "MALDI": [],
-    "ICP-OES": [],
+    "MALDI": [
+     [
+      "MALDI-8030",
+      4
+     ],
+     [
+      "MALDImini-1",
+      5
+     ]
+    ],
+    "ICP-OES": [
+     [
+      "ICPE-9800 Series",
+      4
+     ]
+    ],
     "ICP-MS": [
      [
       "ICPMS-2040 Series",
@@ -259,8 +298,22 @@
       1
      ]
     ],
-    "AA": [],
-    "XRF": [],
+    "AA": [
+     [
+      "AA-7800",
+      4
+     ]
+    ],
+    "XRF": [
+     [
+      "EDX-7200",
+      4
+     ],
+     [
+      "EDX-8100",
+      5
+     ]
+    ],
     "TOC": [
      [
       "TOC-L Series",
@@ -271,7 +324,28 @@
       1
      ]
     ],
-    "UV": [],
+    "UV": [
+     [
+      "UV-1900i Plus",
+      6
+     ],
+     [
+      "UV-2600i Plus",
+      6
+     ],
+     [
+      "UV-2700i Plus",
+      6
+     ],
+     [
+      "UV-3600i Plus",
+      6
+     ],
+     [
+      "SolidSpec-3700i",
+      6
+     ]
+    ],
     "FTIR": [
      [
       "IRXross",
@@ -284,6 +358,10 @@
      [
       "AIMsight",
       1
+     ],
+     [
+      "IRTracer-100",
+      5
      ]
     ],
     "FL": [
@@ -302,7 +380,7 @@
    }
   },
   "Agilent Technologies": {
-   "scope": "From Agilent's 2025–26 instrument catalog for Japan. The U.S. range can differ.",
+   "scope": "Many models are named on Agilent's English-language pages. The rest come only from its 2025–26 catalog for Japan, so the U.S. range can differ.",
    "sources": [
     {
      "label": "Instrument catalog 2025–26 (Japan)",
@@ -311,6 +389,38 @@
     {
      "label": "Agilent home page",
      "url": "https://www.agilent.com/"
+    },
+    {
+     "label": "Triple quadrupole LC/MS comparison",
+     "url": "https://www.agilent.com/cs/library/datasheets/public/ds-product-comparison-lc-tq-5994-8481en-agilent.pdf"
+    },
+    {
+     "label": "New LC/MS systems",
+     "url": "https://agilent.com/en/product/liquid-chromatography-mass-spectrometry-lc-ms/intelligence-that-inspires"
+    },
+    {
+     "label": "GC systems",
+     "url": "https://www.agilent.com/en-us/products/gas-chromatography/gc-systems"
+    },
+    {
+     "label": "Gas chromatography questions",
+     "url": "https://agilent.com/en/support/gas-chromatography/gas-chromatography-faqs"
+    },
+    {
+     "label": "8850 GC brochure",
+     "url": "https://www.agilent.com/cs/library/brochures/br-8850-gc-5994-7404en-agilent.pdf"
+    },
+    {
+     "label": "GC/MS solutions",
+     "url": "https://agilent.com/en/product/gas-chromatography-mass-spectrometry-gc-ms/gc-mc-solutions"
+    },
+    {
+     "label": "55B AA",
+     "url": "https://www.agilent.com/en/p/spectroscopy/atomic/aas/spectrophotometers/55b-aa"
+    },
+    {
+     "label": "240FS AA",
+     "url": "https://www.agilent.com/en/p/spectroscopy/atomic/aas/spectrophotometers/240fs-aa"
     }
    ],
    "lines": {
@@ -349,19 +459,19 @@
      ],
      [
       "Ultivo",
-      1
+      3
      ],
      [
       "6475",
-      1
+      3
      ],
      [
       "6495",
-      1
+      3
      ],
      [
       "Revident",
-      1
+      4
      ],
      [
       "6530",
@@ -383,23 +493,23 @@
     "GC": [
      [
       "8890 GC",
-      1
+      5
      ],
      [
       "8860 GC",
-      1
+      5
      ],
      [
       "8850 GC",
-      1
+      5
      ],
      [
       "Intuvo 9000 GC",
-      1
+      6
      ],
      [
-      "990 GC",
-      1
+      "990 Micro GC",
+      6
      ]
     ],
     "GC-MS": [
@@ -409,15 +519,15 @@
      ],
      [
       "5977C GC/MSD",
-      1
+      8
      ],
      [
-      "7000E GC/TQ",
-      1
+      "7000E triple quadrupole GC/MS",
+      7
      ],
      [
-      "7010D GC/TQ",
-      1
+      "7010D triple quadrupole GC/MS",
+      7
      ],
      [
       "7250 GC/Q-TOF",
@@ -454,16 +564,16 @@
     ],
     "AA": [
      [
-      "AA55B",
-      1
+      "55B AA",
+      9
      ],
      [
-      "AA240FS",
-      1
+      "240FS AA",
+      10
      ],
      [
-      "AA280FS",
-      1
+      "280FS AA",
+      10
      ],
      [
       "AA240Z",
@@ -543,12 +653,18 @@
    }
   },
   "Thermo Fisher Scientific": {
-   "scope": "Chromatography and mass spectrometry pages only, with examples of each line. Thermo Fisher's spectroscopy and elemental lines weren't checked.",
+   "scope": "Examples of each line, not the full range. Thermo Fisher's X-ray, Raman, NMR and CHNS lines weren't checked.",
    "checked": [
     "LC",
     "IC",
     "LC-MS",
-    "GC"
+    "GC",
+    "GC-MS",
+    "ICP-OES",
+    "ICP-MS",
+    "AA",
+    "UV",
+    "FTIR"
    ],
    "sources": [
     {
@@ -574,6 +690,30 @@
     {
      "label": "Translational research products",
      "url": "https://www.thermofisher.cn/cn/en/home/industrial/mass-spectrometry/proteomics-mass-spectrometry/proteomics-mass-spectrometry-workflows/translational-proteomics/products.html"
+    },
+    {
+     "label": "GC-MS mass spectrometers",
+     "url": "https://thermofisher.com/search/browse/category/us/en/90207127"
+    },
+    {
+     "label": "ICP-MS mass spectrometers",
+     "url": "https://thermofisher.com/search/browse/category/us/en/90207131"
+    },
+    {
+     "label": "ICP-MS systems",
+     "url": "https://thermofisher.com/TQ-ICP-MS"
+    },
+    {
+     "label": "Trace elemental analysis",
+     "url": "https://www.thermofisher.com/tea"
+    },
+    {
+     "label": "FTIR spectrometer guide",
+     "url": "https://www.thermofisher.com/ftirguide"
+    },
+    {
+     "label": "Teaching spectroscopy techniques",
+     "url": "https://assets.thermofisher.com/TFS-Assets/MSD/brochures/BR53135-teaching-spectroscopy-techniques.pdf"
     }
    ],
    "lines": {
@@ -624,6 +764,78 @@
       "TRACE 1610 GC Analyzers",
       2
      ]
+    ],
+    "GC-MS": [
+     [
+      "ISQ 7610",
+      7
+     ],
+     [
+      "TSQ 9610",
+      7
+     ],
+     [
+      "Orbitrap Exploris GC 240",
+      7
+     ]
+    ],
+    "ICP-MS": [
+     [
+      "iCAP MSX",
+      9
+     ],
+     [
+      "iCAP MTX",
+      9
+     ],
+     [
+      "iCAP TQe",
+      8
+     ],
+     [
+      "iCAP RQplus",
+      8
+     ]
+    ],
+    "ICP-OES": [
+     [
+      "iCAP PRO Series",
+      10
+     ]
+    ],
+    "AA": [
+     [
+      "iCE 3000",
+      10
+     ]
+    ],
+    "FTIR": [
+     [
+      "Nicolet Summit X",
+      11
+     ],
+     [
+      "Nicolet Apex",
+      11
+     ],
+     [
+      "Nicolet iS50",
+      11
+     ],
+     [
+      "Nicolet RaptIR+",
+      11
+     ]
+    ],
+    "UV": [
+     [
+      "GENESYS 50",
+      12
+     ],
+     [
+      "NanoDrop One",
+      12
+     ]
     ]
    }
   },
@@ -631,7 +843,8 @@
    "scope": "Chromatography and mass spectrometry system pages. The names shown are examples, not the full range.",
    "checked": [
     "LC",
-    "LC-MS"
+    "LC-MS",
+    "SFC"
    ],
    "sources": [
     {
@@ -645,6 +858,10 @@
     {
      "label": "Xevo TQ comparison",
      "url": "https://waters.com/nextgen/pr/en/products/mass-spectrometry/mass-spectrometry-systems/xevo-tq-xs.html"
+    },
+    {
+     "label": "ACQUITY UPC2",
+     "url": "https://www.waters.com/nextgen/us/en/products/chromatography/chromatography-systems/acquity-upc2-system.html"
     }
    ],
    "lines": {
@@ -711,11 +928,17 @@
       "Xevo TQ-S cronos",
       3
      ]
+    ],
+    "SFC": [
+     [
+      "ACQUITY UPC2",
+      4
+     ]
     ]
    }
   },
   "PerkinElmer": {
-   "scope": "Mostly from a trade directory's list of PerkinElmer products, because the company's own list wasn't readable.",
+   "scope": "Most models are named on PerkinElmer's own pages. The rest come from DirectIndustry, a trade directory.",
    "sources": [
     {
      "label": "DirectIndustry product list",
@@ -724,13 +947,29 @@
     {
      "label": "PerkinElmer newsroom",
      "url": "https://www.perkinelmer.com/fr-ca/corporate-and-newsroom"
+    },
+    {
+     "label": "PerkinElmer consumables guides",
+     "url": "https://www.perkinelmer.com/ie/consumables-and-accessories-reference-guides"
+    },
+    {
+     "label": "PerkinElmer reference guides",
+     "url": "https://www.perkinelmer.com/pl/consumables-and-accessories-reference-guides"
+    },
+    {
+     "label": "PerkinElmer water products",
+     "url": "https://perkinelmer.com/category/water"
+    },
+    {
+     "label": "NexION 2200",
+     "url": "https://perkinelmer.com/product/nexion-2200-icp-ms-N8170012"
     }
    ],
    "lines": {
     "LC": [
      [
       "LC 300",
-      1
+      3
      ],
      [
       "NexSAR",
@@ -744,13 +983,13 @@
     "LC-MS": [
      [
       "QSight 500",
-      2
+      3
      ]
     ],
     "GC": [
      [
       "GC 2400",
-      1
+      3
      ],
      [
       "Clarus 590",
@@ -762,27 +1001,31 @@
      ],
      [
       "Clarus Nova",
-      2
+      3
      ]
     ],
     "GC-MS": [
      [
       "Clarus SQ 8",
       1
+     ],
+     [
+      "Clarus Nova",
+      3
      ]
     ],
     "ICP-OES": [
      [
       "Avio 220",
-      1
+      4
      ],
      [
-      "Avio 550",
-      1
+      "Avio 550 Max",
+      5
      ],
      [
       "Avio 560 Max",
-      1
+      4
      ],
      [
       "Avio 3000",
@@ -796,21 +1039,21 @@
      ],
      [
       "NexION 2200",
-      1
+      6
      ],
      [
       "NexION 5000",
-      1
+      4
      ]
     ],
     "AA": [
      [
       "PinAAcle 500",
-      1
+      4
      ],
      [
       "PinAAcle 900",
-      1
+      4
      ]
     ],
     "UV": [
@@ -822,7 +1065,7 @@
     "FTIR": [
      [
       "Spectrum Two",
-      1
+      5
      ],
      [
       "Spotlight 200i",
@@ -831,6 +1074,10 @@
      [
       "Spotlight 400",
       1
+     ],
+     [
+      "Spectrum 3",
+      5
      ]
     ],
     "FL": [
@@ -840,7 +1087,7 @@
      ],
      [
       "FL 8500",
-      1
+      5
      ]
     ]
    }
@@ -935,9 +1182,146 @@
    }
   },
   "Bruker": {
-   "scope": "Bruker's product pages block automated reading, so only the models found in California records are shown.",
-   "sources": [],
-   "lines": {}
+   "scope": "Examples from Bruker's product pages, store and catalogs, not the full range. Lines not listed here weren't checked.",
+   "checked": [
+    "LC-MS",
+    "MALDI",
+    "XRF",
+    "XRD",
+    "FTIR",
+    "RAMAN",
+    "NMR"
+   ],
+   "sources": [
+    {
+     "label": "Bruker Optics",
+     "url": "https://bruker.com/optics"
+    },
+    {
+     "label": "Diffractometers, Bruker Store",
+     "url": "https://store.bruker.com/instruments/diffractometers-and-x-ray-microscopes"
+    },
+    {
+     "label": "S2 PUMA",
+     "url": "https://www.bruker.com/s2puma"
+    },
+    {
+     "label": "S6 JAGUAR",
+     "url": "https://www.bruker.com/en/products-and-solutions/elemental-analyzers/xrf-spectrometers/s6-jaguar.html"
+    },
+    {
+     "label": "S8 TIGER",
+     "url": "https://www.bruker.com/s8tiger"
+    },
+    {
+     "label": "timsTOF Ultra 2",
+     "url": "https://bruker.com/fr/products-and-solutions/mass-spectrometry/timstof/timstof-ultra.html"
+    },
+    {
+     "label": "neofleX catalog on MedicalExpo",
+     "url": "https://pdf.medicalexpo.com/pdf/bruker-daltonics-inc/neoflex/75820-293734.html"
+    },
+    {
+     "label": "NMR announcement, 2026",
+     "url": "https://ir.bruker.com/press-releases/press-release-details/2026/Bruker-Unveils-New-NMR-Products-and-Workflow-Solutions-at-ENC-2026/default.aspx"
+    }
+   ],
+   "lines": {
+    "LC-MS": [
+     [
+      "timsTOF Ultra 2",
+      6
+     ]
+    ],
+    "MALDI": [
+     [
+      "neofleX",
+      7
+     ],
+     [
+      "timsTOF fleX",
+      7
+     ]
+    ],
+    "XRF": [
+     [
+      "S2 PUMA",
+      3
+     ],
+     [
+      "S6 JAGUAR",
+      4
+     ],
+     [
+      "S8 TIGER",
+      5
+     ]
+    ],
+    "XRD": [
+     [
+      "D2 PHASER",
+      2
+     ],
+     [
+      "D6 PHASER",
+      2
+     ],
+     [
+      "D8 ADVANCE",
+      2
+     ],
+     [
+      "D8 DISCOVER",
+      2
+     ],
+     [
+      "D8 ENDEAVOR",
+      2
+     ],
+     [
+      "D8 QUEST",
+      2
+     ],
+     [
+      "D8 VENTURE",
+      2
+     ]
+    ],
+    "FTIR": [
+     [
+      "ALPHA II",
+      1
+     ],
+     [
+      "INVENIO",
+      1
+     ],
+     [
+      "VERTEX",
+      1
+     ]
+    ],
+    "RAMAN": [
+     [
+      "BRAVO",
+      1
+     ],
+     [
+      "HyperFlux",
+      1
+     ],
+     [
+      "MultiRAM",
+      1
+     ]
+    ],
+    "NMR": [
+     [
+      "Fourier 80 Duo",
+      8
+     ]
+    ]
+   }
   }
  }
 }

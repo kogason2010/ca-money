@@ -1,0 +1,14 @@
+#show { margin: 0 0 1rem; }
+#show button[aria-pressed="true"] { background: var(--ink); color: var(--page); }
+#lines { width: 100%; border-collapse: collapse; table-layout: fixed; margin-top: 1.25rem; }
+#lines thead th { position: sticky; top: 0; z-index: 1; background: var(--page); text-align: left; padding: .7rem .75rem .7rem 0; font-size: 1.05rem; border-bottom: 3px solid var(--s1); overflow-wrap: anywhere; }
+#lines thead th + th { border-color: var(--s2); }
+#lines tbody th { text-align: left; padding: 1.4rem 0 .35rem; font-size: 1rem; }
+#lines td { vertical-align: top; padding: 0 1rem 1.1rem 0; overflow-wrap: anywhere; border-bottom: 1px solid var(--hair); }
+#lines ul { list-style: none; margin: 0; padding: 0; }
+#lines td > ul > li { line-height: 1.6; }
+#lines .none { color: var(--muted); margin: 0; }
+#lines details { margin: .5rem 0 0; font-size: .9rem; }
+#lines details li { padding: .35rem 0; }
+#lines small { display: block; color: var(--ink-2); }
+#sources li { margin-bottom: .3rem; overflow-wrap: anywhere; }

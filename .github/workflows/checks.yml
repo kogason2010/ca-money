@@ -48,7 +48,9 @@ jobs:
         run: python tests/instrument_orders_browser.py http://127.0.0.1:8000/
 
       - name: Check the company profiles
-        run: python tests/company_browser.py http://127.0.0.1:8000/
+        run: |
+          python tests/company_browser.py http://127.0.0.1:8000/
+          python tests/compare_browser.py http://127.0.0.1:8000/
 
       - name: Page checks on synthetic data
         run: python tests/features.py http://127.0.0.1:8001/

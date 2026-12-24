@@ -213,6 +213,7 @@ function renderDetail() {
     : `Every payee name counted as ${state.c} in ${dash(doc.fiscalYear)}, and the accounts the payments were charged to.`;
   const host = $("#lab-detail-tables");
   host.replaceChildren(
+    el("p", {}, el("a", { id: "lab-profile-link", href: "company.html#" + new URLSearchParams({ c: state.c }), text: `See campus instruments, local purchases and every year for ${state.c} →` })),
     el("h3", { text: "Vendor names" }),
     el("div", { class: "table-wrap" }, el("table", { class: "data" },
       el("thead", {}, el("tr", {}, el("th", { text: "Name on the payee record" }), el("th", { class: "num", text: "Amount" }))),

@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Lab company profiles · CA Money</title>
+  <meta name="description" content="Everything the site has on one analytical instrument or laboratory company in California: state payments, campus instruments, local purchases and past state orders, alone or side by side.">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/company.css">
+  <script defer src="vendor/d3.min.js"></script>
+</head>
+<body>
+<main>
+  <nav aria-label="Analytical chemistry">
+    <a href="./#view=lab">← State payments</a>
+    <a href="chemistry-market.html">Company revenue and campus labs</a>
+    <a href="local-procurement.html">Local purchases</a>
+    <a href="instrument-orders.html">Historical state orders</a>
+  </nav>
+  <header>
+    <h1>Lab company profiles</h1>
+    <p>See what California's public records show about one company, or compare two.</p>
+  </header>
+  <form id="pick" aria-label="Choose companies">
+    <label class="field">Company<select id="company"></select></label>
+    <label class="field">Compare with<select id="versus"><option value="">No comparison</option></select></label>
+    <button type="button" class="ghost" id="swap">Swap</button>
+    <button type="button" class="ghost" id="csv">Download (CSV)</button>
+  </form>
+  <p id="status" role="status">Loading company records…</p>
+  <div id="profile" hidden>
+    <div id="summary"></div>
+    <section aria-labelledby="pay-title">
+      <h2 id="pay-title">State payments</h2>
+      <p id="pay-text"></p>
+      <div id="trend"></div>
+      <div id="trend-table"></div>
+      <div class="head">
+        <h3 id="buyers-title">Who paid</h3>
+        <label class="field">Period<select id="period"></select></label>
+      </div>
+      <p id="overlap"></p>
+      <div id="buyers"></div>
+      <h3>How departments booked it</h3>
+      <div id="types"></div>
+      <p class="small-note" id="pay-notes"></p>
+    </section>
+    <section aria-labelledby="campus-title">
+      <h2 id="campus-title">Instruments listed by campuses</h2>
+      <p id="campus-text"></p>
+      <div id="campus"></div>
+      <div id="campus-list"></div>
+    </section>
+    <section aria-labelledby="local-title">
+      <h2 id="local-title">Local agency purchases</h2>
+      <p id="local-text"></p>
+      <div id="local"></div>
+    </section>
+    <section aria-labelledby="orders-title">
+      <h2 id="orders-title">State purchase orders, 2012–15</h2>
+      <p id="orders-text"></p>
+      <div id="orders"></div>
+    </section>
+    <section aria-labelledby="revenue-title" id="revenue-section">
+      <h2 id="revenue-title">Worldwide revenue</h2>
+      <div id="revenue"></div>
+    </section>
+    <section aria-labelledby="limits-title">
+      <h2 id="limits-title">What this can't show</h2>
+      <p>These sources overlap and cover different years, so their amounts and counts can't be added together. The campus and local records are samples. A company with no listing there may still have instruments in California labs. State payments don't say which instrument was bought, and purchases through a distributor appear under the distributor. None of this measures market share.</p>
+    </section>
+  </div>
+</main>
+<script type="module" src="js/company.js"></script>
+</body>
+</html>

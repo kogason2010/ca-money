@@ -1,0 +1,17 @@
+{
+ "note": "Joins the company names used by the state payments (scripts/lab_companies.py) with the names used in the research files. 'older' brands stay separate in every count and are only mentioned on the successor's profile. 'unlisted' makers appear in the research files but aren't among the counted payees.",
+ "names": {
+  "Agilent": "Agilent Technologies",
+  "Thermo Fisher": "Thermo Fisher Scientific",
+  "Hitachi": "Hitachi High-Tech"
+ },
+ "older": {
+  "HP": "Agilent Technologies",
+  "Varian": "Agilent Technologies",
+  "Finnigan": "Thermo Fisher Scientific",
+  "Micromass": "Waters",
+  "Applied Biosystems": "SCIEX",
+  "Eksigent": "SCIEX"
+ },
+ "unlisted": ["Beckman Coulter", "Bio-Rad", "Edinburgh Instruments", "Evosep", "GE", "Olympus", "SPECTRO"]
+}

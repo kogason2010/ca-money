@@ -174,6 +174,9 @@ add("Spectrum Chemical", "distributors", [r"^SPECTRUM CHEMICAL"])
 add("Government Scientific Source", "distributors", [r"^GOVERNMENT SCIENTIFIC SOURCE"])
 add("USA Scientific", "distributors", [r"^USA SCIENTIFIC"])
 add("Mandel Scientific", "distributors", [r"^MANDEL SCI"])
+add("Laboratory Equipment Company", "distributors", [r"^LABORATORY EQUIPMENT CO(MPANY)?$"],
+    "General lab equipment, such as cold storage, safety cabinets and sterilizers")
+add("CP Lab Safety", "distributors", [r"^(CA|CALIFORNIA) PACIFIC LAB(ORATORY)?\b"], "California Pacific Laboratory. Lab safety products and general supplies")
 
 # --- contract labs
 add("Eurofins", "labs", [r"^EUROFINS"])

@@ -310,6 +310,8 @@ class LabTests(unittest.TestCase):
             "CLINICAL LAB OF SAN BERNARDINO": "Clinical Laboratory of San Bernardino",
             "FORENSIC ANALYTICAL CRIME LAB": "Forensic Analytical laboratories",
             "TESTAMERICA LABORATORIES INC": "TestAmerica",
+            "LABORATORY EQUIPMENT CO": "Laboratory Equipment Company",
+            "CA PACIFIC LAB INC": "CP Lab Safety",
         }
         for name, company in cases.items():
             self.assertEqual(m(name), company, name)
@@ -325,7 +327,7 @@ class LabTests(unittest.TestCase):
                      "SHIMADZU MEDICAL SYSTEM USA", "ABBOTT RAPID DX N AMER LLC", "BIO-RAD LABORATORIES INC",
                      # look alike, but aren't
                      "METTLER COUNTY WATER DISTRICT", "SGS CONSTRUCTION INC", "ILLUMINATION INSTITUTE", "ECOTECH PEST MANAGEMENT INC",
-                     "LACHATTE RYANS", "AMERICAN ECOTECHNOLOGY", "IN-SITU CONCRETE", "BUCHIGNANI FARMS", "JASCO PLUMBING", "UCTION SERVICES",
+                     "LACHATTE RYANS", "AMERICAN ECOTECHNOLOGY", "IN-SITU CONCRETE", "BUCHIGNANI FARMS", "CA PACIFIC LABOR GROUP", "JASCO PLUMBING", "UCTION SERVICES",
                      "FULL SPECTRUM OPERATIONS", "BASIC LABORATORIES OF ART", "CA LABOR FEDERATION", "MIRION TECHNOLOGIES GDS INC",
                      "TELEDYNE FLIR COMMERCIAL SYS", "TWINING INC", "FORENSIC ANALYTICAL CONSULTING"]:
             self.assertIsNone(m(name), name)

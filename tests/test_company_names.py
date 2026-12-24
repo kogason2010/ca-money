@@ -1,0 +1,36 @@
+"""The company profile page joins four sources by name, so every name must be accounted for."""
+import json
+import sys
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "scripts"))
+import lab_companies as lc  # noqa: E402
+
+
+def load(name):
+    return json.loads((ROOT / "data" / "lab" / f"{name}.json").read_text(encoding="utf-8"))
+
+
+class CompanyNameTests(unittest.TestCase):
+    def test_every_name_in_the_research_files_is_joined_once(self):
+        names = load("company-names")
+        market = load("market-research")
+        used = {c["name"] for c in market["companies"]} | {r["vendor"] for r in load("local-procurement")["records"]}
+        used |= set(load("instrument-orders")["vendors"])
+        for site in market["facilities"]:
+            for vendor, *_ in site["models"]:
+                for v in (vendor.values() if isinstance(vendor, dict) else [vendor]):
+                    used |= set(v if isinstance(v, list) else [v])
+        for name in used:
+            homes = [name in lc.COMPANIES, name in names["names"], name in names["older"], name in names["unlisted"]]
+            self.assertEqual(sum(homes), 1, name)
+        for group in ("names", "older"):
+            self.assertLessEqual(set(names[group].values()), set(lc.COMPANIES))
+            self.assertLessEqual(set(names[group]), used, "a joined name is no longer used")
+        self.assertLessEqual(set(names["unlisted"]), used)
+
+
+if __name__ == "__main__":
+    unittest.main()

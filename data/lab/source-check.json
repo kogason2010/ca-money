@@ -3,11 +3,11 @@
  "checkedAt": "2026-12-24",
  "counts": {
   "listing": {
-   "found": 195,
+   "found": 179,
    "page": 0,
    "reviewed": 38,
    "missing": 0,
-   "unreachable": 4
+   "unreachable": 20
   },
   "figure": {
    "found": 32,
@@ -22,6 +22,13 @@
    "reviewed": 0,
    "missing": 0,
    "unreachable": 4
+  },
+  "product": {
+   "found": 52,
+   "page": 0,
+   "reviewed": 88,
+   "missing": 0,
+   "unreachable": 0
   },
   "link": {
    "found": 16,
@@ -502,82 +509,98 @@
   },
   "UC San Francisco | Drug Research Unit | LC-MS | ACQUITY I-Class UPLC with Triple Quad 6500+": {
    "kind": "listing",
-   "status": "found",
+   "status": "unreachable",
+   "note": "HTTP 403",
    "lastFound": "2026-12-24"
   },
   "UC San Francisco | Drug Research Unit | LC-MS | LC-20ADXR UFLC with API 5000": {
    "kind": "listing",
-   "status": "found",
+   "status": "unreachable",
+   "note": "HTTP 403",
    "lastFound": "2026-12-24"
   },
   "UC San Francisco | Drug Research Unit | LC | ACQUITY Classic UPLC with PDA": {
    "kind": "listing",
-   "status": "found",
+   "status": "unreachable",
+   "note": "HTTP 403",
    "lastFound": "2026-12-24"
   },
   "UC San Francisco | Drug Research Unit | LC | ACQUITY I-Class UPLC with PDA": {
    "kind": "listing",
-   "status": "found",
+   "status": "unreachable",
+   "note": "HTTP 403",
    "lastFound": "2026-12-24"
   },
   "UC San Francisco | Drug Research Unit | LC | 1525 with 2707 autosampler and 2487 UV detector": {
    "kind": "listing",
-   "status": "found",
+   "status": "unreachable",
+   "note": "HTTP 403",
    "lastFound": "2026-12-24"
   },
   "UC San Francisco | Gerona Lab | LC-MS | 1260 Infinity with 6550 iFunnel QTOF": {
    "kind": "listing",
-   "status": "found",
+   "status": "unreachable",
+   "note": "HTTP 403",
    "lastFound": "2026-12-24"
   },
   "UC San Francisco | Gerona Lab | LC-MS | 1260 Infinity with Triple Quad 5500": {
    "kind": "listing",
-   "status": "found",
+   "status": "unreachable",
+   "note": "HTTP 403",
    "lastFound": "2026-12-24"
   },
   "UC San Francisco | Hair Analytical Lab | LC-MS | 1290 Infinity II UHPLC with 6495A triple quadrupole": {
    "kind": "listing",
-   "status": "found",
+   "status": "unreachable",
+   "note": "HTTP 403",
    "lastFound": "2026-12-24"
   },
   "UC San Francisco | Hair Analytical Lab | LC-MS | 1290 Infinity II UHPLC with 6495D triple quadrupole": {
    "kind": "listing",
-   "status": "found",
+   "status": "unreachable",
+   "note": "HTTP 403",
    "lastFound": "2026-12-24"
   },
   "UC San Francisco | Hair Analytical Lab | LC-MS | ExionLC UHPLC with 7500+ (LC listed as ExcionLC)": {
    "kind": "listing",
-   "status": "found",
+   "status": "unreachable",
+   "note": "HTTP 403",
    "lastFound": "2026-12-24"
   },
   "UC San Francisco | Hair Analytical Lab | LC-MS | Shimadzu 10 Series pumps and Waters 717 Plus autosampler with Quattro Ultima": {
    "kind": "listing",
-   "status": "found",
+   "status": "unreachable",
+   "note": "HTTP 403",
    "lastFound": "2026-12-24"
   },
   "UC San Francisco | Hair Analytical Lab | LC | Prominence HPLC with UV and fluorescence detection": {
    "kind": "listing",
-   "status": "found",
+   "status": "unreachable",
+   "note": "HTTP 403",
    "lastFound": "2026-12-24"
   },
   "UC San Francisco | Sandler-Moore Mass Spectrometry Core | MS | TripleTOF 5600": {
    "kind": "listing",
-   "status": "found",
+   "status": "unreachable",
+   "note": "HTTP 403",
    "lastFound": "2026-12-24"
   },
   "UC San Francisco | Sandler-Moore Mass Spectrometry Core | MS | TripleTOF 6600": {
    "kind": "listing",
-   "status": "found",
+   "status": "unreachable",
+   "note": "HTTP 403",
    "lastFound": "2026-12-24"
   },
   "UC San Francisco | Sandler-Moore Mass Spectrometry Core | LC | nanoLC Ultra 2Dplus": {
    "kind": "listing",
-   "status": "found",
+   "status": "unreachable",
+   "note": "HTTP 403",
    "lastFound": "2026-12-24"
   },
   "UC San Francisco | Sandler-Moore Mass Spectrometry Core | LC | 1260 Infinity quaternary LC with UV and fraction collector": {
    "kind": "listing",
-   "status": "found",
+   "status": "unreachable",
+   "note": "HTTP 403",
    "lastFound": "2026-12-24"
   },
   "University of San Francisco | Chemistry | NMR | Ascend 500 MHz with AVANCE NEO": {
@@ -1967,6 +1990,882 @@
   },
   "San Diego | 2013-07-05 | PO 4500042158": {
    "kind": "purchase",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "Shimadzu | LC | Nexera series": {
+   "kind": "product",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "Shimadzu | LC | Nexera X4": {
+   "kind": "product",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "Shimadzu | LC | Nexera XS inert": {
+   "kind": "product",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "Shimadzu | LC | Nexera lite inert": {
+   "kind": "product",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "Shimadzu | LC | i-Series": {
+   "kind": "product",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "Shimadzu | IC | Nexera IC": {
+   "kind": "product",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "Shimadzu | LC-MS | LCMS-2050": {
+   "kind": "product",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "Shimadzu | LC-MS | LCMS-8065XE": {
+   "kind": "product",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "Shimadzu | LC-MS | LCMS-TQ RX Series": {
+   "kind": "product",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "Shimadzu | GC | Nexis GC-2030": {
+   "kind": "product",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "Shimadzu | GC | Nexis SCD-2030": {
+   "kind": "product",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "Shimadzu | GC | Brevis GC-2050": {
+   "kind": "product",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "Shimadzu | GC-MS | GCMS-QP2050": {
+   "kind": "product",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "Shimadzu | GC-MS | GCMS-TQ RX Series": {
+   "kind": "product",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "Shimadzu | ICP-MS | ICPMS-2040 Series": {
+   "kind": "product",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "Shimadzu | ICP-MS | ICPMS-2050 Series": {
+   "kind": "product",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "Shimadzu | TOC | TOC-L Series": {
+   "kind": "product",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "Shimadzu | TOC | TOC-1000e S": {
+   "kind": "product",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "Shimadzu | FTIR | IRXross": {
+   "kind": "product",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "Shimadzu | FTIR | IRSpirit-X Series": {
+   "kind": "product",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "Shimadzu | FTIR | AIMsight": {
+   "kind": "product",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "Shimadzu | FL | RF-6000": {
+   "kind": "product",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "Shimadzu | CE | MultiNA II MCE-301": {
+   "kind": "product",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "Agilent Technologies | LC | 1290 Infinity III": {
+   "kind": "product",
+   "status": "reviewed",
+   "note": "HTTP 403",
+   "reviewed": "2026-12-24",
+   "lastFound": "2026-12-24"
+  },
+  "Agilent Technologies | LC | 1260 Infinity III": {
+   "kind": "product",
+   "status": "reviewed",
+   "note": "HTTP 403",
+   "reviewed": "2026-12-24",
+   "lastFound": "2026-12-24"
+  },
+  "Agilent Technologies | LC | 1260 Infinity III Prime LC": {
+   "kind": "product",
+   "status": "reviewed",
+   "note": "HTTP 403",
+   "reviewed": "2026-12-24",
+   "lastFound": "2026-12-24"
+  },
+  "Agilent Technologies | LC | 1220 Infinity II LC": {
+   "kind": "product",
+   "status": "reviewed",
+   "note": "HTTP 403",
+   "reviewed": "2026-12-24",
+   "lastFound": "2026-12-24"
+  },
+  "Agilent Technologies | SFC | 1260 Infinity III Analytical SFC": {
+   "kind": "product",
+   "status": "reviewed",
+   "note": "HTTP 403",
+   "reviewed": "2026-12-24",
+   "lastFound": "2026-12-24"
+  },
+  "Agilent Technologies | LC-MS | InfinityLab Pro iQ": {
+   "kind": "product",
+   "status": "reviewed",
+   "note": "HTTP 403",
+   "reviewed": "2026-12-24",
+   "lastFound": "2026-12-24"
+  },
+  "Agilent Technologies | LC-MS | InfinityLab Pro iQ Plus": {
+   "kind": "product",
+   "status": "reviewed",
+   "note": "HTTP 403",
+   "reviewed": "2026-12-24",
+   "lastFound": "2026-12-24"
+  },
+  "Agilent Technologies | LC-MS | Ultivo": {
+   "kind": "product",
+   "status": "reviewed",
+   "note": "HTTP 403",
+   "reviewed": "2026-12-24",
+   "lastFound": "2026-12-24"
+  },
+  "Agilent Technologies | LC-MS | 6475": {
+   "kind": "product",
+   "status": "reviewed",
+   "note": "HTTP 403",
+   "reviewed": "2026-12-24",
+   "lastFound": "2026-12-24"
+  },
+  "Agilent Technologies | LC-MS | 6495": {
+   "kind": "product",
+   "status": "reviewed",
+   "note": "HTTP 403",
+   "reviewed": "2026-12-24",
+   "lastFound": "2026-12-24"
+  },
+  "Agilent Technologies | LC-MS | Revident": {
+   "kind": "product",
+   "status": "reviewed",
+   "note": "HTTP 403",
+   "reviewed": "2026-12-24",
+   "lastFound": "2026-12-24"
+  },
+  "Agilent Technologies | LC-MS | 6530": {
+   "kind": "product",
+   "status": "reviewed",
+   "note": "HTTP 403",
+   "reviewed": "2026-12-24",
+   "lastFound": "2026-12-24"
+  },
+  "Agilent Technologies | LC-MS | 6546": {
+   "kind": "product",
+   "status": "reviewed",
+   "note": "HTTP 403",
+   "reviewed": "2026-12-24",
+   "lastFound": "2026-12-24"
+  },
+  "Agilent Technologies | LC-MS | 6545XT": {
+   "kind": "product",
+   "status": "reviewed",
+   "note": "HTTP 403",
+   "reviewed": "2026-12-24",
+   "lastFound": "2026-12-24"
+  },
+  "Agilent Technologies | LC-MS | 6230B": {
+   "kind": "product",
+   "status": "reviewed",
+   "note": "HTTP 403",
+   "reviewed": "2026-12-24",
+   "lastFound": "2026-12-24"
+  },
+  "Agilent Technologies | GC | 8890 GC": {
+   "kind": "product",
+   "status": "reviewed",
+   "note": "HTTP 403",
+   "reviewed": "2026-12-24",
+   "lastFound": "2026-12-24"
+  },
+  "Agilent Technologies | GC | 8860 GC": {
+   "kind": "product",
+   "status": "reviewed",
+   "note": "HTTP 403",
+   "reviewed": "2026-12-24",
+   "lastFound": "2026-12-24"
+  },
+  "Agilent Technologies | GC | 8850 GC": {
+   "kind": "product",
+   "status": "reviewed",
+   "note": "HTTP 403",
+   "reviewed": "2026-12-24",
+   "lastFound": "2026-12-24"
+  },
+  "Agilent Technologies | GC | Intuvo 9000 GC": {
+   "kind": "product",
+   "status": "reviewed",
+   "note": "HTTP 403",
+   "reviewed": "2026-12-24",
+   "lastFound": "2026-12-24"
+  },
+  "Agilent Technologies | GC | 990 GC": {
+   "kind": "product",
+   "status": "reviewed",
+   "note": "HTTP 403",
+   "reviewed": "2026-12-24",
+   "lastFound": "2026-12-24"
+  },
+  "Agilent Technologies | GC-MS | 5987A GC/MSD": {
+   "kind": "product",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "Agilent Technologies | GC-MS | 5977C GC/MSD": {
+   "kind": "product",
+   "status": "reviewed",
+   "note": "HTTP 403",
+   "reviewed": "2026-12-24",
+   "lastFound": "2026-12-24"
+  },
+  "Agilent Technologies | GC-MS | 7000E GC/TQ": {
+   "kind": "product",
+   "status": "reviewed",
+   "note": "HTTP 403",
+   "reviewed": "2026-12-24",
+   "lastFound": "2026-12-24"
+  },
+  "Agilent Technologies | GC-MS | 7010D GC/TQ": {
+   "kind": "product",
+   "status": "reviewed",
+   "note": "HTTP 403",
+   "reviewed": "2026-12-24",
+   "lastFound": "2026-12-24"
+  },
+  "Agilent Technologies | GC-MS | 7250 GC/Q-TOF": {
+   "kind": "product",
+   "status": "reviewed",
+   "note": "HTTP 403",
+   "reviewed": "2026-12-24",
+   "lastFound": "2026-12-24"
+  },
+  "Agilent Technologies | ICP-OES | 5800 ICP-OES": {
+   "kind": "product",
+   "status": "reviewed",
+   "note": "HTTP 403",
+   "reviewed": "2026-12-24",
+   "lastFound": "2026-12-24"
+  },
+  "Agilent Technologies | ICP-OES | 5900 ICP-OES": {
+   "kind": "product",
+   "status": "reviewed",
+   "note": "HTTP 403",
+   "reviewed": "2026-12-24",
+   "lastFound": "2026-12-24"
+  },
+  "Agilent Technologies | ICP-OES | 4210 MP-AES": {
+   "kind": "product",
+   "status": "reviewed",
+   "note": "HTTP 403",
+   "reviewed": "2026-12-24",
+   "lastFound": "2026-12-24"
+  },
+  "Agilent Technologies | ICP-MS | 7850 ICP-MS": {
+   "kind": "product",
+   "status": "reviewed",
+   "note": "HTTP 403",
+   "reviewed": "2026-12-24",
+   "lastFound": "2026-12-24"
+  },
+  "Agilent Technologies | ICP-MS | 7900 ICP-MS": {
+   "kind": "product",
+   "status": "reviewed",
+   "note": "HTTP 403",
+   "reviewed": "2026-12-24",
+   "lastFound": "2026-12-24"
+  },
+  "Agilent Technologies | ICP-MS | 8900 ICP-QQQ": {
+   "kind": "product",
+   "status": "reviewed",
+   "note": "HTTP 403",
+   "reviewed": "2026-12-24",
+   "lastFound": "2026-12-24"
+  },
+  "Agilent Technologies | AA | AA55B": {
+   "kind": "product",
+   "status": "reviewed",
+   "note": "HTTP 403",
+   "reviewed": "2026-12-24",
+   "lastFound": "2026-12-24"
+  },
+  "Agilent Technologies | AA | AA240FS": {
+   "kind": "product",
+   "status": "reviewed",
+   "note": "HTTP 403",
+   "reviewed": "2026-12-24",
+   "lastFound": "2026-12-24"
+  },
+  "Agilent Technologies | AA | AA280FS": {
+   "kind": "product",
+   "status": "reviewed",
+   "note": "HTTP 403",
+   "reviewed": "2026-12-24",
+   "lastFound": "2026-12-24"
+  },
+  "Agilent Technologies | AA | AA240Z": {
+   "kind": "product",
+   "status": "reviewed",
+   "note": "HTTP 403",
+   "reviewed": "2026-12-24",
+   "lastFound": "2026-12-24"
+  },
+  "Agilent Technologies | AA | AA280Z": {
+   "kind": "product",
+   "status": "reviewed",
+   "note": "HTTP 403",
+   "reviewed": "2026-12-24",
+   "lastFound": "2026-12-24"
+  },
+  "Agilent Technologies | UV | Cary 60": {
+   "kind": "product",
+   "status": "reviewed",
+   "note": "HTTP 403",
+   "reviewed": "2026-12-24",
+   "lastFound": "2026-12-24"
+  },
+  "Agilent Technologies | UV | Cary 3500": {
+   "kind": "product",
+   "status": "reviewed",
+   "note": "HTTP 403",
+   "reviewed": "2026-12-24",
+   "lastFound": "2026-12-24"
+  },
+  "Agilent Technologies | UV | Cary 4000/5000/6000i": {
+   "kind": "product",
+   "status": "reviewed",
+   "note": "HTTP 403",
+   "reviewed": "2026-12-24",
+   "lastFound": "2026-12-24"
+  },
+  "Agilent Technologies | UV | Cary 7000": {
+   "kind": "product",
+   "status": "reviewed",
+   "note": "HTTP 403",
+   "reviewed": "2026-12-24",
+   "lastFound": "2026-12-24"
+  },
+  "Agilent Technologies | FTIR | 630 FTIR": {
+   "kind": "product",
+   "status": "reviewed",
+   "note": "HTTP 403",
+   "reviewed": "2026-12-24",
+   "lastFound": "2026-12-24"
+  },
+  "Agilent Technologies | FTIR | 4300": {
+   "kind": "product",
+   "status": "reviewed",
+   "note": "HTTP 403",
+   "reviewed": "2026-12-24",
+   "lastFound": "2026-12-24"
+  },
+  "Agilent Technologies | FTIR | 4500": {
+   "kind": "product",
+   "status": "reviewed",
+   "note": "HTTP 403",
+   "reviewed": "2026-12-24",
+   "lastFound": "2026-12-24"
+  },
+  "Agilent Technologies | FTIR | 5500": {
+   "kind": "product",
+   "status": "reviewed",
+   "note": "HTTP 403",
+   "reviewed": "2026-12-24",
+   "lastFound": "2026-12-24"
+  },
+  "Agilent Technologies | FTIR | 8700 LDIR": {
+   "kind": "product",
+   "status": "reviewed",
+   "note": "HTTP 403",
+   "reviewed": "2026-12-24",
+   "lastFound": "2026-12-24"
+  },
+  "Agilent Technologies | FL | Cary Eclipse": {
+   "kind": "product",
+   "status": "reviewed",
+   "note": "HTTP 403",
+   "reviewed": "2026-12-24",
+   "lastFound": "2026-12-24"
+  },
+  "Agilent Technologies | RAMAN | TRS 100": {
+   "kind": "product",
+   "status": "reviewed",
+   "note": "HTTP 403",
+   "reviewed": "2026-12-24",
+   "lastFound": "2026-12-24"
+  },
+  "Agilent Technologies | RAMAN | Vaya": {
+   "kind": "product",
+   "status": "reviewed",
+   "note": "HTTP 403",
+   "reviewed": "2026-12-24",
+   "lastFound": "2026-12-24"
+  },
+  "Agilent Technologies | RAMAN | Resolve": {
+   "kind": "product",
+   "status": "reviewed",
+   "note": "HTTP 403",
+   "reviewed": "2026-12-24",
+   "lastFound": "2026-12-24"
+  },
+  "Agilent Technologies | CE | 7100 CE": {
+   "kind": "product",
+   "status": "reviewed",
+   "note": "HTTP 403",
+   "reviewed": "2026-12-24",
+   "lastFound": "2026-12-24"
+  },
+  "Thermo Fisher Scientific | LC | Vanquish": {
+   "kind": "product",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "Thermo Fisher Scientific | IC | Dionex Inuvion": {
+   "kind": "product",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "Thermo Fisher Scientific | IC | Cindion": {
+   "kind": "product",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "Thermo Fisher Scientific | LC-MS | Orbitrap Astral": {
+   "kind": "product",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "Thermo Fisher Scientific | LC-MS | Orbitrap Exploris EFOX": {
+   "kind": "product",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "Thermo Fisher Scientific | LC-MS | Orbitrap Tribrid": {
+   "kind": "product",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "Thermo Fisher Scientific | LC-MS | Stellar": {
+   "kind": "product",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "Thermo Fisher Scientific | LC-MS | TSQ Altis Plus": {
+   "kind": "product",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "Thermo Fisher Scientific | GC | TRACE 1600 Series": {
+   "kind": "product",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "Thermo Fisher Scientific | GC | TRACE 1610 GC Analyzers": {
+   "kind": "product",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "Waters | LC | Alliance iS Bio": {
+   "kind": "product",
+   "status": "reviewed",
+   "note": "HTTP 403",
+   "reviewed": "2026-12-24",
+   "lastFound": "2026-12-24"
+  },
+  "Waters | LC | Arc Premier": {
+   "kind": "product",
+   "status": "reviewed",
+   "note": "HTTP 403",
+   "reviewed": "2026-12-24",
+   "lastFound": "2026-12-24"
+  },
+  "Waters | LC | ACQUITY Arc": {
+   "kind": "product",
+   "status": "reviewed",
+   "note": "HTTP 403",
+   "reviewed": "2026-12-24",
+   "lastFound": "2026-12-24"
+  },
+  "Waters | LC | ACQUITY Premier": {
+   "kind": "product",
+   "status": "reviewed",
+   "note": "HTTP 403",
+   "reviewed": "2026-12-24",
+   "lastFound": "2026-12-24"
+  },
+  "Waters | LC | ACQUITY APC": {
+   "kind": "product",
+   "status": "reviewed",
+   "note": "HTTP 403",
+   "reviewed": "2026-12-24",
+   "lastFound": "2026-12-24"
+  },
+  "Waters | LC-MS | ACQUITY QDa II": {
+   "kind": "product",
+   "status": "reviewed",
+   "note": "HTTP 403",
+   "reviewed": "2026-12-24",
+   "lastFound": "2026-12-24"
+  },
+  "Waters | LC-MS | ACQUITY RDa": {
+   "kind": "product",
+   "status": "reviewed",
+   "note": "HTTP 403",
+   "reviewed": "2026-12-24",
+   "lastFound": "2026-12-24"
+  },
+  "Waters | LC-MS | BioAccord": {
+   "kind": "product",
+   "status": "reviewed",
+   "note": "HTTP 403",
+   "reviewed": "2026-12-24",
+   "lastFound": "2026-12-24"
+  },
+  "Waters | LC-MS | Xevo TQ Absolute": {
+   "kind": "product",
+   "status": "reviewed",
+   "note": "HTTP 403",
+   "reviewed": "2026-12-24",
+   "lastFound": "2026-12-24"
+  },
+  "Waters | LC-MS | Xevo G3 QTof": {
+   "kind": "product",
+   "status": "reviewed",
+   "note": "HTTP 403",
+   "reviewed": "2026-12-24",
+   "lastFound": "2026-12-24"
+  },
+  "Waters | LC-MS | RADIAN ASAP": {
+   "kind": "product",
+   "status": "reviewed",
+   "note": "HTTP 403",
+   "reviewed": "2026-12-24",
+   "lastFound": "2026-12-24"
+  },
+  "Waters | LC-MS | Xevo TQ Absolute XR": {
+   "kind": "product",
+   "status": "reviewed",
+   "note": "HTTP 403",
+   "reviewed": "2026-12-24",
+   "lastFound": "2026-12-24"
+  },
+  "Waters | LC-MS | Xevo TQ-XS": {
+   "kind": "product",
+   "status": "reviewed",
+   "note": "HTTP 403",
+   "reviewed": "2026-12-24",
+   "lastFound": "2026-12-24"
+  },
+  "Waters | LC-MS | Xevo TQ-S micro": {
+   "kind": "product",
+   "status": "reviewed",
+   "note": "HTTP 403",
+   "reviewed": "2026-12-24",
+   "lastFound": "2026-12-24"
+  },
+  "Waters | LC-MS | Xevo TQ-S cronos": {
+   "kind": "product",
+   "status": "reviewed",
+   "note": "HTTP 403",
+   "reviewed": "2026-12-24",
+   "lastFound": "2026-12-24"
+  },
+  "PerkinElmer | LC | LC 300": {
+   "kind": "product",
+   "status": "reviewed",
+   "note": "HTTP 403",
+   "reviewed": "2026-12-24",
+   "lastFound": "2026-12-24"
+  },
+  "PerkinElmer | LC | NexSAR": {
+   "kind": "product",
+   "status": "reviewed",
+   "note": "HTTP 403",
+   "reviewed": "2026-12-24",
+   "lastFound": "2026-12-24"
+  },
+  "PerkinElmer | LC | Flexar": {
+   "kind": "product",
+   "status": "reviewed",
+   "note": "HTTP 403",
+   "reviewed": "2026-12-24",
+   "lastFound": "2026-12-24"
+  },
+  "PerkinElmer | LC-MS | QSight 500": {
+   "kind": "product",
+   "status": "reviewed",
+   "note": "HTTP 403",
+   "reviewed": "2026-12-24",
+   "lastFound": "2026-12-24"
+  },
+  "PerkinElmer | GC | GC 2400": {
+   "kind": "product",
+   "status": "reviewed",
+   "note": "HTTP 403",
+   "reviewed": "2026-12-24",
+   "lastFound": "2026-12-24"
+  },
+  "PerkinElmer | GC | Clarus 590": {
+   "kind": "product",
+   "status": "reviewed",
+   "note": "HTTP 403",
+   "reviewed": "2026-12-24",
+   "lastFound": "2026-12-24"
+  },
+  "PerkinElmer | GC | Clarus 690": {
+   "kind": "product",
+   "status": "reviewed",
+   "note": "HTTP 403",
+   "reviewed": "2026-12-24",
+   "lastFound": "2026-12-24"
+  },
+  "PerkinElmer | GC | Clarus Nova": {
+   "kind": "product",
+   "status": "reviewed",
+   "note": "HTTP 403",
+   "reviewed": "2026-12-24",
+   "lastFound": "2026-12-24"
+  },
+  "PerkinElmer | GC-MS | Clarus SQ 8": {
+   "kind": "product",
+   "status": "reviewed",
+   "note": "HTTP 403",
+   "reviewed": "2026-12-24",
+   "lastFound": "2026-12-24"
+  },
+  "PerkinElmer | ICP-OES | Avio 220": {
+   "kind": "product",
+   "status": "reviewed",
+   "note": "HTTP 403",
+   "reviewed": "2026-12-24",
+   "lastFound": "2026-12-24"
+  },
+  "PerkinElmer | ICP-OES | Avio 550": {
+   "kind": "product",
+   "status": "reviewed",
+   "note": "HTTP 403",
+   "reviewed": "2026-12-24",
+   "lastFound": "2026-12-24"
+  },
+  "PerkinElmer | ICP-OES | Avio 560 Max": {
+   "kind": "product",
+   "status": "reviewed",
+   "note": "HTTP 403",
+   "reviewed": "2026-12-24",
+   "lastFound": "2026-12-24"
+  },
+  "PerkinElmer | ICP-OES | Avio 3000": {
+   "kind": "product",
+   "status": "reviewed",
+   "note": "HTTP 403",
+   "reviewed": "2026-12-24",
+   "lastFound": "2026-12-24"
+  },
+  "PerkinElmer | ICP-MS | NexION 1100": {
+   "kind": "product",
+   "status": "reviewed",
+   "note": "HTTP 403",
+   "reviewed": "2026-12-24",
+   "lastFound": "2026-12-24"
+  },
+  "PerkinElmer | ICP-MS | NexION 2200": {
+   "kind": "product",
+   "status": "reviewed",
+   "note": "HTTP 403",
+   "reviewed": "2026-12-24",
+   "lastFound": "2026-12-24"
+  },
+  "PerkinElmer | ICP-MS | NexION 5000": {
+   "kind": "product",
+   "status": "reviewed",
+   "note": "HTTP 403",
+   "reviewed": "2026-12-24",
+   "lastFound": "2026-12-24"
+  },
+  "PerkinElmer | AA | PinAAcle 500": {
+   "kind": "product",
+   "status": "reviewed",
+   "note": "HTTP 403",
+   "reviewed": "2026-12-24",
+   "lastFound": "2026-12-24"
+  },
+  "PerkinElmer | AA | PinAAcle 900": {
+   "kind": "product",
+   "status": "reviewed",
+   "note": "HTTP 403",
+   "reviewed": "2026-12-24",
+   "lastFound": "2026-12-24"
+  },
+  "PerkinElmer | UV | LAMBDA 365+": {
+   "kind": "product",
+   "status": "reviewed",
+   "note": "HTTP 403",
+   "reviewed": "2026-12-24",
+   "lastFound": "2026-12-24"
+  },
+  "PerkinElmer | FTIR | Spectrum Two": {
+   "kind": "product",
+   "status": "reviewed",
+   "note": "HTTP 403",
+   "reviewed": "2026-12-24",
+   "lastFound": "2026-12-24"
+  },
+  "PerkinElmer | FTIR | Spotlight 200i": {
+   "kind": "product",
+   "status": "reviewed",
+   "note": "HTTP 403",
+   "reviewed": "2026-12-24",
+   "lastFound": "2026-12-24"
+  },
+  "PerkinElmer | FTIR | Spotlight 400": {
+   "kind": "product",
+   "status": "reviewed",
+   "note": "HTTP 403",
+   "reviewed": "2026-12-24",
+   "lastFound": "2026-12-24"
+  },
+  "PerkinElmer | FL | FL 6500": {
+   "kind": "product",
+   "status": "reviewed",
+   "note": "HTTP 403",
+   "reviewed": "2026-12-24",
+   "lastFound": "2026-12-24"
+  },
+  "PerkinElmer | FL | FL 8500": {
+   "kind": "product",
+   "status": "reviewed",
+   "note": "HTTP 403",
+   "reviewed": "2026-12-24",
+   "lastFound": "2026-12-24"
+  },
+  "SCIEX | LC | ExionLC AE": {
+   "kind": "product",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "SCIEX | LC | ExionLC 2.0": {
+   "kind": "product",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "SCIEX | LC-MS | ZenoTOF 8600": {
+   "kind": "product",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "SCIEX | LC-MS | ZenoTOF 7600+": {
+   "kind": "product",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "SCIEX | LC-MS | ZenoTOF 7600": {
+   "kind": "product",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "SCIEX | LC-MS | X500 family": {
+   "kind": "product",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "SCIEX | LC-MS | 7500+": {
+   "kind": "product",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "SCIEX | LC-MS | Triple Quad 6500+": {
+   "kind": "product",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "SCIEX | LC-MS | QTRAP 6500+": {
+   "kind": "product",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "SCIEX | LC-MS | novus V55": {
+   "kind": "product",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "SCIEX | LC-MS | 5500+": {
+   "kind": "product",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "SCIEX | LC-MS | QTRAP 4500": {
+   "kind": "product",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "SCIEX | LC-MS | Echo MS+": {
+   "kind": "product",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "SCIEX | CE | BioPhase 8800": {
+   "kind": "product",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "SCIEX | CE | PA 800 Plus": {
+   "kind": "product",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "SCIEX | CE | P/ACE MDQ Plus": {
+   "kind": "product",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "SCIEX | CE | CESI 8000 Plus": {
+   "kind": "product",
+   "status": "found",
+   "lastFound": "2026-12-24"
+  },
+  "SCIEX | CE | Intabio ZT": {
+   "kind": "product",
    "status": "found",
    "lastFound": "2026-12-24"
   }

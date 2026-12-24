@@ -6,6 +6,7 @@ on:
       - "scripts/check_sources.py"
       - "data/lab/market-research.json"
       - "data/lab/local-procurement.json"
+      - "data/lab/product-lines.json"
       - ".github/workflows/source-check.yml"
 
 permissions:

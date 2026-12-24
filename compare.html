@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Compare product lines · CA Money</title>
+  <meta name="description" content="Compare two analytical instrument makers' product lines side by side, with the models found in California labs.">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/company.css">
+  <link rel="stylesheet" href="css/compare.css">
+</head>
+<body>
+<main>
+  <nav aria-label="Analytical chemistry">
+    <a href="./#view=lab">← State payments</a>
+    <a id="to-profile" href="company.html">Payments and records for these companies</a>
+  </nav>
+  <header>
+    <h1>Compare product lines</h1>
+    <p>Pick two instrument makers to see what each sells, technique by technique, and which of their models California labs list.</p>
+  </header>
+  <form id="pick" aria-label="Choose companies">
+    <label class="field">First company<select id="a"></select></label>
+    <label class="field">Second company<select id="b"></select></label>
+    <button type="button" class="ghost" id="swap">Swap</button>
+    <button type="button" class="ghost" id="csv">Download (CSV)</button>
+  </form>
+  <div class="seg small" id="show" role="group" aria-label="Product lines to show">
+    <button type="button" data-show="all" aria-pressed="true">All lines</button>
+    <button type="button" data-show="both" aria-pressed="false">Both sell</button>
+    <button type="button" data-show="differ" aria-pressed="false">Only one sells</button>
+  </div>
+  <p id="status" role="status">Loading product lines…</p>
+  <div id="result" hidden>
+    <p id="overlap"></p>
+    <table id="lines"><caption class="sr-only">Product lines by technique</caption><thead><tr><th scope="col"></th><th scope="col"></th></tr></thead></table>
+    <section aria-labelledby="sources-title">
+      <h2 id="sources-title">Where this comes from</h2>
+      <div id="sources"></div>
+      <p>The model names come from the makers' pages above, read in December 2026. They're examples of each line, not full price lists, and models sit in the same row because they use the same technique, not because they perform alike. "In California" counts listings on the campus lab pages and new systems in the local agency records on this site. Many are older models, and the sample doesn't cover every lab.</p>
+    </section>
+  </div>
+</main>
+<script type="module" src="js/compare.js"></script>
+</body>
+</html>

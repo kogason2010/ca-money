@@ -10,6 +10,7 @@ What is checked
   figure    each company revenue figure: the number in one of the company's filings
   purchase  each local order or award: the supplier and amount in the cited document
             (with the page number, when the citation gives one)
+  product   the models a maker names for one product line, on that maker's cited pages
   link      each supporting document of a local record opens
 
 Results
@@ -178,6 +179,12 @@ def claims() -> list[dict]:
         extra.append(local["sites"][r["site"]].get("citySource") if r.get("site") else None)
         for url in dict.fromkeys(u.split("#")[0] for u in extra if u):
             out.append({"kind": "link", "key": url, "urls": [url]})
+    products = json.loads((LAB / "product-lines.json").read_text(encoding="utf-8"))["companies"]
+    for company, maker in products.items():
+        for technique, models in maker["lines"].items():
+            for model, source in models:
+                out.append({"kind": "product", "key": f"{company} | {technique} | {model}", "urls": [maker["sources"][source - 1]["url"]],
+                            "models": [re.sub(r" (Series|series|family)$", "", model)]})
     seen = Counter(c["key"] for c in out)
     # A figure can appear in two groups of the same company; one check is enough.
     unique = {c["key"]: c for c in out}
@@ -307,7 +314,7 @@ def summarize(items: list[dict], results: dict, today: str, previous: dict) -> d
             r["lastFound"] = last
         out[claim["key"]] = r
     counts = {kind: {s: sum(r["kind"] == kind and r["status"] == s for r in out.values()) for s in STATUSES}
-              for kind in ("listing", "figure", "purchase", "link")}
+              for kind in ("listing", "figure", "purchase", "product", "link")}
     return {"schema": 1, "checkedAt": today, "counts": counts, "results": out}
 
 

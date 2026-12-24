@@ -159,6 +159,8 @@ entries.sort(key=lambda e: -e["beginYear"])
     "schema": 1, "companiesVersion": "test", "generatedAt": "2026-12-01T00:00:00Z", "default": "2024-25",
     "source": {"name": "synthetic", "url": "", "filesUpdated": ""}, "segments": segments,
     "companyInfo": {c: {"segment": seg, "note": "synthetic company"} for c, seg in companies},
-    "purchaseTypes": [list(t) for t in lab.PURCHASE_TYPES], "stats": {"rows": 1000, "matched": 100, "skipped": 0},
+    "purchaseTypes": [list(t) for t in lab.PURCHASE_TYPES], "stats": {"rows": 1000, "matched": 100, "skipped": 0, "repeatedRows": 3, "repeatedCents": 123456},
+    "leftOut": [{"label": "Example Clinical", "why": "Clinical diagnostics", "payees": ["EXAMPLE CLINICAL INC"], "cents": {"2023-24": 100000, "2024-25": 250000}},
+                {"label": "Example Software", "why": "Laboratory software", "payees": ["EXAMPLE SOFTWARE"], "cents": {"2023-24": 900000}}],
     "sourceFiles": {"Vendor_FY24P01.csv": ["x", 1]}, "years": entries}))
 print("synthetic data written to", out)

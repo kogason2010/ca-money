@@ -35,6 +35,7 @@ from __future__ import annotations
 import argparse
 import csv
 import gzip
+import hashlib
 import io
 from http.client import HTTPException
 import json
@@ -70,37 +71,47 @@ NEEDED = ["business_unit", "agency_name", "department_name", "fiscal_year_begin"
 # Ordered rules on the account code (State Administrative Manual chart of
 # accounts as used in FI$Cal). The first match wins.
 PURCHASE_TYPES = [
-    ("equipment", "Instruments and equipment", "Capital equipment purchases (accounts 5362…), such as instruments over the capitalization threshold."),
+    ("equipment", "Instruments and equipment", "Capital equipment purchases (accounts 5362… and 5360550), such as instruments over the capitalization threshold."),
     ("minor_equipment", "Minor equipment", "Equipment below the capitalization threshold (accounts 5368…)."),
-    ("supplies", "Supplies and consumables", "Chemicals, laboratory supplies and other goods (accounts 5390100, 5301400 and other supply accounts)."),
+    ("supplies", "Supplies and consumables", "Chemicals, laboratory supplies and other goods (accounts 5390100, 5301400, 5390880, 5324150 and other supply accounts)."),
     ("service", "Maintenance, repair and support", "Maintenance and repair, including service contracts (equipment and IT hardware maintenance accounts)."),
-    ("contract", "Contracted services", "Consulting and professional services, such as contract laboratory testing (accounts 5340…)."),
-    ("program", "Program payments", "Payments under a program's special items of expense, such as newborn screening (accounts 544x–546x)."),
+    ("contract", "Contracted services", "Professional and other services (accounts 5340…, 5301800, 5324200 and 5390890). For a laboratory this is mostly testing; for an instrument maker it often includes service contracts."),
+    ("program", "Program payments", "Payments charged to a program's local assistance account (5440000), such as public health programs."),
     ("software", "Software and IT services", "Software purchases, software maintenance and other IT services (including accounts 5362510, 5368930 and 5346340)."),
-    ("other", "Other", "Any other account, such as grants, rentals, freight and late-payment penalties."),
+    ("other", "Other", "Any other account, such as training, grants, freight, late-payment penalties and accounting adjustments. Can be negative."),
 ]
 TYPE_KEYS = [t[0] for t in PURCHASE_TYPES]
+
+
+# Accounts whose family or name would put them in the wrong category.
+ACCOUNT_TYPES = {
+    "5362510": "software", "5368930": "software", "5346340": "software",   # software inside equipment and maintenance families
+    "5346320": "service",                                                  # hardware maintenance
+    "5360550": "equipment",                                                # capital "Equipment"
+    "5368990": "other",                                                    # intangible assets aren't equipment
+    "5301400": "supplies", "5324150": "supplies", "5390100": "supplies",   # goods
+    "5390450": "supplies", "5390880": "supplies", "5346700": "supplies",
+    "5301800": "contract", "5324200": "contract", "5390890": "contract",   # services
+    "5440000": "program",
+}
 
 
 def purchase_type(account: str, category: str = "", description: str = "") -> str:
     a = account.strip()
     d = f"{category} {description}".lower()
-    # These software accounts sit inside broader equipment and maintenance families.
-    if a in ("5362510", "5368930", "5346340"):
-        return "software"
+    if a in ACCOUNT_TYPES:
+        return ACCOUNT_TYPES[a]
     if a.startswith("5362"):
         return "equipment"
     if a.startswith("5368"):
         return "minor_equipment"
-    if a.startswith("5346320") or "maint" in d or "repair" in d:
+    if "maint" in d or "repair" in d:
         return "service"
     if a.startswith("5346"):
         return "software"
     if a.startswith("5340"):
         return "contract"
-    if a.startswith(("544", "545", "546")):
-        return "program"
-    if a in ("5390100", "5301400") or "suppl" in d or "chemica" in d:
+    if "suppl" in d or "chemica" in d:
         return "supplies"
     return "other"
 
@@ -210,13 +221,26 @@ def new_year():
             "depts": {}, "rows": 0}
 
 
-def aggregate(rows, years: dict, matcher, counts: dict) -> int:
-    """Add the rows paid to listed companies into years[fiscal year]."""
+def aggregate(rows, years: dict, matcher, counts: dict, left_out: dict | None = None, seen: set | None = None) -> int:
+    """Add the rows paid to listed companies into years[fiscal year].
+
+    left_out collects what was paid to payees that are deliberately not counted,
+    as (label, payee, fiscal year) -> thousandths of a dollar. seen holds a
+    fingerprint of every counted row, to report rows that repeat an earlier one
+    in every column. They are still counted: two identical lines can be two
+    units on one invoice, and the files don't say which are which.
+    """
     n = 0
     for ix, r in rows:
         n += 1
         company = matcher(r[ix["vendor_name"]])
         if not company:
+            label = matcher.excluded(r[ix["vendor_name"]]) if left_out is not None else None
+            if label:
+                try:
+                    left_out[(label, r[ix["vendor_name"]].strip().upper(), int(r[ix["fiscal_year_begin"]]))] += to_milli(r[ix["monetary_amount"]])
+                except ValueError:
+                    pass
             continue
         try:
             fy = int(r[ix["fiscal_year_begin"]])
@@ -236,6 +260,12 @@ def aggregate(rows, years: dict, matcher, counts: dict) -> int:
         b["depts"][bu] = (r[ix["department_name"]].strip(), r[ix["agency_name"]].strip())
         b["rows"] += 1
         counts["matched"] += 1
+        if seen is not None:
+            mark = hashlib.blake2b("\x1f".join(r).encode(), digest_size=16).digest()
+            if mark in seen:
+                counts["repeatedRows"] += 1
+                counts["repeatedMilli"] += amt
+            seen.add(mark)
     counts["rows"] += n
     return n
 
@@ -267,6 +297,21 @@ def build_year(fy: int, b: dict, file_periods: set[int]) -> dict:
         "flows": flows, "vendors": vendors, "accounts": accounts,
         "totals": {"cents": sum(f[3] for f in flows), "rows": b["rows"]},
     }
+
+
+def left_out_list(left_out: dict, file_years: set[int]) -> list[dict]:
+    """Payees that were considered and not counted, with what each year paid them."""
+    groups = []
+    for label, why, _ in lc.EXCLUDED:
+        by_year, payees = defaultdict(int), set()
+        for (name, payee, fy), milli in left_out.items():
+            if name == label and fy in file_years:
+                by_year[fy] += milli
+                payees.add(payee)
+        if payees:
+            groups.append({"label": label, "why": why, "payees": sorted(payees),
+                           "cents": {fy_label(fy): cents(by_year[fy]) for fy in sorted(by_year)}})
+    return groups
 
 
 def plan_changed(files: list[dict], index: dict) -> bool:
@@ -303,9 +348,12 @@ def cmd_build(args):
     log(f"lab: reading {len(files)} vendor files")
     matcher = lc.Matcher()
     years: dict[int, dict] = {}
-    counts = {"rows": 0, "matched": 0, "skipped": 0}
+    counts = {"rows": 0, "matched": 0, "skipped": 0, "repeatedRows": 0, "repeatedMilli": 0}
+    left_out: dict = defaultdict(int)
+    seen: set = set()
     for f in files:
-        stream(f, lambda rows: aggregate(rows, years, matcher, counts))
+        stream(f, lambda rows: aggregate(rows, years, matcher, counts, left_out, seen))
+    counts["repeatedCents"] = cents(counts.pop("repeatedMilli"))
     # Only file years that Open FI$Cal publishes files for (rows dated outside them are rare corrections).
     file_years = {f["fileYear"] for f in files}
     DATA_DIR.mkdir(parents=True, exist_ok=True)
@@ -332,6 +380,7 @@ def cmd_build(args):
         "companyInfo": {c: {k: v for k, v in info.items() if k != "patterns"} for c, info in lc.COMPANIES.items()
                         if any(c == k[1] for b in years.values() for k in b["flows"])},
         "purchaseTypes": [list(t) for t in PURCHASE_TYPES],
+        "leftOut": left_out_list(left_out, file_years),
         "stats": counts,
         "sourceFiles": {f["file"]: [f["lastModified"], f["size"]] for f in files},
         "years": entries,

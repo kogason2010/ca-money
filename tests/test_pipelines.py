@@ -1,5 +1,6 @@
 """Offline tests for the data pipelines (no network). Run: python -m unittest discover tests"""
 import io
+from collections import defaultdict
 import json
 import sys
 import unittest
@@ -12,6 +13,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
 import cpi  # noqa: E402
 import population_check as popc  # noqa: E402
 import lab_companies as lc  # noqa: E402
+import compare_lab_data as compare  # noqa: E402
 import lab_pipeline as lab  # noqa: E402
 import department_names as dn  # noqa: E402
 import local_pipeline as lp  # noqa: E402
@@ -299,6 +301,15 @@ class LabTests(unittest.TestCase):
             "Shimadzu Scientific Instruments, Inc.": "Shimadzu",
             "TELEDYNE ADVANCED POLLUTION": "Teledyne",
             "VWR INTERNATIONAL LLC": "VWR (Avantor)",
+            "THERMO ENV INSTRUMENTS LLC": "Thermo Fisher Scientific",
+            "AMBILABS LLC": "Ambilabs and American Ecotech",
+            "AMERICAN ECOTECH LC": "Ambilabs and American Ecotech",
+            "MEASUREMENT TECH LABORATORIES": "Measurement Technology Laboratories",
+            "MIRION TECH CANBERRA INC": "Mirion (Canberra)",
+            "FULL SPECTRUM GROUP LLC": "Full Spectrum",
+            "CLINICAL LAB OF SAN BERNARDINO": "Clinical Laboratory of San Bernardino",
+            "FORENSIC ANALYTICAL CRIME LAB": "Forensic Analytical laboratories",
+            "TESTAMERICA LABORATORIES INC": "TestAmerica",
         }
         for name, company in cases.items():
             self.assertEqual(m(name), company, name)
@@ -314,8 +325,21 @@ class LabTests(unittest.TestCase):
                      "SHIMADZU MEDICAL SYSTEM USA", "ABBOTT RAPID DX N AMER LLC", "BIO-RAD LABORATORIES INC",
                      # look alike, but aren't
                      "METTLER COUNTY WATER DISTRICT", "SGS CONSTRUCTION INC", "ILLUMINATION INSTITUTE", "ECOTECH PEST MANAGEMENT INC",
-                     "LACHATTE RYANS", "TELEDYNE FLIR COMMERCIAL SYS", "TWINING INC", "FORENSIC ANALYTICAL CONSULTING"]:
+                     "LACHATTE RYANS", "AMERICAN ECOTECHNOLOGY", "IN-SITU CONCRETE", "BUCHIGNANI FARMS", "JASCO PLUMBING", "UCTION SERVICES",
+                     "FULL SPECTRUM OPERATIONS", "BASIC LABORATORIES OF ART", "CA LABOR FEDERATION", "MIRION TECHNOLOGIES GDS INC",
+                     "TELEDYNE FLIR COMMERCIAL SYS", "TWINING INC", "FORENSIC ANALYTICAL CONSULTING"]:
             self.assertIsNone(m(name), name)
+
+    def test_payees_left_out_on_purpose_have_a_reason_and_are_never_counted(self):
+        m = lc.Matcher()
+        labels = [label for label, _, _ in lc.EXCLUDED]
+        self.assertEqual(len(labels), len(set(labels)))
+        self.assertTrue(all(why and patterns and all(p.startswith("^") for p in patterns) for _, why, patterns in lc.EXCLUDED))
+        for payee, label in {"REVVITY OMICS INC": "Revvity", "HAMILTON CO": "Hamilton and Tecan", "SENSORS INC": "AVL and Sensors Inc",
+                             "FORENSIC ANALYTICAL CONSULTING": "Forensic Analytical Consulting"}.items():
+            self.assertEqual((m.excluded(payee), m(payee)), (label, None), payee)
+        for payee in ("HAMILTON COUNTY", "AGILENT TECHNOLOGIES INC", "ABBOTT CONSTRUCTION"):
+            self.assertIsNone(m.excluded(payee), payee)
 
     def test_every_company_has_a_known_segment_and_valid_patterns(self):
         import re
@@ -347,6 +371,19 @@ class LabTests(unittest.TestCase):
         self.assertEqual(pt("5390400", "Other Items of Expense", "Late Pymt Penalties - GC 927"), "other")
         for account in ("5362510", "5368930", "5346340"):
             self.assertEqual(pt(account, "", "Software Maintenance"), "software")
+        # accounts whose family or name would mislead
+        for account, category, name, expected in [
+                ("5360550", "Capital Asset Purchases", "Equipment", "equipment"),
+                ("5368990", "Non-Capital Asset Purchases", "Other Intangible Assets", "other"),
+                ("5390880", "Other Items of Expense", "Other Items of Expense - Goods", "supplies"),
+                ("5324150", "Facilities Operation", "Facilities Ops -Other (Goods)", "supplies"),
+                ("5346700", "Information Technology", "IT Supplies (Paper, Toner, etc", "supplies"),
+                ("5301800", "General Expense", "Services & Rentals - Other", "contract"),
+                ("5390890", "Other Items of Expense", "Other Items of Expense - Svcs", "contract"),
+                ("5450000", "Other Special Items of Expense", "Sales Discounts", "other"),
+                ("5390950", "Other Items of Expense", "SCO Inbound Interface Dept Exp", "other")]:
+            self.assertEqual(pt(account, category, name), expected, name)
+        self.assertTrue(set(lab.ACCOUNT_TYPES.values()) <= set(lab.TYPE_KEYS))
         self.assertEqual(len(lab.PURCHASE_TYPES), 8)
 
     def test_short_download_retries_before_processing_any_payments(self):
@@ -393,6 +430,36 @@ class LabTests(unittest.TestCase):
         self.assertEqual(doc["totals"]["cents"], 100001 - 1000)
         self.assertEqual(sorted(f[2] for f in doc["flows"]), [lab.TYPE_KEYS.index("equipment"), lab.TYPE_KEYS.index("supplies")])
         self.assertEqual(doc["vendors"], [[0, "AGILENT TECHNOLOGIES INC", 99001]])
+
+    def test_left_out_payees_and_repeated_rows_are_reported(self):
+        def row(vendor, amount, fy="2024"):
+            return ",".join(["3960", "Agency", "Dept", fy, "5", vendor, "5390100", "t", "c", "s", "Lab Supp", amount]) + "\n"
+        text = ",".join(lab.NEEDED) + "\n" + "".join([
+            row("AGILENT TECHNOLOGIES INC", "10.004"), row("AGILENT TECHNOLOGIES INC", "10.004"), row("AGILENT TECHNOLOGIES INC", "11"),
+            row("REVVITY OMICS INC", "7"), row("REVVITY OMICS INC", "7"), row("REVVITY HEALTH SCIENCES INC", "-1", "2023"), row("SOMEONE ELSE", "5")])
+        years, left, seen = {}, defaultdict(int), set()
+        counts = {"rows": 0, "matched": 0, "skipped": 0, "repeatedRows": 0, "repeatedMilli": 0}
+        lab.aggregate(lab.rows_of(io.StringIO(text)), years, lc.Matcher(), counts, left, seen)
+        self.assertEqual(counts, {"rows": 7, "matched": 3, "skipped": 0, "repeatedRows": 1, "repeatedMilli": 10004})
+        self.assertEqual(sum(years[2024]["flows"].values()), 31008)   # repeated lines stay in the total
+        [group] = lab.left_out_list(left, {2023, 2024})
+        self.assertEqual((group["label"], group["cents"]), ("Revvity", {"2023-24": -100, "2024-25": 1400}))
+        self.assertEqual(group["payees"], ["REVVITY HEALTH SCIENCES INC", "REVVITY OMICS INC"])
+
+    def test_rebuilt_data_is_compared_with_the_published_data(self):
+        def data(version="1", files="a", vendors=(("AGILENT", 100),), kind=0):
+            doc = {"companies": [["Agilent", "instruments"], ["New", "labs"]], "departments": [["1", "D", "A"]],
+                   "vendors": [[0 if name == "AGILENT" else 1, name, v] for name, v in vendors],
+                   "flows": [[0, 0, kind, sum(v for _, v in vendors)]], "accounts": [], "totals": {"cents": sum(v for _, v in vendors), "rows": 1}}
+            return {"companiesVersion": version, "sourceFiles": files, "stats": {}, "years": [],
+                    "purchaseTypes": [["equipment"], ["supplies"]]}, {"2024-25": doc}
+        self.assertEqual(compare.compare(data(), data())[1], [])
+        self.assertTrue(compare.compare(data(), data(kind=1))[1])                                   # same rules: nothing may change
+        self.assertEqual(compare.compare(data(), data("2", kind=1))[1], [])                         # new rules may recategorize
+        self.assertEqual(compare.compare(data(), data("2", vendors=(("AGILENT", 100), ("X", 9000))))[1], [])
+        self.assertTrue(compare.compare(data(), data("2", vendors=(("AGILENT", 101),)))[1])         # but not change a counted payee
+        self.assertTrue(compare.compare(data(), data("2", vendors=(("X", 9000),)))[1])              # or lose one
+        self.assertEqual(compare.compare(data(), data("2", files="b", vendors=(("X", 1),)))[1], [])  # other source files
 
     def test_plan_rereads_when_files_or_company_list_change(self):
         files = [{"file": "Vendor_FY24P01.csv", "lastModified": "a", "size": 1}]

@@ -13,7 +13,7 @@ from __future__ import annotations
 
 import re
 
-VERSION = "3"
+VERSION = "4"
 
 SEGMENTS = {
     "instruments": {"label": "Instrument makers",
@@ -26,13 +26,32 @@ SEGMENTS = {
              "note": "environmental and analytical testing laboratories paid to run analyses"},
 }
 
-# Payees that share a name with a listed company but aren't analytical chemistry:
-# clinical diagnostics and life-science businesses (newborn screening, COVID-19
-# tests, clinical reference labs). Checked before the companies, never counted.
-EXCLUDE = [
-    r"^REVVITY", r"^PERKIN ?ELMER (HEALTH|GENETICS)", r"^SHIMADZU MEDICAL", r"^EUROFINS (VIRACOR|BIODIAGNOSTICS)",
-    r"^LIFE TECHNOLOGIES", r"^APPLIED BIOSYSTEMS", r"^THERMO FISHER SCI(ENTIFIC)? (ONE LAMBDA|BRAHMS)",
+# Payees that were looked at and left out, so nobody has to guess whether they
+# were missed. Checked before the companies and never counted; the site lists
+# them with what the state paid. (label, why, patterns)
+EXCLUDED = [
+    ("Revvity", "Newborn screening and other diagnostics; formerly PerkinElmer's diagnostics business. Its smaller sales to environmental and food labs can't be separated out.",
+     [r"^REVVITY", r"^PERKIN ?ELMER (HEALTH|GENETICS)"]),
+    ("Abbott", "Rapid tests and clinical diagnostics", [r"^ABBOTT (LAB|RAPID|MOLECULAR|DIAGNOSTICS|DIABETES)"]),
+    ("Bio-Rad Laboratories", "Clinical diagnostics and life science", [r"^BIO-? ?RAD\b"]),
+    ("Thermo Fisher life-science brands", "Life Technologies and Applied Biosystems: genetics and life science",
+     [r"^LIFE TECHNOLOGIES", r"^APPLIED BIOSYSTEMS", r"^THERMO FISHER SCI(ENTIFIC)? (ONE LAMBDA|BRAHMS)"]),
+    ("Illumina", "DNA sequencing", [r"^ILLUMINA (INC|CORP)"]),
+    ("Qiagen", "Molecular biology", [r"^QIAGEN"]),
+    ("Beckman Coulter", "Clinical diagnostics and life science", [r"^BECKMAN COULTER"]),
+    ("Roche Diagnostics", "Clinical diagnostics", [r"^ROCHE (DIAGNOSTICS|MOLECULAR)"]),
+    ("Hamilton and Tecan", "Laboratory automation, mostly for clinical and genetics labs", [r"^HAMILTON CO(MPANY)?$", r"^TECAN\b"]),
+    ("Eurofins clinical labs", "Clinical testing and diagnostics kits", [r"^EUROFINS (VIRACOR|BIODIAGNOSTICS)"]),
+    ("Shimadzu's other businesses", "Medical imaging and aircraft equipment", [r"^SHIMADZU (MEDICAL|PRCSN|PRECISION)"]),
+    ("AVL and Sensors Inc", "Engine and vehicle-emissions test systems", [r"^AVL (TEST|NORTH AMER)", r"^SENSORS INC"]),
+    ("Teledyne's other businesses", "Thermal cameras, drones and imaging research", [r"^TELEDYNE (FLIR|SCIENTIFIC)"]),
+    ("LabVantage and STARLIMS", "Laboratory data-management software", [r"^LABVANTAGE", r"^STARLIMS"]),
+    ("Forensic Analytical Consulting", "Building and workplace consulting, separate from the Forensic Analytical laboratories counted here",
+     [r"^FORENSIC ANALYTICAL CONSULTING"]),
+    ("Bureau Veritas, Twining and Moore Twining", "Mostly building inspection and construction-materials testing",
+     [r"^BUREAU VERITAS", r"^(MOORE )?TWINING (INC|ASSOC|LAB)"]),
 ]
+EXCLUDE = [p for _, _, patterns in EXCLUDED for p in patterns]
 
 # name -> segment, note shown on the site, patterns (matched against the upper-cased vendor name)
 COMPANIES: dict[str, dict] = {}
@@ -45,9 +64,9 @@ def add(name, segment, patterns, note=""):
 # --- instrument makers
 add("Agilent Technologies", "instruments", [r"^AGILENT"])
 add("Thermo Fisher Scientific", "instruments",
-    [r"^THERMO (ELECTRON|SCIENTIFIC|FISHER|ORION|ENVIRONMENTAL|EGS|KEVEX|FINNIGAN|NICOLET|NITON|CRS|ANALYTICAL)",
+    [r"^THERMO (ELECTRON|SCIENTIFIC|FISHER|ORION|ENVIRONMENTAL|ENV|EGS|KEVEX|FINNIGAN|NICOLET|NITON|CRS|ANALYTICAL)",
      r"^THERMOFISHER", r"^DIONEX\b", r"^NITON\b"],
-    "Includes Thermo Electron, Thermo Scientific, Dionex and Niton; Fisher Scientific is listed with the distributors")
+    "Includes Thermo Electron, Thermo Scientific, Thermo Environmental Instruments, Dionex and Niton; Fisher Scientific is listed with the distributors")
 add("Waters", "instruments", [r"^WATERS (TECHNOLOGIES|CORP)"])
 # Precision (PRCSN in FI$Cal) is a separate affiliate. See https://spi-inc.com/corporate-information
 add("Shimadzu", "instruments", [r"^SHIMADZU (?:SCIENTIFIC|SCI) INSTR"],
@@ -60,7 +79,8 @@ add("Metrohm", "instruments", [r"^METROHM"])
 add("Malvern Panalytical", "instruments", [r"^MALVERN (INSTRUMENTS|PANALYTICAL)", r"^PANALYTICAL"])
 add("Mettler-Toledo", "instruments", [r"^METTLER[- ]TOLEDO"], "Includes Rainin pipettes")
 add("LECO", "instruments", [r"^LECO CORP"])
-add("HORIBA", "instruments", [r"^HORIBA"])
+add("HORIBA", "instruments", [r"^HORIBA"],
+    "Also makes vehicle-emissions test systems. The Air Resources Board is the main buyer, and the records don't say which kind a payment was for")
 add("JEOL", "instruments", [r"^JEOL"])
 add("Hitachi High-Tech", "instruments", [r"^HITACHI HIGH"])
 add("Teledyne", "instruments", [r"^TELEDYNE (ADVANCED POLLUTION|INSTRUMENTS|TEKMAR|CETAC|LEEMAN|API|ISCO)", r"^TEKMAR"],
@@ -94,6 +114,29 @@ add("Horizon Technology", "instruments", [r"^HORIZON TECHNOLOGY"])
 add("CDS Analytical", "instruments", [r"^CDS ANALYTICAL"])
 add("Skalar", "instruments", [r"^SKALAR"])
 add("SEAL Analytical", "instruments", [r"^SEAL ANALYTICAL"])
+add("Ambilabs and American Ecotech", "instruments", [r"^AMBILABS", r"^AMERICAN ECOTECH\b"],
+    "Air-monitoring instruments and stations; two companies at the same address in Warren, Rhode Island")
+add("Measurement Technology Laboratories", "instruments", [r"^MEASUREMENT TECH(NOLOGY)? LAB"],
+    "Filters and automated filter weighing for particle measurements")
+add("LI-COR", "instruments", [r"^LI-?COR (INC|ENV|BIO)"], "Gas analyzers and plant and environmental sensors")
+add("Mirion (Canberra)", "instruments", [r"^MIRION TECH(NOLOGIES)? \(?CANBERRA"], "Radiation spectrometers; Mirion's dosimeter badge service isn't included")
+add("Ohio Lumex", "instruments", [r"^OHIO LUMEX"], "Mercury analyzers")
+add("ECO PHYSICS", "instruments", [r"^ECO PHYSICS"], "Nitrogen oxide analyzers")
+add("In-Situ", "instruments", [r"^IN-SITU INC"], "Water-quality and water-level instruments")
+add("SailBri Cooper", "instruments", [r"^SAILBRI"], "Air-particle metals monitors")
+add("Ionicon", "instruments", [r"^IONICON"])
+add("PAC (Petroleum Analyzer Company)", "instruments", [r"^PETROLEUM ANALYZER"])
+add("BUCHI", "instruments", [r"^BUCHI CORP"])
+add("VICI Valco", "instruments", [r"^VICI (METRONICS|VALCO|PRECISION)", r"^VALCO INSTR"], "Valves, fittings and calibration devices for chromatography")
+add("Hanna Instruments", "instruments", [r"^HANNA INSTR"])
+add("AADCO Instruments", "instruments", [r"^AADCO"], "Pure-air generators for gas analyzers")
+add("JASCO", "instruments", [r"^JASCO (INC|PRODUCTS|CORP)"])
+add("Pickering Laboratories", "instruments", [r"^PICKERING LAB"], "Post-column systems and reagents for HPLC")
+add("Droplet Measurement Technologies", "instruments", [r"^DROPLET MEASUREMENT"])
+add("Verder Scientific", "instruments", [r"^VERDER SCI"])
+add("Elemental Scientific", "instruments", [r"^ELEMENTAL SCIENTIFIC"])
+add("SCION Instruments", "instruments", [r"^SCION INSTR"])
+add("Full Spectrum", "instruments", [r"^FULL SPECTRUM (GROUP|ANALYTICS)"], "Independent service for chromatographs and mass spectrometers of every brand; not a manufacturer")
 
 # --- columns, standards and reagents
 add("Restek", "consumables", [r"^RESTEK"])
@@ -111,13 +154,26 @@ add("LGC Standards", "consumables", [r"^LGC STANDARDS"])
 add("Glass Expansion", "consumables", [r"^GLASS EXPANSION"])
 add("Wellington Laboratories", "consumables", [r"^WELLINGTON LAB"], "Reference standards for PFAS, dioxins and similar compounds")
 
+add("UCT", "consumables", [r"^UCT (LLC|INC)", r"^UNITED CHEMICAL TECH"], "Sample-preparation cartridges")
+add("Mac-Mod Analytical", "consumables", [r"^MAC-MOD"])
+add("Phenova", "consumables", [r"^PHENOVA"])
+add("Trajan Scientific", "consumables", [r"^TRAJAN SCI"])
+add("Analytics-Shop", "consumables", [r"^ANALYTICS SHOP"])
+add("Cayman Chemical", "consumables", [r"^CAYMAN CHEM"])
+add("Lipomed", "consumables", [r"^LIPOMED"])
+add("Absolute Standards", "consumables", [r"^ABSOLUTE STANDARDS"])
+
 # --- lab distributors
 add("Fisher Scientific (Thermo Fisher)", "distributors", [r"^FISHER SCIENTIFIC", r"^FISHER HEALTHCARE"],
     "Thermo Fisher's distribution business; sells all kinds of lab supplies")
 add("VWR (Avantor)", "distributors", [r"^VWR", r"^AVANTOR"])
 add("Cole-Parmer", "distributors", [r"^COLE[- ]?PARMER"])
-add("Thomas Scientific", "distributors", [r"^THOMAS SCIENTIFIC"])
+add("Thomas Scientific", "distributors", [r"^THOMAS SCIENTIFIC"],
+    "Sells all kinds of lab supplies; most of the total was paid by the Department of General Services")
 add("Spectrum Chemical", "distributors", [r"^SPECTRUM CHEMICAL"])
+add("Government Scientific Source", "distributors", [r"^GOVERNMENT SCIENTIFIC SOURCE"])
+add("USA Scientific", "distributors", [r"^USA SCIENTIFIC"])
+add("Mandel Scientific", "distributors", [r"^MANDEL SCI"])
 
 # --- contract labs
 add("Eurofins", "labs", [r"^EUROFINS"])
@@ -130,7 +186,8 @@ add("ALS", "labs", [r"^ALS (ENVIRONMENTAL|GROUP|USA|SERVICES)"])
 add("McCampbell Analytical", "labs", [r"^MCCAMPBELL"])
 add("Alpha Analytical", "labs", [r"^ALPHA ANALYTICAL"])
 add("Weck Laboratories", "labs", [r"^WECK LAB"])
-add("BSK Associates", "labs", [r"^BSK (ASSOC|ANALYTICAL)"])
+add("BSK Associates", "labs", [r"^BSK (ASSOC|ANALYTICAL)"],
+    "An engineering firm with its own analytical laboratories; the records don't separate the two")
 add("FGL Environmental", "labs", [r"^FGL ENV", r"^FRUIT GROWERS LAB"], "Includes Fruit Growers Laboratory")
 add("Physis Environmental Laboratories", "labs", [r"^PHYSIS"])
 add("Monterey Bay Analytical Services", "labs", [r"^MONTEREY BAY ANALYTICAL"])
@@ -142,6 +199,23 @@ add("Atmospheric Analysis & Consulting", "labs", [r"^ATMOSPHERIC ANALYSIS"])
 add("Dellavalle Laboratory", "labs", [r"^DELLAVALLE"])
 add("Delta Environmental Laboratories", "labs", [r"^DELTA ENVIR(ONMENTAL)? LAB"])
 add("CEL Analytical", "labs", [r"^CEL ANALYTICAL"])
+add("TestAmerica", "labs", [r"^TESTAMERICA LAB", r"^TEST ?AMERICA"], "Part of Eurofins since the end of October 2018")
+add("Accurate Analytical Testing", "labs", [r"^ACCURATE ANALYTICAL T"], "Lead testing")
+add("Forensic Analytical laboratories", "labs", [r"^FORENSIC ANALYTICAL (LAB|CRIME|SCI)"], "Asbestos, workplace and crime labs; the separate consulting firm isn't included")
+add("Basic Laboratory", "labs", [r"^BASIC LABORATORY"])
+add("Ajwa Analytical Laboratories", "labs", [r"^AJWA ANALYTICAL"])
+add("Microbac Laboratories", "labs", [r"^MICROBAC LAB"])
+add("Abalone Coast Analytical", "labs", [r"^ABALONE COAST ANAL"])
+add("Clinical Laboratory of San Bernardino", "labs", [r"^CLINICAL LAB(ORATORY)? OF SAN BERN"], "Despite the name, a drinking-water and environmental testing lab")
+add("Brelje & Race Laboratories", "labs", [r"^BRELJE & RACE LAB"])
+add("California Laboratory Services", "labs", [r"^(CA|CALIFORNIA) LABORATORY SERVICES"])
+add("BC Laboratories", "labs", [r"^BC LABORATORIES"])
+add("Excelchem", "labs", [r"^EXCELCHEM"])
+add("American Environmental Testing Laboratory", "labs", [r"^AMERICAN ENVIRONMENTAL TESTING"])
+add("EnviroMatrix Analytical", "labs", [r"^ENVIROMATRIX ANAL"])
+add("D-TEK Analytical", "labs", [r"^D-TEK ANALYTICAL"])
+add("Zalco Laboratories", "labs", [r"^ZALCO LAB"])
+add("Cerco Analytical", "labs", [r"^CERCO ANAL"])
 add("Montrose Air Quality Services", "labs", [r"^MONTROSE AIR QUALITY"], "Air emissions source testing")
 
 ORDER = {name: i for i, name in enumerate(COMPANIES)}
@@ -167,15 +241,23 @@ class Matcher:
 
     def __init__(self, companies: dict | None = None):
         companies = companies if companies is not None else COMPANIES
-        self.exclude = [re.compile(p) for p in EXCLUDE]
+        self.exclude = [(re.compile(p), label) for label, _, patterns in EXCLUDED for p in patterns]
         self.rules = [(re.compile(p), name) for name, info in companies.items() for p in info["patterns"]]
         self.cache: dict[str, str | None] = {}
+        self.left_out: dict[str, str | None] = {}
 
     def __call__(self, vendor: str):
         key = vendor.strip().upper()
         if key not in self.cache:
-            if any(rx.search(key) for rx in self.exclude):
+            if self.excluded(key):
                 self.cache[key] = None
             else:
                 self.cache[key] = next((name for rx, name in self.rules if rx.search(key)), None)
         return self.cache[key]
+
+    def excluded(self, vendor: str):
+        """The label a payee was deliberately left out under, or None."""
+        key = vendor.strip().upper()
+        if key not in self.left_out:
+            self.left_out[key] = next((label for rx, label in self.exclude if rx.search(key)), None)
+        return self.left_out[key]

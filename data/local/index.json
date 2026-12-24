@@ -222,6 +222,12 @@
   ],
   "checks": [
    {
+    "fiscalYear": "2024-25",
+    "entities": 483,
+    "matched": 483,
+    "mismatched": []
+   },
+   {
     "fiscalYear": "2023-24",
     "entities": 482,
     "matched": 482,
@@ -425,35 +431,35 @@
    "description": "2002-03 to 2024-25 County Financial Transactions Report - Expenditures, for the finance application.",
    "publisher": "California State Controller's Office — By the Numbers",
    "url": "https://bythenumbers.sco.ca.gov/d/uctr-c2j8",
-   "updatedAt": "2026-10-28"
+   "updatedAt": "2026-12-22"
   },
   "corrections": [],
   "checks": [
    {
     "fiscalYear": "2024-25",
     "entities": 57,
-    "matched": 2,
+    "matched": 36,
     "mismatched": [
-     "Alameda",
-     "Alpine",
-     "Amador",
-     "Butte",
-     "Calaveras",
-     "Colusa",
      "Contra Costa",
-     "Del Norte",
-     "El Dorado",
      "Fresno",
-     "Glenn",
-     "Humboldt",
-     "Imperial",
-     "Inyo",
      "Kern",
-     "Kings",
-     "Lake",
-     "Los Angeles",
      "Madera",
-     "Marin"
+     "Marin",
+     "Monterey",
+     "Napa",
+     "Placer",
+     "Riverside",
+     "Sacramento",
+     "San Bernardino",
+     "San Luis Obispo",
+     "San Mateo",
+     "Santa Barbara",
+     "Santa Clara",
+     "Shasta",
+     "Sonoma",
+     "Stanislaus",
+     "Sutter",
+     "Ventura"
     ]
    },
    {
@@ -548,5 +554,5 @@
    "unmatched": []
   }
  },
- "generatedAt": "2026-12-10T05:43:50Z"
+ "generatedAt": "2026-12-24T05:57:32Z"
 }

@@ -32,22 +32,27 @@
    "date": "2026-12-24"
   },
   "https://www.agilent.com/": {
-   "date": "2026-12-24"
+   "date": "2026-12-24",
+   "how": "search excerpt"
   },
   "https://waters.com/nextgen/hr/en/products/chromatography/chromatography-systems.html": {
-   "date": "2026-12-24"
+   "date": "2026-12-24",
+   "how": "search excerpt"
   },
   "https://waters.com/nextgen/cz/en/products/mass-spectrometry/mass-spectrometry-systems.html": {
-   "date": "2026-12-24"
+   "date": "2026-12-24",
+   "how": "search excerpt"
   },
   "https://waters.com/nextgen/pr/en/products/mass-spectrometry/mass-spectrometry-systems/xevo-tq-xs.html": {
-   "date": "2026-12-24"
+   "date": "2026-12-24",
+   "how": "search excerpt"
   },
   "https://www.directindustry.com/prod/perkinelmer-14711.html": {
    "date": "2026-12-24"
   },
   "https://www.perkinelmer.com/fr-ca/corporate-and-newsroom": {
-   "date": "2026-12-24"
+   "date": "2026-12-24",
+   "how": "search excerpt"
   },
   "https://www.agilent.com/cs/library/datasheets/public/ds-product-comparison-lc-tq-5994-8481en-agilent.pdf": {
    "date": "2026-12-24",

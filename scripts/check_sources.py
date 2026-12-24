@@ -204,7 +204,7 @@ def check(claim: dict, pages_of) -> dict:
             docs.append((url, pages))
     if not docs:
         return {"status": "unreachable", "note": problems[0]}
-    text = plain("\n".join(p for _, pages in docs for p in pages))
+    text = re.sub(r"\s+", " ", plain("\n".join(p for _, pages in docs for p in pages)))
     missing = [m for m in claim.get("makers", []) if not any(flexible(a).search(text) for a in ALIASES.get(m, [m]))]
     absent = [t for t in claim.get("models", []) if not flexible(t).search(text)]
     # "ExionLC (LC listed as ExcionLC)": the page's own spelling stands in for the one we corrected.
@@ -215,7 +215,7 @@ def check(claim: dict, pages_of) -> dict:
     missing += [a for a in claim.get("amounts", []) if not has_amount(text, a)]
     if missing:
         # Without every source, something absent may be in the one that didn't open.
-        return {"status": "unreachable" if problems else "missing", "note": "; ".join([f"not found: {', '.join(missing)}", *problems])}
+        return {"status": "unreachable" if problems else "missing", "note": "; ".join([f"not found: {', '.join(missing)} in {len(text):,} characters", *problems])}
     if claim["kind"] == "purchase" and claim.get("amounts"):
         cited = [(url, pages, re.search(r"#page=(\d+)", url)) for url, pages in docs]
         on_page = [a for url, pages, n in cited if n for a in claim["amounts"]
@@ -254,6 +254,8 @@ def to_pages(body: bytes, content_type: str, url: str) -> list[str]:
         raise ValueError(f"unexpected file type {content_type or 'unknown'}")
     charset = re.search(r"charset=([\w-]+)", content_type)
     text = body.decode(charset[1] if charset else "utf-8", "replace")
+    if re.search(r"_Incapsula_Resource|captcha-delivery\.com|/cdn-cgi/challenge-platform|<title>Just a moment", text, re.I):
+        raise ValueError("the site asked for a check that only a browser can pass")
     text = re.sub(r"(?is)<(script|style)\b.*?</\1>", " ", text)
     text = re.sub(r"(?s)<!--.*?-->", " ", text)
     text = re.sub(r"""(?is)<img\b[^>]*?\balt=(["'])(.*?)\1[^>]*>""", r" \2 ", text)   # captions can name the instrument

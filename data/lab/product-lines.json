@@ -692,12 +692,12 @@
      "url": "https://www.thermofisher.cn/cn/en/home/industrial/mass-spectrometry/proteomics-mass-spectrometry/proteomics-mass-spectrometry-workflows/translational-proteomics/products.html"
     },
     {
-     "label": "GC-MS mass spectrometers",
-     "url": "https://thermofisher.com/search/browse/category/us/en/90207127"
+     "label": "GC-MS systems",
+     "url": "https://www.thermofisher.com/unstoppableGCMS"
     },
     {
-     "label": "ICP-MS mass spectrometers",
-     "url": "https://thermofisher.com/search/browse/category/us/en/90207131"
+     "label": "iCAP TQe brochure",
+     "url": "https://assets.thermofisher.com/TFS-Assets/CMD/brochures/br-74040-icap-tqe-icp-ms-br74040-en.pdf"
     },
     {
      "label": "ICP-MS systems",
@@ -714,6 +714,14 @@
     {
      "label": "Teaching spectroscopy techniques",
      "url": "https://assets.thermofisher.com/TFS-Assets/MSD/brochures/BR53135-teaching-spectroscopy-techniques.pdf"
+    },
+    {
+     "label": "Orbitrap Exploris GC and GC-MS offers",
+     "url": "https://www.thermofisher.com/br/pt/home/o/a/light-up-your-bench-light-up-your-bottom-line.html"
+    },
+    {
+     "label": "Trace elemental analysis, Brazil",
+     "url": "https://www.thermofisher.com/br/pt/home/industrial/spectroscopy-elemental-isotope-analysis/trace-elemental-analysis.html"
     }
    ],
    "lines": {
@@ -775,8 +783,8 @@
       7
      ],
      [
-      "Orbitrap Exploris GC 240",
-      7
+      "Orbitrap Exploris GC",
+      13
      ]
     ],
     "ICP-MS": [
@@ -794,7 +802,7 @@
      ],
      [
       "iCAP RQplus",
-      8
+      14
      ]
     ],
     "ICP-OES": [

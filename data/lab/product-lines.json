@@ -1,0 +1,948 @@
+{
+ "note": "Product lines makers name on the pages listed as sources. Each model is followed by the number of its source. A line with no models is one the maker names without giving a model. 'scope' says what the sources leave out.",
+ "read": "2026-12-24",
+ "techniques": [
+  [
+   "LC",
+   "Liquid chromatography (HPLC and UHPLC)",
+   [
+    "LC"
+   ]
+  ],
+  [
+   "PUR",
+   "Flash and protein purification",
+   [
+    "Flash chromatography",
+    "FPLC"
+   ]
+  ],
+  [
+   "SFC",
+   "Supercritical fluid chromatography",
+   [
+    "SFC"
+   ]
+  ],
+  [
+   "IC",
+   "Ion chromatography",
+   [
+    "IC",
+    "IC-MS"
+   ]
+  ],
+  [
+   "LC-MS",
+   "LC-MS and other mass spectrometry",
+   [
+    "LC-MS",
+    "MS"
+   ]
+  ],
+  [
+   "GC",
+   "Gas chromatography",
+   [
+    "GC"
+   ]
+  ],
+  [
+   "GC-MS",
+   "GC-MS",
+   [
+    "GC-MS"
+   ]
+  ],
+  [
+   "MALDI",
+   "MALDI and imaging mass spectrometry",
+   [
+    "MALDI-MS"
+   ]
+  ],
+  [
+   "ICP-OES",
+   "ICP-OES and plasma emission",
+   [
+    "ICP-OES"
+   ]
+  ],
+  [
+   "ICP-MS",
+   "ICP-MS",
+   [
+    "ICP-MS"
+   ]
+  ],
+  [
+   "AA",
+   "Atomic absorption",
+   [
+    "Atomic absorption"
+   ]
+  ],
+  [
+   "XRF",
+   "X-ray fluorescence",
+   [
+    "XRF"
+   ]
+  ],
+  [
+   "XRD",
+   "X-ray diffraction",
+   [
+    "XRD"
+   ]
+  ],
+  [
+   "TOC",
+   "Total organic carbon",
+   [
+    "TOC"
+   ]
+  ],
+  [
+   "EA",
+   "Elemental (CHNS) analysis",
+   [
+    "Elemental analysis"
+   ]
+  ],
+  [
+   "UV",
+   "UV-Vis and UV-Vis-NIR",
+   [
+    "UV-Vis",
+    "UV-Vis-NIR"
+   ]
+  ],
+  [
+   "FTIR",
+   "FTIR",
+   [
+    "FTIR"
+   ]
+  ],
+  [
+   "FL",
+   "Fluorescence",
+   [
+    "Fluorescence"
+   ]
+  ],
+  [
+   "RAMAN",
+   "Raman",
+   [
+    "Raman"
+   ]
+  ],
+  [
+   "NMR",
+   "NMR",
+   [
+    "NMR"
+   ]
+  ],
+  [
+   "CE",
+   "Electrophoresis",
+   [
+    "Electrophoresis",
+    "Capillary electrophoresis"
+   ]
+  ],
+  [
+   "DA",
+   "Discrete analyzers",
+   [
+    "Discrete analysis"
+   ]
+  ]
+ ],
+ "companies": {
+  "Shimadzu": {
+   "scope": "Shimadzu's 2026 overview names every technology. Its product pages checked here name only some of the models.",
+   "sources": [
+    {
+     "label": "Analytical Intelligence products",
+     "url": "https://www.shimadzu.com/an/products/brand/analytical_intelligence.html"
+    },
+    {
+     "label": "Related products, petrochemical and polymer",
+     "url": "https://shimadzu.com/an/industries/electronics-electronic/petrochemical-polymer/related-information.html"
+    },
+    {
+     "label": "Company overview, 2026",
+     "url": "https://www.ssi.shimadzu.com/sites/ssi.shimadzu.com/files/pim/pim_document_file/ssi/brochures/21589/2026_CompanyOverview.pdf"
+    }
+   ],
+   "lines": {
+    "LC": [
+     [
+      "Nexera series",
+      1
+     ],
+     [
+      "Nexera X4",
+      1
+     ],
+     [
+      "Nexera XS inert",
+      1
+     ],
+     [
+      "Nexera lite inert",
+      1
+     ],
+     [
+      "i-Series",
+      1
+     ]
+    ],
+    "SFC": [],
+    "IC": [
+     [
+      "Nexera IC",
+      1
+     ]
+    ],
+    "LC-MS": [
+     [
+      "LCMS-2050",
+      1
+     ],
+     [
+      "LCMS-8065XE",
+      1
+     ],
+     [
+      "LCMS-TQ RX Series",
+      1
+     ]
+    ],
+    "GC": [
+     [
+      "Nexis GC-2030",
+      1
+     ],
+     [
+      "Nexis SCD-2030",
+      1
+     ],
+     [
+      "Brevis GC-2050",
+      1
+     ]
+    ],
+    "GC-MS": [
+     [
+      "GCMS-QP2050",
+      1
+     ],
+     [
+      "GCMS-TQ RX Series",
+      1
+     ]
+    ],
+    "MALDI": [],
+    "ICP-OES": [],
+    "ICP-MS": [
+     [
+      "ICPMS-2040 Series",
+      1
+     ],
+     [
+      "ICPMS-2050 Series",
+      1
+     ]
+    ],
+    "AA": [],
+    "XRF": [],
+    "TOC": [
+     [
+      "TOC-L Series",
+      2
+     ],
+     [
+      "TOC-1000e S",
+      1
+     ]
+    ],
+    "UV": [
+     [
+      "UV-1900i",
+      2
+     ]
+    ],
+    "FTIR": [
+     [
+      "IRXross",
+      1
+     ],
+     [
+      "IRSpirit-X Series",
+      1
+     ],
+     [
+      "AIMsight",
+      1
+     ]
+    ],
+    "FL": [
+     [
+      "RF-6000",
+      2
+     ]
+    ],
+    "RAMAN": [],
+    "CE": [
+     [
+      "MultiNA II MCE-301",
+      1
+     ]
+    ]
+   }
+  },
+  "Agilent Technologies": {
+   "scope": "From Agilent's 2025–26 instrument catalog for Japan. The U.S. range can differ.",
+   "sources": [
+    {
+     "label": "Instrument catalog 2025–26 (Japan)",
+     "url": "https://www.agilent.com/cs/library/brochures/Copy(1)%20of%20br-all-instruments-5994-2371ja-jp-agilent.pdf"
+    },
+    {
+     "label": "Agilent home page",
+     "url": "https://www.agilent.com/"
+    }
+   ],
+   "lines": {
+    "LC": [
+     [
+      "1290 Infinity III",
+      1
+     ],
+     [
+      "1260 Infinity III",
+      1
+     ],
+     [
+      "1260 Infinity III Prime LC",
+      1
+     ],
+     [
+      "1220 Infinity II LC",
+      1
+     ]
+    ],
+    "SFC": [
+     [
+      "1260 Infinity III Analytical SFC",
+      1
+     ]
+    ],
+    "LC-MS": [
+     [
+      "InfinityLab Pro iQ",
+      1
+     ],
+     [
+      "InfinityLab Pro iQ Plus",
+      1
+     ],
+     [
+      "Ultivo",
+      1
+     ],
+     [
+      "6475",
+      1
+     ],
+     [
+      "6495",
+      1
+     ],
+     [
+      "Revident",
+      1
+     ],
+     [
+      "6530",
+      1
+     ],
+     [
+      "6546",
+      1
+     ],
+     [
+      "6545XT",
+      1
+     ],
+     [
+      "6230B",
+      1
+     ]
+    ],
+    "GC": [
+     [
+      "8890 GC",
+      1
+     ],
+     [
+      "8860 GC",
+      1
+     ],
+     [
+      "8850 GC",
+      1
+     ],
+     [
+      "Intuvo 9000 GC",
+      1
+     ],
+     [
+      "990 GC",
+      1
+     ]
+    ],
+    "GC-MS": [
+     [
+      "5987A GC/MSD",
+      2
+     ],
+     [
+      "5977C GC/MSD",
+      1
+     ],
+     [
+      "7000E GC/TQ",
+      1
+     ],
+     [
+      "7010D GC/TQ",
+      1
+     ],
+     [
+      "7250 GC/Q-TOF",
+      1
+     ]
+    ],
+    "ICP-OES": [
+     [
+      "5800 ICP-OES",
+      1
+     ],
+     [
+      "5900 ICP-OES",
+      1
+     ],
+     [
+      "4210 MP-AES",
+      1
+     ]
+    ],
+    "ICP-MS": [
+     [
+      "7850 ICP-MS",
+      1
+     ],
+     [
+      "7900 ICP-MS",
+      1
+     ],
+     [
+      "8900 ICP-QQQ",
+      1
+     ]
+    ],
+    "AA": [
+     [
+      "AA55B",
+      1
+     ],
+     [
+      "AA240FS",
+      1
+     ],
+     [
+      "AA280FS",
+      1
+     ],
+     [
+      "AA240Z",
+      1
+     ],
+     [
+      "AA280Z",
+      1
+     ]
+    ],
+    "UV": [
+     [
+      "Cary 60",
+      1
+     ],
+     [
+      "Cary 3500",
+      1
+     ],
+     [
+      "Cary 4000/5000/6000i",
+      1
+     ],
+     [
+      "Cary 7000",
+      1
+     ]
+    ],
+    "FTIR": [
+     [
+      "630 FTIR",
+      1
+     ],
+     [
+      "4300",
+      1
+     ],
+     [
+      "4500",
+      1
+     ],
+     [
+      "5500",
+      1
+     ],
+     [
+      "8700 LDIR",
+      1
+     ]
+    ],
+    "FL": [
+     [
+      "Cary Eclipse",
+      1
+     ]
+    ],
+    "RAMAN": [
+     [
+      "TRS 100",
+      1
+     ],
+     [
+      "Vaya",
+      1
+     ],
+     [
+      "Resolve",
+      1
+     ]
+    ],
+    "CE": [
+     [
+      "7100 CE",
+      1
+     ]
+    ]
+   }
+  },
+  "Thermo Fisher Scientific": {
+   "scope": "Chromatography and mass spectrometry pages only. Thermo Fisher's spectroscopy and elemental lines weren't checked.",
+   "checked": [
+    "LC",
+    "IC",
+    "LC-MS",
+    "GC"
+   ],
+   "sources": [
+    {
+     "label": "Liquid chromatography",
+     "url": "https://www.thermofisher.com/us/en/home/industrial/chromatography/liquid-chromatography-lc.html"
+    },
+    {
+     "label": "GC systems",
+     "url": "https://www.thermofisher.com/us/en/home/industrial/chromatography/gas-chromatography-gc/gc-systems.html"
+    },
+    {
+     "label": "Ion chromatography",
+     "url": "https://www.thermofisher.com/us/en/home/industrial/chromatography/ion-chromatography-ic.html"
+    },
+    {
+     "label": "Mass spectrometry",
+     "url": "https://www.thermofisher.com/BeSure"
+    },
+    {
+     "label": "LC-MS instruments",
+     "url": "https://www.thermofisher.com/mx/en/home/clinical/diagnostic-testing/instruments-automation/hplc-mass-spectrometry-instruments-software.html"
+    }
+   ],
+   "lines": {
+    "LC": [
+     [
+      "Vanquish",
+      1
+     ]
+    ],
+    "IC": [
+     [
+      "Dionex Inuvion",
+      3
+     ],
+     [
+      "Cindion Combustion IC",
+      3
+     ]
+    ],
+    "LC-MS": [
+     [
+      "Orbitrap Astral",
+      5
+     ],
+     [
+      "Orbitrap Tribrid",
+      5
+     ],
+     [
+      "Stellar",
+      5
+     ],
+     [
+      "Orbitrap Excedion Pro",
+      4
+     ],
+     [
+      "TSQ Certis",
+      4
+     ],
+     [
+      "Orbitrap Exploris EFOX",
+      4
+     ]
+    ],
+    "GC": [
+     [
+      "TRACE 1600 Series",
+      2
+     ],
+     [
+      "TRACE 1610 GC Analyzers",
+      2
+     ]
+    ]
+   }
+  },
+  "Waters": {
+   "scope": "Chromatography and mass spectrometry system pages. The names shown are examples, not the full range.",
+   "checked": [
+    "LC",
+    "LC-MS"
+   ],
+   "sources": [
+    {
+     "label": "Chromatography systems",
+     "url": "https://waters.com/nextgen/hr/en/products/chromatography/chromatography-systems.html"
+    },
+    {
+     "label": "Mass spectrometry systems",
+     "url": "https://waters.com/nextgen/cz/en/products/mass-spectrometry/mass-spectrometry-systems.html"
+    },
+    {
+     "label": "Xevo TQ comparison",
+     "url": "https://waters.com/nextgen/pr/en/products/mass-spectrometry/mass-spectrometry-systems/xevo-tq-xs.html"
+    }
+   ],
+   "lines": {
+    "LC": [
+     [
+      "Alliance iS Bio",
+      1
+     ],
+     [
+      "Arc Premier",
+      1
+     ],
+     [
+      "ACQUITY Arc",
+      1
+     ],
+     [
+      "ACQUITY Premier",
+      1
+     ],
+     [
+      "ACQUITY APC",
+      1
+     ]
+    ],
+    "LC-MS": [
+     [
+      "ACQUITY QDa II",
+      2
+     ],
+     [
+      "ACQUITY RDa",
+      2
+     ],
+     [
+      "BioAccord",
+      2
+     ],
+     [
+      "Xevo TQ Absolute",
+      2
+     ],
+     [
+      "Xevo G3 QTof",
+      2
+     ],
+     [
+      "RADIAN ASAP",
+      2
+     ],
+     [
+      "Xevo TQ Absolute XR",
+      3
+     ],
+     [
+      "Xevo TQ-XS",
+      3
+     ],
+     [
+      "Xevo TQ-S micro",
+      3
+     ],
+     [
+      "Xevo TQ-S cronos",
+      3
+     ]
+    ]
+   }
+  },
+  "PerkinElmer": {
+   "scope": "Mostly from a trade directory's list of PerkinElmer products, because the company's own list wasn't readable.",
+   "sources": [
+    {
+     "label": "DirectIndustry product list",
+     "url": "https://www.directindustry.com/prod/perkinelmer-14711.html"
+    },
+    {
+     "label": "PerkinElmer newsroom",
+     "url": "https://www.perkinelmer.com/fr-ca/corporate-and-newsroom"
+    }
+   ],
+   "lines": {
+    "LC": [
+     [
+      "LC 300",
+      1
+     ],
+     [
+      "NexSAR",
+      1
+     ],
+     [
+      "Flexar",
+      1
+     ]
+    ],
+    "LC-MS": [
+     [
+      "QSight 500",
+      2
+     ]
+    ],
+    "GC": [
+     [
+      "GC 2400",
+      1
+     ],
+     [
+      "Clarus 590",
+      1
+     ],
+     [
+      "Clarus 690",
+      1
+     ],
+     [
+      "Clarus Nova",
+      2
+     ]
+    ],
+    "GC-MS": [
+     [
+      "Clarus SQ 8",
+      1
+     ]
+    ],
+    "ICP-OES": [
+     [
+      "Avio 220",
+      1
+     ],
+     [
+      "Avio 550",
+      1
+     ],
+     [
+      "Avio 560 Max",
+      1
+     ],
+     [
+      "Avio 3000",
+      2
+     ]
+    ],
+    "ICP-MS": [
+     [
+      "NexION 1100",
+      1
+     ],
+     [
+      "NexION 2200",
+      1
+     ],
+     [
+      "NexION 5000",
+      1
+     ]
+    ],
+    "AA": [
+     [
+      "PinAAcle 500",
+      1
+     ],
+     [
+      "PinAAcle 900",
+      1
+     ]
+    ],
+    "UV": [
+     [
+      "LAMBDA 365+",
+      1
+     ]
+    ],
+    "FTIR": [
+     [
+      "Spectrum Two",
+      1
+     ],
+     [
+      "Spotlight 200i",
+      1
+     ],
+     [
+      "Spotlight 400",
+      1
+     ]
+    ],
+    "FL": [
+     [
+      "FL 6500",
+      1
+     ],
+     [
+      "FL 8500",
+      1
+     ]
+    ]
+   }
+  },
+  "SCIEX": {
+   "scope": "SCIEX makes mass spectrometry, electrophoresis and LC systems.",
+   "sources": [
+    {
+     "label": "SCIEX products",
+     "url": "https://sciex.com/products"
+    }
+   ],
+   "lines": {
+    "LC": [
+     [
+      "ExionLC AE",
+      1
+     ],
+     [
+      "ExionLC 2.0",
+      1
+     ]
+    ],
+    "LC-MS": [
+     [
+      "ZenoTOF 8600",
+      1
+     ],
+     [
+      "ZenoTOF 7600+",
+      1
+     ],
+     [
+      "ZenoTOF 7600",
+      1
+     ],
+     [
+      "X500 family",
+      1
+     ],
+     [
+      "7500+",
+      1
+     ],
+     [
+      "Triple Quad 6500+",
+      1
+     ],
+     [
+      "QTRAP 6500+",
+      1
+     ],
+     [
+      "novus V55",
+      1
+     ],
+     [
+      "5500+",
+      1
+     ],
+     [
+      "QTRAP 4500",
+      1
+     ],
+     [
+      "Echo MS+",
+      1
+     ]
+    ],
+    "CE": [
+     [
+      "BioPhase 8800",
+      1
+     ],
+     [
+      "PA 800 Plus",
+      1
+     ],
+     [
+      "P/ACE MDQ Plus",
+      1
+     ],
+     [
+      "CESI 8000 Plus",
+      1
+     ],
+     [
+      "Intabio ZT",
+      1
+     ]
+    ]
+   }
+  },
+  "Bruker": {
+   "scope": "Bruker's product pages block automated reading, so only the models found in California records are shown.",
+   "sources": [],
+   "lines": {}
+  }
+ }
+}

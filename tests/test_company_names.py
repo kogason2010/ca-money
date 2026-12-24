@@ -31,6 +31,23 @@ class CompanyNameTests(unittest.TestCase):
             self.assertLessEqual(set(names[group]), used, "a joined name is no longer used")
         self.assertLessEqual(set(names["unlisted"]), used)
 
+    def test_product_lines_use_known_companies_techniques_and_sources(self):
+        doc = load("product-lines")
+        keys = [t[0] for t in doc["techniques"]]
+        families = [f for t in doc["techniques"] for f in t[2]]
+        self.assertEqual(len(keys), len(set(keys)))
+        self.assertEqual(len(families), len(set(families)), "a technique belongs to one row")
+        self.assertLessEqual({m[1] for s in load("market-research")["facilities"] for m in s["models"]}, set(families))
+        for name, maker in doc["companies"].items():
+            self.assertIn(name, lc.COMPANIES)
+            self.assertTrue(maker["scope"], name)
+            self.assertTrue(all(s["url"].startswith("https://") for s in maker["sources"]), name)
+            self.assertLessEqual(set(maker["lines"]), set(maker.get("checked", keys)), name)
+            used = {source for models in maker["lines"].values() for _, source in models}
+            self.assertLessEqual(used, set(range(1, len(maker["sources"]) + 1)), name)
+            for technique, models in maker["lines"].items():
+                self.assertEqual(len(models), len({m for m, _ in models}), (name, technique))
+
 
 if __name__ == "__main__":
     unittest.main()

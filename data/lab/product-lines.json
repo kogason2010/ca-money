@@ -543,7 +543,7 @@
    }
   },
   "Thermo Fisher Scientific": {
-   "scope": "Chromatography and mass spectrometry pages only. Thermo Fisher's spectroscopy and elemental lines weren't checked.",
+   "scope": "Chromatography and mass spectrometry pages only, with examples of each line. Thermo Fisher's spectroscopy and elemental lines weren't checked.",
    "checked": [
     "LC",
     "IC",
@@ -570,6 +570,10 @@
     {
      "label": "LC-MS instruments",
      "url": "https://www.thermofisher.com/mx/en/home/clinical/diagnostic-testing/instruments-automation/hplc-mass-spectrometry-instruments-software.html"
+    },
+    {
+     "label": "Translational research products",
+     "url": "https://www.thermofisher.cn/cn/en/home/industrial/mass-spectrometry/proteomics-mass-spectrometry/proteomics-mass-spectrometry-workflows/translational-proteomics/products.html"
     }
    ],
    "lines": {
@@ -592,7 +596,15 @@
     "LC-MS": [
      [
       "Orbitrap Astral",
-      5
+      6
+     ],
+     [
+      "Orbitrap Exploris 480",
+      6
+     ],
+     [
+      "Orbitrap Exploris EFOX",
+      4
      ],
      [
       "Orbitrap Tribrid",
@@ -600,19 +612,11 @@
      ],
      [
       "Stellar",
-      5
+      6
      ],
      [
-      "Orbitrap Excedion Pro",
-      4
-     ],
-     [
-      "TSQ Certis",
-      4
-     ],
-     [
-      "Orbitrap Exploris EFOX",
-      4
+      "TSQ Altis Plus",
+      6
      ]
     ],
     "GC": [

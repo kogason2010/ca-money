@@ -1,3 +1,6 @@
+import { loadSourceCheck, describe } from "./source-check.js";
+
+let check = null;
 const get = id => document.getElementById(id);
 const unique = values => [...new Set(values)].sort();
 const selectedSystems = row => row.matchedModels?.length ?? row.systems;
@@ -76,6 +79,8 @@ function showRecord(row, agency, open) {
     body.append(link("Lab location", row.place.citySource));
   }
   if (row.followUp) body.append(link("Additional evidence", row.followUp.source));
+  const verified = describe(check, [row.buyer, row.date, row.ref].join(" | "), row.amountCents === null ? "Supplier" : "Supplier and amount");
+  if (verified) body.append(el("p", verified, "source-check"));
   details.append(summary, body);
   return details;
 }
@@ -252,7 +257,8 @@ function setup({buyers, sites, records}) {
   get("explorer").hidden = false;
 }
 try {
-  const response = await fetch("data/lab/local-procurement.json");
+  const [response, sourceCheck] = await Promise.all([fetch("data/lab/local-procurement.json"), loadSourceCheck()]);
+  check = sourceCheck;
   if (!response.ok) throw Error(response.status);
   setup(await response.json());
 } catch {

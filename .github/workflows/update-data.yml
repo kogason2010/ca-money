@@ -104,6 +104,13 @@ jobs:
         # Optional: if the Department of Finance can't be reached, the saved index is kept.
         continue-on-error: true
         run: python scripts/cpi.py
+      - name: Check the analytical chemistry sources
+        # Optional: opens every cited page and records whether it still names the model, figure or amount.
+        continue-on-error: true
+        timeout-minutes: 25
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils
+          python scripts/check_sources.py
       - name: Commit changes
         run: |
           git config user.name "github-actions[bot]"

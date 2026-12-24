@@ -71,6 +71,7 @@ h1{margin:.8rem 0}nav{display:flex;flex-wrap:wrap;gap:.5rem 1rem}
   </div>
   <button id="clear-pair" class="ghost" type="button" hidden></button>
   <p id="count" role="status"></p>
+  <p id="source-check"></p>
   <div class="coverage-grid">
     <div id="map-panel">
       <h3>Facilities by county</h3>
@@ -111,6 +112,7 @@ h1{margin:.8rem 0}nav{display:flex;flex-wrap:wrap;gap:.5rem 1rem}
     <p>One facility is a department or named lab at a campus. Several models at the same facility count once per cell. A facility can appear in several cells. A model listed more than once can have several purchase years. These counts cannot establish unit sales, current installations or market share. University pages vary in age and breadth. Unlisted counties have unknown coverage.</p>
     <p>An MS with no documented LC connection stays in MS. Each LC-MS listing stays on one row. The LC and MS columns in the CSV retain the named brands. Select LC × MS suppliers to see combinations. When pumps and an autosampler come from different suppliers, the pair table groups them together on the LC side. The vendor filter can find either supplier. Unspecified components receive no vendor credit.</p>
     <p>Brand names include legacy labels such as HP and Micromass. Dionex appears under Thermo Fisher. Equipment listed separately at the same lab does not imply a pairing. A mass spectrometer with only an optional HPLC is listed under MS. Open a model link to check its source.</p>
+    <p>Each month an automated check opens every source and looks for the maker and model. Finding the words does not prove that an instrument is still in use. Some campus sites block automated checks, so those pages are read separately and show the date.</p>
   </details>
 </section>
 <p id="error" role="status"></p></main><script type="module" src="js/chemistry-market.js"></script></body></html>

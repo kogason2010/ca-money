@@ -41,11 +41,11 @@ OCWD’s [2021 resolution](https://www.ocwd.com/wp-content/uploads/11-17-2021.pd
 
 ## Campus evidence
 
-The [campus data](market-research.json) has 235 model listings at 40 facilities. Twenty listings have explicit campus purchase statements. Another three are described as purchases or upgrades. The remaining 212 are listings only. Each row describes a model or setup, so multiple units and multiple years can occupy a single row.
+The [campus data](market-research.json) has 237 model listings at 40 facilities. Twenty-one listings have explicit campus purchase statements. Another three are described as purchases or upgrades. The remaining 213 are listings only. Each row describes a model or setup, so multiple units and multiple years can occupy a single row.
 
 | Campus | Purchase reports | Source and qualification |
 | --- | ---: | --- |
-| Cal State San Bernardino | 12 | [Major equipment](https://www.csusb.edu/chemistry-biochemistry/major-equipment) gives purchase years separately from its 2015 inventory date. GC-2014 appears in 2004 and 2013. The LC-10AS configurations share one listing. |
+| Cal State San Bernardino | 13 | [Major equipment](https://www.csusb.edu/chemistry-biochemistry/major-equipment) gives purchase years separately from its 2015 inventory date. GC-2014 appears in 2004 and 2013. The LC-10AS configurations share one listing. |
 | Cal State Northridge | 2 | [Chemistry and Biochemistry](https://www.csun.edu/science-mathematics/chemistry-biochemistry/research-laboratories/instrumentation-facilities) identifies NSF purchase funding for a 600 MHz NMR and a Bruker MS with Agilent HPLC. Dates in parentheses describe shared equipment and are not used as purchase dates. |
 | UC Davis | 2 | [Campus Mass Spectrometry Facilities](https://cmsf.ucdavis.edu/instrumentation) identifies two NIH-funded purchases. The adjacent Agilent 6420A has no such statement. |
 | Stanford | 4 | [Stanford University Mass Spectrometry](https://mass-spec.stanford.edu/about/instruments) identifies four purchases. The SCIEX 7500+ installation in late 2024 does not establish its purchase year. |

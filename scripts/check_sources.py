@@ -10,11 +10,14 @@ What is checked
   figure    each company revenue figure: the number in one of the company's filings
   purchase  each local order or award: the supplier and amount in the cited document
             (with the page number, when the citation gives one)
+  link      each supporting document of a local record opens
 
 Results
   found        everything looked for is in the source
   page         a purchase is in the document, but not on the cited page
   missing      the source opened, but something looked for isn't in it
+  reviewed     the source blocks automated requests, and a person or assistant
+               read it by other means on the date in data/lab/source-reviews.json
   unreachable  the source couldn't be opened or read automatically
 
 A result says whether the words are there. It can't show that the page describes
@@ -34,6 +37,7 @@ import subprocess
 import sys
 import tempfile
 import time
+import unicodedata
 import urllib.error
 import urllib.request
 from collections import Counter, defaultdict
@@ -47,7 +51,8 @@ LAB = Path(__file__).resolve().parent.parent / "data" / "lab"
 OUT = LAB / "source-check.json"
 AGENT = "ca-money source check (https://github.com/kogason2010/ca-money)"
 MAX_BYTES = 250 * 1024 * 1024
-STATUSES = ("found", "page", "missing", "unreachable")
+STATUSES = ("found", "page", "reviewed", "missing", "unreachable")
+REVIEWS = LAB / "source-reviews.json"
 
 # Other names a source may use for a maker.
 ALIASES = {
@@ -75,10 +80,28 @@ qtof esi-qtof nanolc-ms msd msd-n maldi maldi-tof ms/ms semi-preparative accurat
 
 
 # ------------------------------------------------------------------ matching
+def plain(text: str) -> str:
+    """Without accents, so ÄKTA and AKTA are the same."""
+    return "".join(c for c in unicodedata.normalize("NFKD", text) if not unicodedata.combining(c))
+
+
 def flexible(term: str) -> re.Pattern:
-    """Match a name however it is spaced or hyphenated: "LC-2030" also finds "LC 2030" and "LC2030"."""
-    runs = re.findall(r"[^\W\d_]+|\d+|\+", term)
-    return re.compile(r"(?<![^\W_])" + r"[\W_]{0,3}".join(map(re.escape, runs)) + r"(?!\d)", re.I)
+    """Match a name however it is spaced, hyphenated or ordered.
+
+    "LC-2030" finds "LC 2030" and "2030 LC", "FlashSmart" finds "Flash Smart", and
+    "GCMS-QP2010" finds "QP2010", which identifies the model without the prefix.
+    """
+    def spaced(text):
+        runs = re.findall(r"[A-Z]+(?![a-z])|[A-Z]?[a-z]+|\d+|\+", plain(text))
+        return r"(?<![^\W_])" + r"[\W_]{0,3}".join(map(re.escape, runs)) + r"(?!\d)"
+
+    ways = [spaced(term)]
+    first, dash, rest = term.partition("-")
+    if dash and re.search(r"\d", rest):
+        ways.append(spaced(f"{rest} {first}"))
+        if re.search(r"[A-Za-z]", rest) and re.search(r"\d{4}", rest):
+            ways.append(spaced(rest))
+    return re.compile("|".join(ways), re.I)
 
 
 def model_terms(model: str) -> list[str]:
@@ -136,7 +159,8 @@ def claims() -> list[dict]:
         for vendor, technique, model, *extra in site["models"]:
             out.append({"kind": "listing", "key": f"{site['campus']} | {site['lab']} | {technique} | {model}",
                         "urls": [extra[0] if extra and extra[0] else site["url"]],
-                        "makers": makers(vendor), "models": model_terms(model)})
+                        "makers": makers(vendor), "models": model_terms(model),
+                        "listedAs": re.findall(r"listed as (\w+)", model)})
     for company in market["companies"]:
         urls = [url for _, url in company["sources"]]
         rows = [["Total", *company["company"]], [company["scope"], *company["segment"]]]
@@ -150,10 +174,14 @@ def claims() -> list[dict]:
         out.append({"kind": "purchase", "key": f"{r['buyer']} | {r['date']} | {r['ref']}", "makers": [r["vendor"]],
                     "urls": [r["source"], *([r["context"]] if "context" in r and r.get("lines") else [])],
                     "amounts": [money_terms(c)[0] for c in amounts]})
+        extra = [r.get("context"), r.get("locationSource"), r.get("followUp", {}).get("source")]
+        extra.append(local["sites"][r["site"]].get("citySource") if r.get("site") else None)
+        for url in dict.fromkeys(u.split("#")[0] for u in extra if u):
+            out.append({"kind": "link", "key": url, "urls": [url]})
     seen = Counter(c["key"] for c in out)
     # A figure can appear in two groups of the same company; one check is enough.
     unique = {c["key"]: c for c in out}
-    assert all(n == 1 or unique[k]["kind"] == "figure" for k, n in seen.items()), "duplicate claim"
+    assert all(n == 1 or unique[k]["kind"] in ("figure", "link") for k, n in seen.items()), "duplicate claim"
     return list(unique.values())
 
 
@@ -168,9 +196,12 @@ def check(claim: dict, pages_of) -> dict:
             docs.append((url, pages))
     if not docs:
         return {"status": "unreachable", "note": problems[0]}
-    text = "\n".join(p for _, pages in docs for p in pages)
+    text = plain("\n".join(p for _, pages in docs for p in pages))
     missing = [m for m in claim.get("makers", []) if not any(flexible(a).search(text) for a in ALIASES.get(m, [m]))]
-    missing += [t for t in claim.get("models", []) if not flexible(t).search(text)]
+    absent = [t for t in claim.get("models", []) if not flexible(t).search(text)]
+    # "ExionLC (LC listed as ExcionLC)": the page's own spelling stands in for the one we corrected.
+    if len(absent) > sum(bool(flexible(a).search(text)) for a in claim.get("listedAs", [])):
+        missing += absent
     if "figure" in claim and not any(has_number(text, t) for t in claim["figure"]):
         missing.append(claim["figure"][0])
     missing += [a for a in claim.get("amounts", []) if not has_amount(text, a)]
@@ -181,10 +212,21 @@ def check(claim: dict, pages_of) -> dict:
         cited = [(url, pages, re.search(r"#page=(\d+)", url)) for url, pages in docs]
         on_page = [a for url, pages, n in cited if n for a in claim["amounts"]
                    if int(n[1]) <= len(pages) and has_amount(pages[int(n[1]) - 1], a)]
-        if any(n for _, _, n in cited) and set(claim["amounts"]) - set(on_page):
+        if any(n for _, _, n in cited) and not on_page:
             where = sorted({i + 1 for _, pages, _ in cited for i, p in enumerate(pages) for a in claim["amounts"] if has_amount(p, a)})
             return {"status": "page", "note": f"amount is on page {', '.join(map(str, where[:6]))}"}
     return {"status": "found"}
+
+
+def reviewed(claim: dict, result: dict, reviews: dict) -> dict:
+    """Use the dated manual reading of a page that automated requests can't open."""
+    if result["status"] != "unreachable":
+        return result
+    for url in claim["urls"]:
+        review = reviews.get(url.split("#")[0])
+        if review and claim["key"] not in review.get("except", []):
+            return {"status": "reviewed", "note": result["note"], "reviewed": review["date"]}
+    return result
 
 
 # ----------------------------------------------------------------- fetching
@@ -206,6 +248,7 @@ def to_pages(body: bytes, content_type: str, url: str) -> list[str]:
     text = body.decode(charset[1] if charset else "utf-8", "replace")
     text = re.sub(r"(?is)<(script|style)\b.*?</\1>", " ", text)
     text = re.sub(r"(?s)<!--.*?-->", " ", text)
+    text = re.sub(r"""(?is)<img\b[^>]*?\balt=(["'])(.*?)\1[^>]*>""", r" \2 ", text)   # captions can name the instrument
     text = html.unescape(re.sub(r"</?(?:sup|sub|span|b|i|em|strong|a|font)\b[^>]*>", "", text, flags=re.I))
     text = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", text))
     if len(text.strip()) < 200:
@@ -259,12 +302,12 @@ def summarize(items: list[dict], results: dict, today: str, previous: dict) -> d
     out = {}
     for claim in items:
         r = {"kind": claim["kind"], **results[claim["key"]]}
-        last = today if r["status"] in ("found", "page") else before.get(claim["key"], {}).get("lastFound")
+        last = today if r["status"] in ("found", "page") else r.get("reviewed") or before.get(claim["key"], {}).get("lastFound")
         if last:
             r["lastFound"] = last
         out[claim["key"]] = r
     counts = {kind: {s: sum(r["kind"] == kind and r["status"] == s for r in out.values()) for s in STATUSES}
-              for kind in ("listing", "figure", "purchase")}
+              for kind in ("listing", "figure", "purchase", "link")}
     return {"schema": 1, "checkedAt": today, "counts": counts, "results": out}
 
 
@@ -276,7 +319,11 @@ def main(argv=None):
     urls = list(dict.fromkeys(u.split("#")[0] for c in items for u in c["urls"]))
     print(f"{len(items)} claims, {len(urls)} sources", file=sys.stderr)
     pages = fetch_all(urls)
-    results = {c["key"]: check(c, pages.__getitem__) for c in items}
+    try:
+        reviews = json.loads(REVIEWS.read_text(encoding="utf-8"))["pages"]
+    except (OSError, ValueError):
+        reviews = {}
+    results = {c["key"]: reviewed(c, check(c, pages.__getitem__), reviews) for c in items}
     try:
         previous = json.loads(OUT.read_text(encoding="utf-8"))
     except (OSError, ValueError):
@@ -286,7 +333,7 @@ def main(argv=None):
         print(f"{kind}: " + ", ".join(f"{n} {s}" for s, n in counts.items()))
     for claim in items:
         r = results[claim["key"]]
-        if r["status"] != "found":
+        if r["status"] not in ("found", "reviewed"):
             print(f"  {r['status']}: {claim['key']} ({r['note']}) {claim['urls'][0]}")
     if all(p for _, p in pages.values()):
         sys.exit("no source could be opened; keeping the previous results")

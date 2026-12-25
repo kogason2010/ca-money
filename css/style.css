@@ -306,6 +306,7 @@ table.data tr.self td, table.data tr.self th { font-weight: 700; background: var
 .years-table td.bar-cell { background: linear-gradient(to right, color-mix(in srgb, var(--s1) 24%, transparent) var(--w), transparent var(--w)); }
 .years-table td.bar-cell.cur { box-shadow: inset 0 0 0 1px var(--hair); font-weight: 650; }
 .years-table tbody th { font-weight: 550; white-space: nowrap; }
+.years-table :is(thead, tbody) th:first-child { position: sticky; left: 0; background: var(--surface); }
 .lab-detail h3 { font-size: 1rem; margin: 14px 0 0; }
 #lab-csv { margin-left: auto; }
 
@@ -361,3 +362,21 @@ table.data tr.self td, table.data tr.self th { font-weight: 700; background: var
 #others-panel { grid-column: 1 / -1; }
 #others-panel .table-wrap { max-height: 460px; overflow-y: auto; }
 #others-panel thead th { position: sticky; top: 0; background: var(--surface); }
+
+/* What changed most: a bar either side of a center line, then the amount. */
+#state-movers { margin-top: 16px; }
+.movers th[scope="row"] { font-size: 14px; font-weight: 600; color: var(--ink); }
+.movers small { display: block; font-size: 12.5px; font-weight: 400; color: var(--muted); }
+.movers td { vertical-align: middle; }
+.movers td:nth-child(2) { width: 42%; }
+.delta { display: block; position: relative; height: 14px; background: linear-gradient(var(--base), var(--base)) center / 1px 100% no-repeat; }
+.delta i { position: absolute; top: 0; height: 100%; left: 50%; background: var(--s1); border-radius: 0 4px 4px 0; }
+.delta.down i { left: auto; right: 50%; background: var(--s2); border-radius: 4px 0 0 4px; }
+@media (max-width: 560px) {
+  .movers td:nth-child(2) { width: 24%; }
+  .lines-table th, .lines-table td, .movers :is(th, td) { padding-left: 5px !important; padding-right: 5px !important; }
+  .lines-table tr.line td:first-child { padding-left: 14px !important; }
+  .lines-table td:first-child { overflow-wrap: anywhere; }
+  .lines-table thead th.num { white-space: normal; }
+  .years-table tbody th { white-space: normal; min-width: 8.5rem; max-width: 8.5rem; }
+}

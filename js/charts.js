@@ -1,12 +1,21 @@
 // Small reusable charts for the "over time" panels, and CSV downloads.
 import { el, svgEl, money, perRes, showTip, moveTip, hideTip, cssVar } from "./util.js";
 
-/** Fiscal-year axis label that fits the space per year: "2024–25", "24–25", or every other "24–25". */
-function yearTick(label, i, n, step, keep) {
-  if (step >= 60) return label.replace("-", "–");
-  const short = `${label.slice(2, 4)}–${label.slice(5, 7)}`;
-  if (step >= 34 || keep || (n - 1 - i) % 2 === 0) return short;
-  return "";
+/**
+ * Fiscal-year axis labels that fit the space per year: "2024–25", "24–25", or, when
+ * there isn't room for all, the selected year, then marked years, then the rest from
+ * the newest back, never two side by side. A mark whose label didn't fit stands alone.
+ */
+function yearTicks(labels, step, { current, markers = {} } = {}) {
+  const short = (l) => `${l.slice(2, 4)}–${l.slice(5, 7)}`;
+  if (step >= 60) return labels.map((l) => l.replace("-", "–") + (markers[l] || ""));
+  if (step >= 38) return labels.map((l) => short(l) + (markers[l] || ""));
+  const placed = new Set();
+  const place = (i) => { if (i >= 0 && !placed.has(i - 1) && !placed.has(i + 1)) placed.add(i); };
+  place(labels.indexOf(current));
+  labels.forEach((l, i) => { if (markers[l]) place(i); });
+  for (let i = labels.length - 1; i >= 0; i--) place(i);
+  return labels.map((l, i) => (placed.has(i) ? short(l) : "") + (markers[l] || ""));
 }
 
 /**
@@ -50,9 +59,12 @@ export function columnChart(host, points, { fmt = money } = {}) {
   g.filter((p) => p.emphasis && p.value != null).append("text").attr("class", "row-value")
     .attr("x", (p) => x(p.label) + x.bandwidth() / 2).attr("y", (p) => (p.value >= 0 ? y(p.value) - 6 : y(p.value) + 14))
     .attr("text-anchor", "middle").text((p) => fmt(p.value));
+  const names = yearTicks(points.map((p) => p.label), x.step(), {
+    current: points.find((p) => p.emphasis)?.label, markers: Object.fromEntries(points.map((p) => [p.label, p.marker || ""])),
+  });
   g.append("text").attr("class", "tick-label").attr("x", (p) => x(p.label) + x.bandwidth() / 2)
     .attr("y", height - bottom + 16).attr("text-anchor", "middle")
-    .text((p, i) => { const t = yearTick(p.label, i, points.length, x.step(), p.emphasis); return t ? t + (p.marker || "") : ""; });
+    .text((p, i) => names[i]);
   g.on("pointerenter focus", (e, p) => showTip(e, [
     { cls: "tt-value", text: p.value == null ? (p.missing || "No data") : fmt(p.value) },
     { cls: "tt-name", text: p.label.replace("-", "–") },
@@ -89,9 +101,10 @@ export function lineChart(host, labels, series, { fmt = perRes, markers = {}, no
     .attr("y1", (d) => y(d)).attr("y2", (d) => y(d)).attr("stroke", (d) => (d === 0 ? cssVar("--base") : cssVar("--hair")));
   s.append("g").selectAll("text").data(ticks).join("text").attr("class", "tick-label").attr("x", left - 8)
     .attr("y", (d) => y(d)).attr("dy", "0.35em").attr("text-anchor", "end").text((d) => fmt(d));
+  const names = yearTicks(labels, x.step(), { current, markers });
   s.append("g").selectAll("text").data(labels).join("text").attr("class", (d) => `tick-label${d === current ? " cur" : ""}`)
     .attr("x", (d) => x(d)).attr("y", height - bottom + 16).attr("text-anchor", "middle")
-    .text((d, i) => { const t = yearTick(d, i, labels.length, x.step(), d === current || markers[d]); return t ? t + (markers[d] || "") : ""; });
+    .text((d, i) => names[i]);
   const line = d3.line().defined((d) => d != null).x((d, i) => x(labels[i])).y((d) => y(d));
   if (current && labels.includes(current)) {
     s.append("line").attr("x1", x(current)).attr("x2", x(current)).attr("y1", top).attr("y2", height - bottom)

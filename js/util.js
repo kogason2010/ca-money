@@ -125,13 +125,32 @@ export function cssVar(name) {
   return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
 }
 
+// Shortened Open FI$Cal names that the Department of Finance's index can't supply, spelled
+// out here. Renamed departments get the name they had when Open FI$Cal recorded them.
+const SPELLED_OUT = {
+  "0515": "Business, Consumer Services and Housing Agency",
+  "0650": "Office of Planning and Research",
+  "0972": "Sacramento City Financing Authority",
+  "0973": "Riverside County Public Financing Authority",
+  "0974": "Pollution Control Financing Authority",
+  "0975": "Los Angeles State Building Authority",
+  "0978": "San Francisco State Building Authority",
+  "1690": "Alfred E. Alquist Seismic Safety Commission",
+  "3105": "California African American Museum",
+  "4560": "Mental Health Services Oversight and Accountability Commission",
+  "6200": "California School for the Blind",
+  "6240": "California School for the Deaf, Fremont",
+  "6250": "California School for the Deaf, Riverside",
+  "8430": "State Compensation Insurance Fund",
+};
+
 /**
  * The Department of Finance's full name for a business unit, or null to keep
  * Open FI$Cal's name (no match, renamed recently, or better known by the short name).
  */
 export function officialName(names, bu) {
-  if (!names || names.renamed?.[bu] || names.keep?.[bu]) return null;
-  return names.names?.[bu] || null;
+  if (!names || names.keep?.[bu]) return null;
+  return SPELLED_OUT[bu] || (names.renamed?.[bu] ? null : names.names?.[bu] || null);
 }
 
 export function svgEl(tag, attrs = {}) {

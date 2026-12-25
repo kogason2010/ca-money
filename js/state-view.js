@@ -688,6 +688,60 @@ function zoomKey() {
   return { type: "all", label: "State spending" };
 }
 
+/**
+ * The rows behind the change from the previous year: departments, or spending types on a
+ * department's own page. Works in cents, so the rows always add up to the total.
+ */
+function renderMovers(key, cur, prev) {
+  const panel = $("#state-movers");
+  const entry = (d) => index.years.find((y) => y.fiscalYear === d?.fiscalYear);
+  const latest = index.years.find((y) => y.complete) || index.years[0];
+  const covered = (d) => entry(d)?.departments >= latest.departments * 0.75;
+  panel.hidden = true;
+  if (!cur?.complete || !prev?.complete || !covered(cur) || !covered(prev)) return;
+  const byType = key.type === "dept";
+  const collect = (d) => {
+    if (!byType) return netsIn(d, key);
+    const m = new Map(), x = d.departments.findIndex((dep) => dep[0] === key.bu);
+    if (x < 0) return null;
+    for (const fl of d.flows) if (fl[1] === x) m.set(d.spendTypes[fl[2]], (m.get(d.spendTypes[fl[2]]) || 0) + (fl[4] ?? Math.round(fl[3] * 100)));
+    return m;
+  };
+  const a = collect(prev), b = collect(cur);
+  if (!a || !b) return;
+  const label = (id) => {
+    if (byType) return (TYPE_INFO[id] || [id])[0];
+    return deptNameOf([cur, prev].map((d) => d.departments.find((dep) => dep[0] === id)).find(Boolean));
+  };
+  const all = [...new Set([...a.keys(), ...b.keys()])].map((id) => ({ id, was: a.get(id), now: b.get(id), diff: (b.get(id) || 0) - (a.get(id) || 0) }))
+    .filter((r) => r.diff !== 0).sort((p, q) => Math.abs(q.diff) - Math.abs(p.diff));
+  if (all.length < 2) return;
+  const shown = all.slice(0, all.length <= 9 ? 9 : 8), rest = all.slice(shown.length);
+  const sum = (rows, k) => rows.reduce((t, r) => t + (r[k] || 0), 0);
+  const signed = (c) => (c > 0 ? "+" : "") + money(c / 100);
+  const max = Math.abs(shown[0].diff);
+  const bar = (c) => el("span", { class: `delta ${c < 0 ? "down" : "up"}`, "aria-hidden": "true" }, el("i", { style: `width:${Math.max(1, Math.abs(c) / max * 50)}%` }));
+  const row = (name, was, now, diff, opts = {}) => el("tr", { class: opts.cls || null },
+    el("th", { scope: "row" }, name, el("small", { text: opts.note || `${money((was || 0) / 100)} to ${money((now || 0) / 100)}` })),
+    el("td", {}, opts.cls ? "" : bar(diff)), el("td", { class: "num", text: signed(diff) }));
+  const body = shown.map((r) => {
+    const x = byType ? -1 : cur.departments.findIndex((dep) => dep[0] === r.id);
+    const name = x >= 0 ? el("button", { type: "button", class: "link", onclick: () => go({ type: "dept", d: x }) }, label(r.id)) : label(r.id);
+    const only = r.was == null ? `Only in ${dash(cur.fiscalYear)}: ${money(r.now / 100)}` : r.now == null ? `Only in ${dash(prev.fiscalYear)}: ${money(r.was / 100)}` : null;
+    return row(name, r.was, r.now, r.diff, { note: only });
+  });
+  if (rest.length) body.push(row(`${rest.length} other ${byType ? "spending types" : "departments"}`, sum(rest, "was"), sum(rest, "now"), sum(rest, "diff"), { cls: "rest" }));
+  body.push(row("Total", sumCents(a), sumCents(b), sumCents(b) - sumCents(a), { cls: "self" }));
+  $("#movers-title").textContent = `What changed most since ${dash(prev.fiscalYear)}`;
+  $("#movers-sub").textContent = `Net spending in ${dash(cur.fiscalYear)} against ${dash(prev.fiscalYear)}, by ${byType ? "spending type" : "department"}, not adjusted for inflation.`
+    + (!byType && shown.some((r) => r.was == null || r.now == null) ? " One listed in only one of the years may have joined or left Open FI$Cal rather than started or stopped spending." : "");
+  $("#movers-table").replaceChildren(el("table", { class: "data movers" },
+    el("caption", { class: "sr-only" }, "Largest changes from the previous year"),
+    el("thead", {}, el("tr", {}, el("th", { scope: "col", text: byType ? "Spending type" : "Department" }), el("td", {}), el("th", { scope: "col", class: "num", text: "Change" }))),
+    el("tbody", {}, body)));
+  panel.hidden = false;
+}
+
 let trendToken = 0;
 async function renderTrend() {
   const host = $("#trend-chart");
@@ -695,6 +749,7 @@ async function renderTrend() {
   const token = ++trendToken;
   const key = zoomKey();
   $("#state-change").textContent = "";
+  $("#state-movers").hidden = true;
   const defl = deflator(cpi);
   const adjusted = trendOpts.adjusted && !!defl;
   $("#trend-title").textContent = `${key.label} by fiscal year`;
@@ -722,6 +777,7 @@ async function renderTrend() {
   if (!prevDoc && prevEntry) prevDoc = await loadJSON(DATA + prevEntry.file).then(normalize).catch(() => null);
   if (token !== trendToken) return;  // the zoom changed while loading
   $("#state-change").textContent = changeText(yearChange(key, doc, prevDoc));
+  renderMovers(key, doc, prevDoc);
 
   const years = index.years.slice().reverse();
   const rows = years.map((y) => {

@@ -5,19 +5,51 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Compare product lines · CA Money</title>
   <meta name="description" content="Compare two analytical instrument makers' product lines side by side, with the models found in California labs.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Where California's money goes">
+  <meta property="og:title" content="Compare product lines">
+  <meta property="og:description" content="Compare two analytical instrument makers' product lines side by side, with the models found in California labs.">
+  <meta property="og:url" content="https://kogason2010.github.io/ca-money/compare.html">
+  <meta property="og:image" content="https://kogason2010.github.io/ca-money/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/public-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <script>
+    // Apply a saved theme before first paint (no flash).
+    try { const t = localStorage.getItem("ca-money-theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+  </script>
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/company.css">
   <link rel="stylesheet" href="css/compare.css">
 </head>
 <body>
-<main>
-  <nav aria-label="Analytical chemistry">
-    <a href="./#view=lab">← State payments</a>
-    <a id="to-profile" href="company.html">Payments and records for these companies</a>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="Where California's money goes, home">
+      <svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><path d="M4 9c6 0 7 7 12 7s6-7 12-7M4 16c6 0 7 7 12 7s6-7 12-7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
+      <span>CA Money</span>
+    </a>
+    <nav class="tabs" aria-label="Views">
+      <a href="./#view=state"><span class="long">State spending</span><span class="short" aria-hidden="true">State</span></a>
+      <a href="./#view=local"><span class="long">Cities &amp; counties</span><span class="short" aria-hidden="true">Cities</span></a>
+      <a href="./#view=lab" aria-current="true"><span class="long">Analytical chemistry</span><span class="short" aria-hidden="true">Chemistry</span></a>
+    </nav>
+    <button class="theme-toggle" type="button" aria-label="Switch color theme" title="Switch color theme">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z" fill="currentColor"/></svg>
+    </button>
+  </header>
+  <nav class="subnav" aria-label="Analytical chemistry">
+    <a href="./#view=lab">State payments</a>
+    <a href="company.html">Companies</a>
+    <a href="compare.html" aria-current="page">Product lines</a>
+    <a href="chemistry-market.html">Revenue and campus labs</a>
+    <a href="instrument-orders.html">State orders, 2012–15</a>
+    <a href="local-procurement.html">Local purchases</a>
   </nav>
-  <header>
+<main id="main">
+  <header class="lede page">
     <h1>Compare product lines</h1>
-    <p>Pick two instrument makers to see what each sells, technique by technique, and which of their models California labs list.</p>
+    <p class="sub">Pick two instrument makers to see what each sells, technique by technique, and which of their models California labs list.</p>
   </header>
   <form id="pick" aria-label="Choose companies">
     <label class="field">First company<select id="a"></select></label>
@@ -33,6 +65,7 @@
   <p id="status" role="status">Loading product lines…</p>
   <div id="result" hidden>
     <p id="overlap"></p>
+    <p><a id="to-profile" href="company.html">See payments and records for these two companies</a></p>
     <table id="lines"><caption class="sr-only">Product lines by technique</caption><thead><tr><th scope="col"></th><th scope="col"></th></tr></thead></table>
     <section aria-labelledby="sources-title">
       <h2 id="sources-title">Where this comes from</h2>
@@ -41,6 +74,12 @@
     </section>
   </div>
 </main>
+<footer class="foot">
+  <p>Data: the makers' own product pages, campus lab pages and local agency records.</p>
+  <p><a href="https://github.com/kogason2010/ca-money">Source code and data on GitHub</a></p>
+</footer>
+
+<script type="module" src="js/page.js"></script>
 <script type="module" src="js/compare.js"></script>
 </body>
 </html>

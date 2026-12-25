@@ -350,9 +350,9 @@ with sync_playwright() as pw:
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
     page.set_viewport_size({"width": 1280, "height": 900})
     first = page.locator("#filing tbody tr").first
-    assert first.locator("td").all_text_contents() == ["¥190.5B", "¥203B", "6.6%", "55.6%", "+0.9 pp"]
+    assert first.locator("td").all_text_contents() == ["¥190.5B", "¥203.0B", "6.6%", "55.6%", "+0.9 pp"]
     assert "¥42.3B" in page.locator("#filing tr").filter(has_text="North America").inner_text()
-    for issuer, amount in [("Waters", "$1.102B"), ("Thermo Fisher", "$3.36B"), ("Agilent", "$3.102B")]:
+    for issuer, amount in [("Waters", "$1.102B"), ("Thermo Fisher", "$3.360B"), ("Agilent", "$3.102B")]:
         page.select_option("#issuer", issuer)
         assert amount in page.locator("#filing").inner_text()
     page.select_option("#issuer", "Thermo Fisher")

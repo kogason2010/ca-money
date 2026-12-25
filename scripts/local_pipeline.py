@@ -370,8 +370,15 @@ def reconcile_totals(kind: str, end_years: list[int], limit: int = 3) -> list[di
             bad = sorted(name for name in names if reported.get(name) is None
                          or calculated.get(name) != reported[name])
             matched = len(names) - len(bad)
-            checks.append({"fiscalYear": fy_label_from_end(y), "entities": len(names),
-                           "matched": matched, "mismatched": bad[:20]})
+            check = {"fiscalYear": fy_label_from_end(y), "entities": len(names),
+                     "matched": matched, "mismatched": bad[:20]}
+            # How far apart the two datasets are, so the page can say how much it matters.
+            gaps = [(abs(calculated[n] - reported[n]) / abs(reported[n]) * 100, n) for n in bad
+                    if calculated.get(n) is not None and reported.get(n)]
+            if gaps:
+                percent, name = max(gaps)
+                check["largestGap"] = {"name": name, "percent": round(float(percent), 2 if percent < 1 else 1)}
+            checks.append(check)
             log(f"  check {kind} {fy_label_from_end(y)}: {matched} of {len(names)} match")
         except Exception as exc:
             log(f"  check {kind} {y}: could not run ({exc})")

@@ -137,6 +137,8 @@
         </label>
         <button type="button" class="ghost" id="local-csv">Download year (CSV)</button>
       </div>
+      <p class="find-status" id="local-find-status" role="status"></p>
+      <p class="notice" id="local-notice" hidden></p>
 
       <div class="local-grid">
         <div class="panel profile">
@@ -178,8 +180,9 @@
           <li>Totals here are day-to-day spending on services from governmental funds ("current expenditures"). They leave out city-run businesses run as enterprise funds, such as water, electric, transit, airport and hospital systems, so a city that runs its buses or utilities as an enterprise shows little or nothing for them here. Capital projects and debt payments are shown separately.</li>
           <li>Who provides a service varies. A city with little or no fire, library or sewer spending may be served by a county department or a special district, which report separately. Many cities also contract with their county sheriff for police.</li>
           <li>Per-resident amounts divide spending by the population estimate in the same report. In cities with very few residents (and large businesses) per-resident figures can be extreme.</li>
-          <li>Two population corrections. In the State Controller's reports, Mountain View and Mt. Shasta have each other's populations in 2017–18 and 2020–21 through 2023–24 (about 83,000 and 3,200), which would put Mountain View near $70,000 per resident. Imperial and Imperial Beach have each other's in 2018–19, 2020–21 and 2022–23 (about 20,000 and 26,000). The Controller's own per-capita dataset carries both swaps. This site swaps the populations back for those years and says so on each city's page.</li>
+          <li>Two population corrections. In the State Controller's reports, Mountain View and Mt. Shasta have each other's populations in 2017–18 and 2020–21 through 2023–24 (about 83,000 and 3,200), which would put Mountain View at $51,000 to $71,000 per resident. Imperial and Imperial Beach have each other's in 2018–19, 2020–21 and 2022–23 (about 20,000 and 26,000). The Controller's own per-capita dataset carries both swaps. This site swaps the populations back for those years and says so on each city's page.</li>
           <li>Populations are checked against the Department of Finance's official <a href="https://dof.ca.gov/forecasting/demographics/estimates/">E-4 estimates</a> for January 1 of the year the fiscal year ends. From 2020–21 on, 98% of cities and nearly every county are within 3%; a place more than 10% off, such as Paradise, gets a note on its page. Earlier years differ more because the Department of Finance has since revised them to the 2020 Census, so they aren't flagged.</li>
+          <li>Some years include large one-time payments. When a place's day-to-day total is at least 1.5 times that of the years next to it, the page says so, names the report line behind it and marks that year † in the chart. Several of these are cities that paid down pension debt with borrowed money, such as <a href="https://chulavistaca.gov/departments/finance/pension-obligation-bonds">Chula Vista in 2020–21</a>. The amounts are left as reported.</li>
           <li>Each service area adds up specific report lines; "What's in each total" lists them for the selected place.</li>
           <li>Only years that use the State Controller's current report layout are shown; earlier reports group spending differently and are left out rather than compared unevenly.</li>
           <li>The chart over time compares the selected place with the median of its comparison group in each year. The group is worked out again for each year from the places that reported that year, so it can change slightly. Amounts are in dollars of the day, not adjusted for inflation.</li>
@@ -190,15 +193,17 @@
     </section>
     <!-- ======================= ANALYTICAL CHEMISTRY VIEW ======================= -->
     <section id="lab-view" class="view" hidden>
+      <nav class="subnav" aria-label="Analytical chemistry">
+        <a href="./#view=lab" aria-current="page">State payments</a>
+        <a href="company.html">Companies</a>
+        <a href="compare.html">Product lines</a>
+        <a href="chemistry-market.html">Revenue and campus labs</a>
+        <a href="instrument-orders.html">State orders, 2012–15</a>
+        <a href="local-procurement.html">Local purchases</a>
+      </nav>
       <div class="lede">
-        <h1 id="lab-headline">What the state buys from analytical chemistry companies</h1>
+        <h1 id="lab-headline">What the state pays analytical chemistry companies</h1>
         <p class="sub" id="lab-sub">State departments' payments to analytical instrument makers, consumables suppliers, lab distributors and contract labs, by company and by expense category.</p>
-        <p><a href="compare.html">Compare two instrument makers' product lines →</a></p>
-        <p><a href="company.html">See one company's full record, or compare two →</a></p>
-        <p><a href="chemistry-market.html">Compare analytical instrument companies’ financial disclosures →</a></p>
-        <p><a href="chemistry-market.html#facilities">Map campus equipment and reported purchases by lab →</a></p>
-        <p><a href="local-procurement.html">Check instrument orders, awards and delivery locations →</a></p>
-        <p><a href="instrument-orders.html">Explore instrument families and department spending by vendor →</a></p>
         <p class="sub change" id="lab-change" aria-live="polite"></p>
       </div>
 
@@ -218,17 +223,17 @@
         <div class="panel lab-main">
           <h2 id="lab-main-title">Companies, by expense category</h2>
           <p class="panel-sub" id="lab-main-sub"></p>
-          <div class="legend" id="lab-legend" aria-label="Purchase types"></div>
+          <div class="legend" id="lab-legend" aria-label="Expense categories"></div>
           <div id="lab-main-chart"></div>
         </div>
         <div class="panel lab-types">
-          <h2>By purchase type</h2>
-          <p class="panel-sub">What the payments were for, from the account each was charged to.</p>
+          <h2>By expense category</h2>
+          <p class="panel-sub">How the paying department booked each payment, from the account it was charged to.</p>
           <div id="lab-types-chart"></div>
         </div>
         <div class="panel lab-depts" id="lab-depts">
           <h2>Largest buyers</h2>
-          <p class="panel-sub">The departments that paid these companies the most. Click one to see its payments by expense category.</p>
+          <p class="panel-sub" id="lab-depts-sub">The departments that paid these companies the most. Click one to see its payments by expense category.</p>
           <div id="lab-depts-chart"></div>
         </div>
         <div class="panel lab-detail" id="lab-detail" hidden>
@@ -258,7 +263,7 @@
           <li>The source is Open FI$Cal's <a href="https://open.fiscal.ca.gov/monthly_vendor_transaction.html">monthly vendor transaction files</a>: the state spending transactions that carry the name of the vendor paid. The biggest buyers are the state's laboratory departments, such as Public Health, the Water Resources Control Board, the Air Resources Board, Toxic Substances Control, Food and Agriculture, and Fish and Wildlife.</li>
           <li>Some large laboratory operators are missing. The Department of Justice, which runs the state's crime labs, isn't in Open FI$Cal, and none of the payments counted here come from the University of California or the California State University.</li>
           <li>Vendor names are matched to companies with a reviewed list of patterns, because the same company appears under several names ("THERMO ELECTRON N AMER LLC", "THERMO SCIENTIFIC PORTABLE") and unrelated payees share words with it ("WATERSHED", "SIX SIGMA"). Each company's page lists every payee name counted for it.</li>
-          <li>The expense category comes from the account each payment was charged to, not from what was bought: capital equipment (accounts 5362… and 5360550), minor equipment (5368…), supplies and other goods (such as 5390100, chemicals and laboratory supplies), maintenance and repair, contracted services (such as 5340…), program payments, software and other. Departments choose the account, so categories overlap in practice. Instrument service contracts are often charged to contracted services rather than maintenance, and some lab instruments are charged to accounts named for computers, office or law enforcement equipment. Each company's page lists the accounts used. The files don't say which instrument was bought (an HPLC, a GC, an LC-MS…); historical purchase-order descriptions are available in the separate instrument-family explorer above.</li>
+          <li>The expense category comes from the account each payment was charged to, not from what was bought: capital equipment (accounts 5362… and 5360550), minor equipment (5368…), supplies and other goods (such as 5390100, chemicals and laboratory supplies), maintenance and repair, contracted services (such as 5340…), program payments, software and other. Departments choose the account, so categories overlap in practice. Instrument service contracts are often charged to contracted services rather than maintenance, and some lab instruments are charged to accounts named for computers, office or law enforcement equipment. Each company's page lists the accounts used. The files don't say which instrument was bought (an HPLC, a GC, an LC-MS…); older <a href="instrument-orders.html">purchase-order descriptions, from 2012–13 to 2014–15</a>, sometimes do.</li>
           <li>Payments to a company aren't all analytical chemistry. A distributor such as Fisher Scientific sells everything from gloves to glassware. Use the buttons above the chart to choose which kinds of company are shown.</li>
           <li>Clinical diagnostics and life-science companies are left out, even when they share a name with an instrument maker: for example Revvity (formerly PerkinElmer's diagnostics business), Abbott's rapid diagnostics and Bio-Rad. So are engineering, building-inspection and materials-testing firms whose names suggest a laboratory. A few suppliers do both kinds of business, and their payments can't be split.</li>
           <li id="lab-left-out-item" hidden>Considered and not counted. This lists the larger or easily confused payees, not every laboratory supplier the state pays.<div id="lab-left-out"></div></li>

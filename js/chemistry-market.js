@@ -9,7 +9,8 @@ const el = (tag, text) => {
   return item;
 };
 const byId = id => document.getElementById(id);
-const percent = n => (n * 100).toFixed(1) + "%";
+const minus = text => String(text).replace("-", "−");
+const percent = n => minus((n * 100).toFixed(1)) + "%";
 const unique = values => [...new Set(values)].sort();
 const addOptions = (id, values) => values.forEach(v => byId(id).add(new Option(v, v)));
 function header(table, labels) {
@@ -25,16 +26,19 @@ const growth = ([prior, current]) => prior ? percent(current / prior - 1) : "—
 function showFiling(company) {
   const { currency, segment, groups, external = segment } = company;
   const millions = byId("unit").value === "millions";
-  const money = amount => (currency === "JPY" ? "¥" : "$") +
-    (millions ? amount : amount / 1000).toLocaleString("en-US", { maximumFractionDigits: 3 }) +
+  // Keep each table to the precision its source gives (¥190.5B beside ¥203.0B, not ¥203B).
+  const places = values => Math.max(0, ...values.map(v => (String(millions ? v : v / 1000).split(".")[1] || "").length));
+  const money = (amount, digits = places([amount])) => (amount < 0 ? "−" : "") + (currency === "JPY" ? "¥" : "$") +
+    Math.abs(millions ? amount : amount / 1000).toLocaleString("en-US",
+      { minimumFractionDigits: Math.min(3, digits), maximumFractionDigits: 3 }) +
     (millions ? "M" : "B");
   const host = byId("filing");
   const summary = el("div");
   summary.className = "totals";
   function total(label, values, detail) {
     const item = el("div");
-    item.append(el("span", label), el("strong", money(values[1])),
-      el("span", money(values[0]) + " prior year · " + growth(values) + " growth"));
+    item.append(el("span", label), el("strong", money(values[1], places(values))),
+      el("span", money(values[0], places(values)) + " prior year · " + growth(values) + " growth"));
     if (detail) item.append(el("span", detail));
     summary.append(item);
   }
@@ -55,14 +59,14 @@ function showFiling(company) {
     table.append(el("caption", group.name));
     header(table, ["Business or region", company.prior, company.period, "YoY growth",
       "Share of " + money(basis[1]), "Mix change"]);
-    const body = table.createTBody();
+    const body = table.createTBody(), digits = places(group.rows.flatMap(([, a, b]) => [a, b]));
     for (const [name, prior, current] of group.rows) {
       const tr = body.insertRow(), th = el("th", name);
       th.scope = "row"; tr.append(th);
       const share = basis[1] ? current / basis[1] : null;
       const change = share !== null && basis[0] ? Math.round(1000 * (share - prior / basis[0])) / 10 : null;
-      const delta = change === null ? "—" : (change > 0 ? "+" : "") + change.toFixed(1) + " pp";
-      for (const text of [money(prior), money(current), growth([prior, current]), share === null ? "—" : percent(share), delta]) {
+      const delta = change === null ? "—" : (change > 0 ? "+" : "") + minus((change || 0).toFixed(1)) + " pp";
+      for (const text of [money(prior, digits), money(current, digits), growth([prior, current]), share === null ? "—" : percent(share), delta]) {
         const td = tr.insertCell(); td.className = "num"; td.textContent = text;
         td.dataset.label = table.tHead.rows[0].cells[td.cellIndex].textContent;
       }

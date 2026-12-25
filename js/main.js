@@ -3,6 +3,7 @@ import { readHash, loadJSON } from "./util.js";
 import { showState } from "./state-view.js";
 import { showLocal } from "./local-view.js";
 import { showLab } from "./lab-view.js";
+import { setupTheme } from "./theme.js";
 
 const VIEWS = ["state", "local", "lab"];
 
@@ -14,7 +15,7 @@ async function route() {
     else a.removeAttribute("aria-current");
   });
   document.title = view === "local" ? "City and county spending per resident · Where California's money goes"
-    : view === "lab" ? "Analytical chemistry purchases · Where California's money goes"
+    : view === "lab" ? "State payments to analytical chemistry companies · Where California's money goes"
       : "Where California's money goes";
   updateFooter(view);
   try {
@@ -55,15 +56,6 @@ const scheduleRoute = () => { if (pending) return; pending = true; setTimeout(()
 window.addEventListener("popstate", scheduleRoute);
 window.addEventListener("hashchange", scheduleRoute);
 
-// Theme: follows the system until the person picks one.
-document.querySelector(".theme-toggle").addEventListener("click", () => {
-  const root = document.documentElement;
-  const current = root.dataset.theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
-  const next = current === "dark" ? "light" : "dark";
-  root.dataset.theme = next;
-  try { localStorage.setItem("ca-money-theme", next); } catch (e) { /* private mode */ }
-  window.dispatchEvent(new Event("themechange"));
-});
-matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => window.dispatchEvent(new Event("themechange")));
+setupTheme();
 
 route();

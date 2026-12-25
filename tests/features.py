@@ -218,6 +218,26 @@ with sync_playwright() as p:
     check(not page.locator("#tooltip").is_hidden() and "–" in tip, f"arrow keys read the line chart ({tip.splitlines()[0] if tip else ''})")
     check(page.locator("#local-change").inner_text().startswith("Per resident"), "city headline compares with the previous year")
 
+    # --- local: a year far above its neighbors is explained, an ordinary one isn't
+    hb = next((e for e in get_json("data/local/cities-2020-21.json")["entities"] if e[0] == "Huntington Beach"), None)
+    if hb and sum(hb[3]) > 5e8:
+        page.goto(base + "#view=local&kind=cities&e=Huntington+Beach&fy=2020-21&s=total")
+        page.wait_for_selector("#local-notice:not([hidden])")
+        note = page.locator("#local-notice").inner_text()
+        check("2.5 times the year before" in note and "2.3 times the year after" in note and "Other Expenditures 2" in note, f"a one-year jump is explained ({note[:90]})")
+        page.wait_for_function("[...document.querySelectorAll('#trend-local text.tick-label')].some((t) => t.textContent === '2020–21†')")
+        page.select_option("#local-year", "2022-23")
+        page.wait_for_function("document.querySelector('#local-headline').textContent.includes('2022–23')")
+        page.wait_for_timeout(400)
+        check(page.locator("#local-notice").is_hidden(), "an ordinary year has no such note")
+        page.fill("#entity-input", "Atlantis")
+        page.keyboard.press("Enter")
+        check("No city called" in page.locator("#local-find-status").inner_text(), "an unknown city name gets an answer")
+
+    # --- amounts choose their unit after rounding
+    shown = page.evaluate("async () => { const u = await import('./js/util.js'); return [999499, 999500, 999.96e6, 99.96e6, 100e9].map((v) => u.money(v)).concat(u.moneyWords(999.96e6)); }")
+    check(shown == ["$999K", "$1.0M", "$1.0B", "$100M", "$100B", "$1.0 billion"], f"amounts round up into the next unit ({shown})")
+
     # --- local: line chart and CSV
     page.goto(base + "#view=local&kind=cities&e=Mountain+View&s=police&cmp=near")
     page.wait_for_selector("#trend-local svg")
@@ -225,9 +245,9 @@ with sync_playwright() as p:
     lidx = get_json("data/local/index.json")
     ticks = page.evaluate("() => [...document.querySelectorAll('#trend-local text.tick-label')].map((t) => t.textContent)")
     years = lidx["cities"]["years"]
-    check(sum(1 for t in ticks if t.rstrip("*").replace("–", "-") in years) == len(years), "city trend has one point per year")
+    check(sum(1 for t in ticks if t.rstrip("*†").replace("–", "-") in years) == len(years), "city trend has one point per year")
     corrected = {c["fiscalYear"] for c in lidx["cities"].get("corrections", []) if c["entity"] == "Mountain View"}
-    marked = {t.rstrip("*").replace("–", "-") for t in ticks if t.endswith("*")}
+    marked = {t.rstrip("*†").replace("–", "-") for t in ticks if "*" in t}
     check(marked == corrected, f"corrected years are marked ({sorted(marked)})")
     with page.expect_download() as dl:
         page.click("#local-csv")

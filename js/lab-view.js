@@ -6,7 +6,7 @@ import {
 import { columnChart, stackedBars, downloadCSV, chartTable, trendTools, deflator } from "./charts.js";
 
 const DATA = "data/lab/";
-// Purchase types keep one color slot each, in this order, in every view and year.
+// Expense categories keep one color slot each, in this order, in every view and year.
 const TYPE_SLOTS = ["--s1", "--s2", "--s3", "--s4", "--s5", "--s6", "--s7", "--s-other"];
 const LIMIT = 20;
 
@@ -88,6 +88,7 @@ function headline(flows) {
   const soFar = doc.complete ? "In" : "So far in";
   const di = state.d ? deptIdx(doc, state.d) : -1;
   const dn = di >= 0 ? deptName(di) : null;
+  if (state.c && !flows.length) return [`No state payments to ${state.c} in ${fy}.`, `${companyNote(state.c)} Choose another year, or a column in the yearly chart below.`.trim()];
   if (state.c && dn) return [`${dn}: ${moneyWords(total)} in net payments to ${state.c} in ${fy}.`, companyNote(state.c)];
   if (state.c) {
     const n = new Set(flows.map((f) => f[0])).size;
@@ -140,7 +141,7 @@ function renderMain(flows) {
   if (state.c) {
     const groups = group(flows, 0);
     title = di >= 0 ? `Payments from ${deptName(di)} to ${state.c}` : `Who paid ${state.c}`;
-    sub = `Departments, by expense category, in ${dash(doc.fiscalYear)}. Click a department to see only its purchases.`;
+    sub = `Departments, by expense category, in ${dash(doc.fiscalYear)}. Click a department to see only its payments.`;
     rows = groups.map((g) => ({
       key: doc.departments[g.key][0], label: deptName(g.key), total: g.total, parts: g.parts, self: di === g.key,
       tip: [{ cls: "tt-value", text: money(g.total) }, { cls: "tt-name", text: deptName(g.key) },
@@ -150,18 +151,18 @@ function renderMain(flows) {
   } else {
     const groups = group(flows, 1);
     title = di >= 0 ? `Payments from ${deptName(di)}, by company` : "Companies, by expense category";
-    sub = `Net payments in ${dash(doc.fiscalYear)}. Click a company to see who bought from it.`;
+    sub = `Net payments in ${dash(doc.fiscalYear)}. Click a company to see who paid it.`;
     rows = groups.map((g) => ({
       key: companyName(g.key), label: companyName(g.key), total: g.total, parts: g.parts,
       tip: [{ cls: "tt-value", text: money(g.total) }, { cls: "tt-name", text: companyName(g.key) },
-        { cls: "tt-sub", text: segLabel(doc.companies[g.key][1]) }, ...partTips(g), { cls: "tt-sub", text: "Click to see who bought from it" }],
+        { cls: "tt-sub", text: segLabel(doc.companies[g.key][1]) }, ...partTips(g), { cls: "tt-sub", text: "Click to see who paid it" }],
     }));
     onPick = (r) => set_({ c: r.key });
   }
   $("#lab-main-title").textContent = title;
   $("#lab-main-sub").textContent = sub;
   const shown = showAll ? rows : rows.slice(0, LIMIT);
-  stackedBars(host, shown, types(), { onPick, labelW: 230 });
+  stackedBars(host, shown, types(), { onPick, labelW: 270 });
   if (rows.length > LIMIT) {
     host.append(el("button", { type: "button", class: "ghost small", onclick: () => { showAll = !showAll; render(); } },
       showAll ? `Show the top ${LIMIT}` : `Show all ${rows.length}`));
@@ -192,11 +193,12 @@ function renderDepts(flows) {
   const panel = $("#lab-depts");
   panel.hidden = !!(state.c || state.d);
   if (panel.hidden) return;
-  const groups = group(flows, 0).slice(0, 12);
+  const all = group(flows, 0), groups = all.slice(0, 12);
+  $("#lab-depts-sub").textContent = `${all.length > 12 ? `The 12 departments that paid these companies the most, of ${all.length}` : "The departments that paid these companies"} in ${dash(doc.fiscalYear)}. Click one to see its payments by expense category.`;
   stackedBars($("#lab-depts-chart"), groups.map((g) => ({
     key: doc.departments[g.key][0], label: deptName(g.key), total: g.total, parts: g.parts,
     tip: [{ cls: "tt-value", text: money(g.total) }, { cls: "tt-name", text: deptName(g.key) }, { cls: "tt-sub", text: agencyName(g.key) },
-      ...partTips(g), { cls: "tt-sub", text: "Click to see what it bought" }],
+      ...partTips(g), { cls: "tt-sub", text: "Click to see its payments" }],
   })), types(), { onPick: (r) => set_({ d: r.key }), labelW: 200, rowH: 28 });
 }
 
@@ -210,10 +212,12 @@ function renderDetail() {
   const typeLabel = (t) => index.purchaseTypes[t][1];
   $("#lab-detail-sub").textContent = state.d
     ? `For all departments in ${dash(doc.fiscalYear)} (the vendor files' names and accounts aren't split by department here).`
+    : !vendors.length ? `No payee name was counted as ${state.c} in ${dash(doc.fiscalYear)}.`
     : `Every payee name counted as ${state.c} in ${dash(doc.fiscalYear)}, and the accounts the payments were charged to.`;
   const host = $("#lab-detail-tables");
   host.replaceChildren(
     el("p", {}, el("a", { id: "lab-profile-link", href: "company.html#" + new URLSearchParams({ c: state.c }), text: `See campus instruments, local purchases and every year for ${state.c} →` })),
+    ...(!vendors.length ? [] : [
     el("h3", { text: "Vendor names" }),
     el("div", { class: "table-wrap" }, el("table", { class: "data" },
       el("thead", {}, el("tr", {}, el("th", { text: "Name on the payee record" }), el("th", { class: "num", text: "Amount" }))),
@@ -223,6 +227,7 @@ function renderDetail() {
       el("thead", {}, el("tr", {}, el("th", { text: "Account" }), el("th", { text: "Expense category" }), el("th", { class: "num", text: "Amount" }))),
       el("tbody", {}, accounts.slice(0, 25).map((a) => el("tr", {}, el("td", { text: `${a[1]} ${a[2]}` }), el("td", { text: typeLabel(a[3]) }),
         el("td", { class: "num", text: money(a[4]) })))))),
+    ]),
   );
   const repeated = (doc.repeated || []).find((r) => r[0] === ci);
   if (repeated) {
@@ -438,7 +443,8 @@ async function load() {
   const entry = index.years.find((y) => y.fiscalYear === state.fy) || index.years.find((y) => y.fiscalYear === index.default) || index.years[0];
   state.fy = entry.fiscalYear;
   doc = normalize(await loadJSON(DATA + entry.file));
-  if (state.c && companyIdx(doc, state.c) < 0) state.c = null;
+  // A counted company stays open in a year without payments; only unknown names are dropped.
+  if (state.c && !index.companyInfo[state.c]) state.c = null;
   if (state.d && deptIdx(doc, state.d) < 0) state.d = null;
 }
 

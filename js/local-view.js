@@ -419,6 +419,37 @@ function loadAllLocal(kind) {
   return allLocal[kind];
 }
 
+/**
+ * A year whose day-to-day total is at least 1.5 times the years on both sides
+ * (or the only one of them there is), with the report line behind most of the gap.
+ * These are usually one-off payments, so a year like this isn't a normal budget.
+ */
+function oneYearJump(name, fy, years, labels) {
+  const at = (y) => { const d = y && years.get(y); const row = d?.rows.find((r) => r.name === name); return row && row.total > 0 ? { fy: y, d: d.doc, row } : null; };
+  const i = labels.indexOf(fy), me = at(fy), before = at(labels[i - 1]), after = at(labels[i + 1]);
+  const sides = [before, after].filter(Boolean);
+  if (!me || !sides.length || sides.some((s) => me.row.total < 1.5 * s.row.total)) return null;
+  const base = before || after;
+  const byLine = (x) => new Map(x.row.lines.map(([li, v]) => [x.d.lines[li].join("|"), v]));
+  const was = byLine(base);
+  let top = null;
+  for (const [key, v] of byLine(me)) {
+    const extra = v - (was.get(key) || 0);
+    if (!top || extra > top.extra) top = { group: key.split("|")[0], line: key.split("|").slice(1).join("|"), v, was: was.get(key) || 0, extra };
+  }
+  if (top.extra < 0.5 * (me.row.total - base.row.total)) top = null;
+  return { fy, before, after, total: me.row.total, top, base };
+}
+
+function jumpText(j) {
+  const x = (s, when) => `${(j.total / s.row.total).toFixed(1)} times ${when} (${dash(s.fy)})`;
+  const sides = [j.before && x(j.before, "the year before"), j.after && x(j.after, "the year after")].filter(Boolean).join(" and ");
+  return `${dash(j.fy)} stands out: total day-to-day spending was ${sides}. `
+    + (j.top ? `Most of the difference is one report line, “${j.top.line}”: ${money(j.top.v)}, against ${money(j.top.was)} in ${dash(j.base.fy)}. ` : "The difference is spread over several report lines. ")
+    + "A one-time payment, such as paying down pension debt, can do this. The report doesn't say what the money was for, so compare this year with care."
+    + (j.before && !j.after ? " There's no later report yet to show whether it lasted." : "");
+}
+
 let trendToken = 0;
 async function renderTrend() {
   const sel = state.e ? { name: state.e } : null;
@@ -428,6 +459,7 @@ async function renderTrend() {
   const defl = deflator(cpi);
   const adjusted = trendOpts.adjusted && !!defl;
   $("#local-change").textContent = "";
+  $("#local-notice").hidden = true;
   $("#trend-local-title").textContent = sel ? `${svc} per resident over time` : "Over time";
   $("#trend-local-tools").replaceChildren(sel ? trendTools({ adjusted, table: trendOpts.table, canAdjust: !!defl }, (o) => {
     trendOpts = o;
@@ -460,6 +492,12 @@ async function renderTrend() {
     const fix = (d.corrections || []).find((c) => c.entity === sel.name);
     if (fix) { markers[fy] = "*"; notes[fy] = `Population corrected: the report lists ${count(fix.reportedPopulation)}, ${fix.swappedWith}'s population.`; }
     else if (!me) notes[fy] = `No report from ${placeName(sel)} this year.`;
+    const jump = oneYearJump(sel.name, fy, years, labels);
+    if (jump && fy === state.fy) { $("#local-notice").textContent = jumpText(jump); $("#local-notice").hidden = false; }
+    if (jump && (state.s === "total" || jump.top?.group === state.s)) {
+      markers[fy] = (markers[fy] || "") + "†";
+      notes[fy] = [notes[fy], jump.top ? `One-year jump, mostly “${jump.top.line}” (${money(jump.top.v)}).` : "One-year jump over several report lines."].filter(Boolean).join(" ");
+    }
     if (adjusted && f == null && me) notes[fy] = [notes[fy], "No California consumer price index for this year yet."].filter(Boolean).join(" ");
   }
   // Change in day-to-day spending per resident from the previous year, for the headline.
@@ -489,7 +527,8 @@ async function renderTrend() {
     + (lo && hi && lo !== hi && state.cmp !== "all" ? ` (${lo} to ${hi} places, as reports came in)` : "")
     + (adjusted ? `. In ${dash(defl.base)} dollars, using the California consumer price index.` : ". As spent, not adjusted for inflation.")
     + " Click a year to show it."
-    + (Object.keys(markers).length ? " * Population corrected that year." : "");
+    + (Object.values(markers).some((m) => m.includes("*")) ? " * Population corrected that year." : "")
+    + (Object.values(markers).some((m) => m.includes("†")) ? " † Spending jumped for one year; select that year for details." : "");
 }
 
 /** The comparison choice in words, without counts (they vary by year). */
@@ -566,7 +605,10 @@ function renderSource() {
   const failed = checks.filter((c) => c.matched !== c.entities);
   let checkText = "";
   for (const c of passed) checkText += ` In ${dash(c.fiscalYear)}, the report lines match the separately published totals for all ${c.entities} ${state.kind}.`;
-  for (const c of failed) checkText += ` Check: ${c.matched} of ${c.entities} ${state.kind} match the published totals in ${dash(c.fiscalYear)}${c.mismatched?.length ? ` (not: ${c.mismatched.slice(0, 5).map((m) => (Array.isArray(m) ? m[0] : m.entity || m)).join(", ")}${c.mismatched.length > 5 ? "…" : ""})` : ""}.`;
+  for (const c of failed) {
+    const gap = c.largestGap ? ` by ${c.largestGap.percent < 0.1 ? "under 0.1" : c.largestGap.percent}% at most (${c.largestGap.name})` : "";
+    checkText += ` In ${dash(c.fiscalYear)}, ${c.matched} of ${c.entities} ${state.kind} match to the dollar. For the other ${c.entities - c.matched}, the Controller's two datasets differ${gap}, so these figures may still be revised.`;
+  }
   const pc = index[state.kind].populationCheck?.years?.[state.fy];
   if (pc && pc.compared) {
     checkText += ` Populations: ${Math.round((pc.within3 / pc.compared) * 100)}% of the ${pc.compared} ${state.kind} are within 3% of the Department of Finance's estimates for ${dash(state.fy)}.`;
@@ -618,6 +660,7 @@ async function load() {
 
 async function set_(patch) {
   hideTip();
+  $("#local-find-status").textContent = "";
   if (patch.e || patch.s || patch.cmp || patch.kind || patch.fy) showAllRanks = false;
   const kindChanged = patch.kind && patch.kind !== state.kind;
   state = { ...state, ...patch };
@@ -644,6 +687,8 @@ export async function showLocal() {
     const pick = () => {
       const v = input.value.trim().toLowerCase();
       const r = rows.find((x) => x.name.toLowerCase() === v) || rows.find((x) => x.name.toLowerCase().startsWith(v) && v.length >= 3);
+      const status = $("#local-find-status");
+      status.textContent = r || !v ? "" : `No ${noun()} called “${input.value.trim()}” in ${dash(doc.fiscalYear)}. Pick a name from the list.`;
       if (r) set_({ e: r.name });
     };
     input.addEventListener("change", pick);

@@ -42,7 +42,7 @@ class SourceCheckTests(unittest.TestCase):
         listing = {"kind": "listing", "key": "a", "urls": ["https://x.edu/a"], "makers": ["PerkinElmer"], "models": ["Optima", "7300"]}
         self.assertEqual(cs.check(listing, self.pages("Perkin Elmer Optima 7300 DV"))["status"], "found")
         gone = cs.check(listing, self.pages("Perkin Elmer Optima 8000"))
-        self.assertEqual((gone["status"], gone["note"]), ("missing", "not found: 7300"))
+        self.assertEqual((gone["status"], gone["note"]), ("missing", "not found: 7300 in 24 characters"))
         self.assertEqual(cs.check(listing, self.pages(problem="HTTP 403")), {"status": "unreachable", "note": "HTTP 403"})
         award = {"kind": "purchase", "key": "b", "urls": ["https://x.gov/a.pdf#page=2"], "makers": ["Agilent"], "amounts": ["258,768"]}
         self.assertEqual(cs.check(award, self.pages("Agenda", "Agilent $258,768"))["status"], "found")
@@ -65,6 +65,10 @@ class SourceCheckTests(unittest.TestCase):
         [text] = cs.to_pages(body, "text/html; charset=utf-8", "")
         self.assertIn("TOC-LCPH & more", text)
         self.assertNotIn("GC-2014", text)
+        with self.assertRaisesRegex(ValueError, "only a browser"):
+            cs.to_pages(b"<html><script src='/_Incapsula_Resource?x'></script>" + b"please wait " * 50, "text/html", "")
+        [text] = cs.to_pages(b"<html><script src='/_Incapsula_Resource?x'></script>" + b"GC-2014 is here " * 200, "text/html", "")
+        self.assertIn("GC-2014", text)      # a normal page with the same script
         with self.assertRaisesRegex(ValueError, "readable text"):
             cs.to_pages(b"<div id=app></div>", "text/html", "")
 

@@ -76,5 +76,71 @@ with sync_playwright() as p:
     page.select_option("#lab-year", oldest["fiscalYear"])
     page.wait_for_function("document.querySelector('#lab-headline').textContent.startsWith('No state payments to')")
     check(missing in page.locator("#lab-headline").inner_text() and page.locator("#lab-detail").is_visible(), f"{missing} stays open in {oldest['fiscalYear']}")
+    # --- the rows of "What changed most" add up, and match the data files
+    years = {y["fiscalYear"]: y for y in get_json("data/state/index.json")["years"]}
+    complete = [y for y in years.values() if y["complete"]]
+    cur, prev = complete[0], complete[1]
+    def by_unit(entry):
+        doc, out = get_json("data/state/" + entry["file"]), {}
+        for f in doc["flows"]:
+            bu = doc["departments"][f[1]][0]
+            out[bu] = out.get(bu, 0) + f[3]
+        return out
+    now, was = by_unit(cur), by_unit(prev)
+    diffs = sorted((now.get(k, 0) - was.get(k, 0) for k in now.keys() | was.keys()), key=lambda v: -abs(v))
+    page.goto(base + "#view=state&fy=" + cur["fiscalYear"])
+    page.wait_for_selector("#state-movers:not([hidden])")
+    def amount(text):
+        text = text.replace("−", "-").replace("+", "").replace("$", "")
+        return float(text.rstrip("BMK")) * {"B": 1e9, "M": 1e6, "K": 1e3}.get(text[-1], 1)
+    shown = [amount(t) for t in page.locator("#state-movers tbody td.num").all_inner_texts()]
+    near = lambda a, b: abs(a - b) <= max(0.06 * 10 ** (len(str(int(abs(b)))) - 1), 1)
+    check(near(shown[-1], sum(diffs) / 100) and near(shown[0], diffs[0] / 100) and near(shown[-2] + sum(shown[:-2]), shown[-1]),
+          f"the largest changes match the data and add up ({shown[0]:.3g} … {shown[-1]:.3g})")
+
+    # --- like-for-like comparison, recomputed here
+    lidx = get_json("data/local/index.json")
+    fy = lidx["cities"]["years"][0]
+    doc = get_json(f"data/local/cities-{fy}.json")
+    from statistics import median
+    rows = [(e[0], e[1], [v / e[2] for v in e[3]]) for e in doc["entities"] if e[2]]
+    def fair(me):
+        rest = [r for r in rows if r[1] == me[1] and r[0] != me[0]]
+        if len(rest) < 2:
+            return None
+        drop = []
+        for i in range(len(doc["groups"])):
+            has = me[2][i] > 0
+            if sum((r[2][i] > 0) != has for r in rest) * 3 < len(rest):
+                continue
+            size = me[2][i] if has else median([r[2][i] for r in rest if r[2][i] > 0])
+            if size >= 0.05 * sum(me[2]):
+                drop.append(i)
+        left = lambda r: sum(v for i, v in enumerate(r[2]) if i not in drop)
+        return (left(me), median(left(r) for r in rest)) if drop else None
+    # half-dollar results can round either way, so skip those
+    clear = lambda v: abs(v % 1 - 0.5) > 0.01
+    picks = [(r, f) for r in rows if (f := fair(r)) and all(map(clear, f))][:4]
+    plain = next(r for r in rows if not fair(r) and sum(q[1] == r[1] for q in rows) > 3)
+    for r, (own, med) in picks:
+        page.goto(base + "#view=local&" + urllib.parse.urlencode({"kind": "cities", "fy": fy, "e": r[0], "s": "total", "cmp": "county"}))
+        page.wait_for_function("n => document.querySelector('#local-headline').textContent.startsWith(n + ' spent')", arg=r[0])
+        text = page.locator("#local-fair").inner_text()
+        check(f"${own:,.0f} per resident" in text and f"${med:,.0f}." in text, f"{r[0]} is compared on the same services ({text[-70:]})")
+    page.goto(base + "#view=local&" + urllib.parse.urlencode({"kind": "cities", "fy": fy, "e": plain[0], "s": "total", "cmp": "county"}))
+    page.wait_for_function("n => document.querySelector('#local-headline').textContent.startsWith(n + ' spent')", arg=plain[0])
+    check(page.locator("#local-fair").is_hidden(), f"{plain[0]} needs no such note")
+
+    # --- phones: year labels don't touch, and the report-line table fits
+    phone = browser.new_page(viewport={"width": 390, "height": 850})
+    clash = """(sel) => { const b = [...document.querySelectorAll(sel + ' .tick-label')].filter((t) => /–/.test(t.textContent)).map((t) => t.getBoundingClientRect()).sort((a, b) => a.left - b.left);
+      return b.length > 2 && b.every((r, i) => !i || r.left >= b[i - 1].right); }"""
+    for entry in years:
+        phone.goto(base + "#view=state&fy=" + entry)
+        phone.wait_for_selector("#trend-chart svg")
+        phone.wait_for_timeout(150)
+        check(phone.evaluate(clash, "#trend-chart"), f"year labels don't overlap on a phone ({entry})")
+    phone.goto(base + "#view=local&kind=cities", wait_until="networkidle")
+    check(phone.evaluate("(() => { const w = document.querySelector('#lines-table .table-wrap'); return w.scrollWidth <= w.clientWidth; })()"), "the report-line table fits a phone")
     browser.close()
 print("all page checks passed")

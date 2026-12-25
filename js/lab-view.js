@@ -356,6 +356,7 @@ function renderYears(docs) {
   const host = $("#lab-years-table");
   host.replaceChildren(el("div", { class: "table-wrap" }, el("table", { class: "data years-table" },
     el("caption", { class: "sr-only" }, "Payments to each company by fiscal year"), el("thead", {}, head), el("tbody", {}, body))));
+  host.firstChild.scrollLeft = host.firstChild.scrollWidth;  // on a phone, start at the newest years
   if (rows.length > 15) {
     host.append(el("button", { type: "button", class: "ghost small", onclick: () => { showAllYears = !showAllYears; renderYears(docs); } },
       showAllYears ? "Show the top 15" : `Show all ${rows.length}`));

@@ -100,6 +100,36 @@ function compareLabel(sel, set) {
   return `the ${n} ${plural("county", "counties")} closest in population`;
 }
 
+/**
+ * The group's median per resident. For one service, places that report nothing for it are
+ * left out: usually another agency provides it there, so $0 isn't what the service costs.
+ * Fewer than three amounts would make a median that swings with one city's budget.
+ */
+function groupMedian(list, key) {
+  const v = list.map((r) => r.per[key]).filter((x) => x != null && (key === "total" || x > 0));
+  return v.length >= (key === "total" ? 2 : 3) ? median(v) : null;
+}
+const reportingNone = (list, key) => (key === "total" ? 0 : list.filter((r) => !(r.per[key] > 0)).length);
+
+/**
+ * Cities pay for different sets of services. When at least a third of the group differs
+ * from the selected place on whether a sizable service (5% of its total) is reported at
+ * all, compare the totals again without those services.
+ */
+function sameServices(sel, list) {
+  if (!sel || !(sel.per.total > 0) || list.length < 2) return null;
+  const uneven = groups().filter((g) => {
+    const has = sel.per[g.key] > 0;
+    if (list.filter((r) => (r.per[g.key] > 0) !== has).length * 3 < list.length) return false;
+    const size = has ? sel.per[g.key] : median(list.map((r) => r.per[g.key]).filter((v) => v > 0));
+    return size >= 0.05 * sel.per.total;
+  });
+  if (!uneven.length || uneven.length === groups().length) return null;
+  const rest = (r) => r.per.total - d3.sum(uneven, (g) => r.per[g.key]);
+  return { uneven, own: rest(sel), median: median(list.map(rest)) };
+}
+const listWords = (a) => (a.length < 2 ? a.join("") : `${a.slice(0, -1).join(", ")} and ${a.at(-1)}`);
+
 const others = (sel, set) => set.filter((r) => r.name !== sel?.name);
 const placeName = (r) => (state.kind === "cities" ? r.name : `${r.name} County`);
 
@@ -108,6 +138,7 @@ function renderText(sel, set) {
   const fy = dash(doc.fiscalYear);
   if (!sel) {
     $("#local-headline").textContent = state.e ? `No spending record for ${placeName({ name: state.e })} in ${fy}.` : `Choose a ${noun()} to view spending.`;
+    $("#local-fair").hidden = true;
     $("#local-sub").textContent = `Choose another fiscal year or a different ${noun()} to see reported amounts.`;
     return;
   }
@@ -138,6 +169,12 @@ function renderText(sel, set) {
     parts.push("San Francisco is a combined city and county, so its totals include services counties usually provide, such as jails, probation, public health and social services.");
   }
   $("#local-sub").textContent = parts.join(" ");
+  const fair = sameServices(sel, peersOnly);
+  $("#local-fair").hidden = !fair;
+  if (fair) {
+    const names = listWords(fair.uneven.map((g) => g.label.toLowerCase()));
+    $("#local-fair").textContent = `These ${state.kind} don't all pay for the same services. Leaving out ${names}, which some report and others don't, ${placeName(sel)} spent ${perRes(fair.own)} per resident and the median was ${perRes(fair.median)}.`;
+  }
 }
 
 // ---------------------------------------------------------------- charts
@@ -219,16 +256,17 @@ function renderProfile(sel, set) {
   if (!sel) { host.replaceChildren(el("p", { class: "empty", text: `No service amounts available for this selection.` })); $("#profile-sub").textContent = ""; return; }
   const peersOnly = others(sel, set);
   $("#profile-sub").textContent = peersOnly.length >= 2
-    ? `By service area in ${dash(doc.fiscalYear)}. The black tick marks the median for ${compareLabel(sel, set)}. Click a row to compare it.`
+    ? `By service area in ${dash(doc.fiscalYear)}. The upright mark is the median for ${compareLabel(sel, set)}, counting only those that report the service and shown when at least three do. Click a row to compare it.`
     : `By service area in ${dash(doc.fiscalYear)}. This comparison group has too few other places for a median; choose another under “Compare with”. Click a row to compare it.`;
   const data = groups().map((g) => {
     const v = sel.per[g.key];
-    const tick = peersOnly.length >= 2 ? median(peersOnly.map((r) => r.per[g.key])) : null;
+    const tick = groupMedian(peersOnly, g.key), none = reportingNone(peersOnly, g.key);
     return {
       key: g.key, label: g.label, v, tick, self: g.key === state.s,
       tip: [{ cls: "tt-value", text: `${perRes(v)} per resident` }, { cls: "tt-name", text: g.label },
         { cls: "tt-sub", text: `${money(sel.values[g.key])} in total` },
-        { cls: "tt-sub", text: `Median for ${compareLabel(sel, set)}: ${perRes(tick)}` }],
+        { cls: "tt-sub", text: tick != null ? `Median for ${compareLabel(sel, set)}: ${perRes(tick)}` : peersOnly.length ? "Too few places in the group report this for a median" : "" },
+        none ? { cls: "tt-sub", text: `${none} of ${peersOnly.length} report none. Another agency may provide it there.` } : null].filter((t) => t && t.text),
     };
   });
   hbar({ host, data, valueKey: (d) => d.v, highlight: (d) => d.key === state.s, onPick: (d) => set_({ s: d.key }), ticks: true, blue: true, rowH: 30, labelW: 258 });
@@ -242,7 +280,7 @@ function renderRank(sel, set) {
   if (!sel) { host.replaceChildren(); $("#rank-sub").textContent = ""; $("#rank-title").textContent = svc; return; }
   const groupText = compareLabel(sel, set);
   $("#rank-title").textContent = groupText ? `${svc}: ${placeName(sel)} and ${groupText}` : `${svc}: ${placeName(sel)}`;
-  const med = median(others(sel, set).map((r) => r.per[state.s]));
+  const med = groupMedian(others(sel, set), state.s), none = reportingNone(others(sel, set), state.s);
   const ranked = set.filter((r) => r.per[state.s] != null).sort((a, b) => b.per[state.s] - a.per[state.s]);
   const me = ranked.findIndex((r) => r.name === sel.name);
   const LIMIT = 21;
@@ -259,7 +297,8 @@ function renderRank(sel, set) {
     position = ` ${placeName(sel)} is ${tied ? "tied for " : ""}${ordinal(first + 1)} highest of these ${ranked.length}.`;
   }
   const windowNote = shown.length < ranked.length ? ` Showing the ${shown.length} closest in rank.` : "";
-  const medText = med != null && others(sel, set).length >= 2 ? ` The thin line is the median for ${groupText} (${perRes(med)}).` : "";
+  const medText = (med != null ? ` The thin line is the median for ${groupText}${none ? " that report this service" : ""} (${perRes(med)}).` : others(sel, set).length >= 2 ? " Too few of them report this service for a median." : "")
+    + (none ? ` ${none} of ${others(sel, set).length} report none; another agency, such as a special district or the county, may provide it there.` : "");
   $("#rank-sub").textContent = `Per resident, ${dash(doc.fiscalYear)}.${medText}${position}${windowNote}${ranked.length > 1 ? ` Click a bar to switch to that ${noun()}.` : ""}`;
   const data = shown.map((r) => ({
     name: r.name, label: r.name, v: r.per[state.s], self: r.name === sel.name,
@@ -270,7 +309,7 @@ function renderRank(sel, set) {
   const vals = ranked.map((r) => r.per[state.s]);
   const q90 = d3.quantile(vals.slice().sort((a, b) => a - b), 0.9) || 0;
   const clipAt = Math.max(q90 * 1.4, (sel.per[state.s] || 0) * 1.25, (med || 0) * 2.5);
-  hbar({ host, data, valueKey: (d) => d.v, highlight: (d) => d.self, medianValue: others(sel, set).length >= 2 ? med : null, onPick: (d) => set_({ e: d.name }), rowH: 26, labelW: 170, clipAt });
+  hbar({ host, data, valueKey: (d) => d.v, highlight: (d) => d.self, medianValue: med, onPick: (d) => set_({ e: d.name }), rowH: 26, labelW: 170, clipAt });
   if (ranked.length > LIMIT) {
     host.append(el("button", { type: "button", class: "ghost small", onclick: () => { showAllRanks = !showAllRanks; renderRank(sel, set); } },
       showAllRanks ? `Show the ${LIMIT} closest in rank` : `Show all ${ranked.length}`));
@@ -318,7 +357,7 @@ function renderMap(sel, set) {
       .on("pointermove", moveTip).on("pointerleave", hideTip)
       .on("click", (e, f) => byName.has(f.properties.name) && set_({ e: f.properties.name }));
     s.select(".sel").raise();
-    $("#map-sub").textContent = "Darker counties spend more per resident on this service. Click a county to select it.";
+    $("#map-sub").textContent = "The color shows spending per resident on this service, from low to high on the scale below. Click a county to select it.";
   } else {
     s.append("g").selectAll("path").data(geo.counties.features).join("path")
       .attr("d", path).attr("class", (f) => `county${f.properties.name === sel?.county ? " home" : ""}`);
@@ -355,16 +394,16 @@ function renderMap(sel, set) {
       .on("pointerleave", hideTip)
       .on("click", (e) => { const p = nearest(e); if (p) set_({ e: p.r.name }); });
     $("#map-sub").textContent = pts.length
-      ? "Each dot is a city, sized by population; darker dots spend more per resident on this service. Outlined dots are the comparison group."
+      ? "Each dot is a city, sized by population. The color shows spending per resident on this service, from low to high on the scale below. Outlined dots are the comparison group."
       : "City locations are not available yet.";
   }
   // legend
   const legend = $("#map-legend");
   legend.replaceChildren();
   const q = vals.length ? scale.quantiles() : [];
-  legend.append(el("span", { text: "Per resident:" }),
+  legend.append(el("span", { text: "Per resident: low" }),
     el("span", { class: "steps", "aria-hidden": "true" }, seqColors().map((c) => el("span", { style: `background:${c}` }))),
-    el("span", { text: q.length ? `quintile thresholds at ${q.map(perRes).join(", ")}` : "" }),
+    el("span", { text: `high${q.length ? `, in five equal-size groups split at ${q.map(perRes).join(", ")}` : ""}` }),
     el("span", { class: "steps", "aria-hidden": "true" }, el("span", { style: `background:${state.kind === "counties" ? cssVar("--raised") : cssVar("--hair")};width:14px;box-shadow:0 0 0 1px ${cssVar("--base")} inset` })),
     el("span", { text: "no per-resident figure" }));
 }
@@ -488,7 +527,7 @@ async function renderTrend() {
     const set = me ? peers(me, rs) : [];
     const rest = others(me, set);
     groupSizes.push(rest.length);
-    med.push(adj(rest.length >= 2 ? median(rest.map((r) => r.per[state.s])) : null));
+    med.push(adj(groupMedian(rest, state.s)));
     const fix = (d.corrections || []).find((c) => c.entity === sel.name);
     if (fix) { markers[fy] = "*"; notes[fy] = `Population corrected: the report lists ${count(fix.reportedPopulation)}, ${fix.swappedWith}'s population.`; }
     else if (!me) notes[fy] = `No report from ${placeName(sel)} this year.`;
@@ -523,7 +562,7 @@ async function renderTrend() {
       { current: state.fy });
   } else $("#trend-local-table").replaceChildren();
   const lo = d3.min(groupSizes.filter((n) => n > 0)), hi = d3.max(groupSizes);
-  $("#trend-local-sub").textContent = `${placeName(sel)} each year` + (series.length > 1 ? `, against the median for ${compareText()} that year` : ". Too few reporting peers for a median")
+  $("#trend-local-sub").textContent = `${placeName(sel)} each year` + (series.length > 1 ? `, against the median for ${compareText()} ${state.s === "total" ? "" : " that report this service"} that year` : ". Too few reporting peers for a median")
     + (lo && hi && lo !== hi && state.cmp !== "all" ? ` (${lo} to ${hi} places, as reports came in)` : "")
     + (adjusted ? `. In ${dash(defl.base)} dollars, using the California consumer price index.` : ". As spent, not adjusted for inflation.")
     + " Click a year to show it."

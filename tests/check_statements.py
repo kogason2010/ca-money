@@ -41,6 +41,20 @@ class Statements(unittest.TestCase):
         low = {y["fiscalYear"] for y in years if y["departments"] < 0.75 * latest["departments"]}
         self.assertEqual(max(low), "2018-19", "the lab notes say 'before 2019–20'")
 
+    def test_cities_without_fire_spending(self):
+        doc = load("local/cities-2024-25.json")
+        fire = doc["groups"].index("fire")
+        none = sum(e[3][fire] == 0 for e in doc["entities"])
+        self.assertIn(f"In 2024–25, {none} of {len(doc['entities'])} cities reported no fire spending", self.html)
+
+    def test_unemployment_swing(self):
+        def edd(fy):
+            doc = load(f"state/fy{fy}.json")
+            x = next(i for i, d in enumerate(doc["departments"]) if d[0] == "7100")
+            return sum(f[3] for f in doc["flows"] if f[1] == x) / 1e11
+        self.assertIn(f"rose ${edd('2020-21') - edd('2019-20'):.1f} billion in 2020–21 and fell "
+                      f"${edd('2020-21') - edd('2021-22'):.1f} billion in 2021–22", self.html)
+
     def test_population_agreement(self):
         checks = load("local/index.json")["cities"]["populationCheck"]["years"]
         recent = [v for fy, v in checks.items() if fy >= "2020-21"]

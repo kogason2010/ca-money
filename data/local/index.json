@@ -460,7 +460,11 @@
      "Stanislaus",
      "Sutter",
      "Ventura"
-    ]
+    ],
+    "largestGap": {
+     "name": "San Luis Obispo",
+     "percent": 1.3
+    }
    },
    {
     "fiscalYear": "2023-24",
@@ -554,5 +558,5 @@
    "unmatched": []
   }
  },
- "generatedAt": "2026-12-24T05:57:32Z"
+ "generatedAt": "2026-12-25T03:57:47Z"
 }

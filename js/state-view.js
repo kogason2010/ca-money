@@ -348,7 +348,7 @@ function renderSankey() {
 
   // labels
   const maxChars = (d) => (twoLevels ? (d.depth === 0 ? 13 : 23)
-    : d.depth === 0 ? (narrow ? 17 : 25) : d.depth === lastDepth ? (narrow ? 22 : 30) : (narrow ? 20 : 28));
+    : d.depth === 0 ? (narrow ? 17 : 25) : d.depth === lastDepth ? (narrow ? 22 : 32) : (narrow ? 20 : 30));
   const pad = sankey.nodePadding();
   const label = node.filter((d) => d.y1 - d.y0 + pad >= 15)
     .append("text").attr("class", "label")
@@ -854,8 +854,8 @@ export async function showState() {
       renderSankey();
     });
     let t;
-    window.addEventListener("resize", () => { clearTimeout(t); t = setTimeout(() => { if (!$("#state-view").hidden && doc) renderSankey(); }, 150); });
-    window.addEventListener("themechange", () => { if (!$("#state-view").hidden && doc) renderSankey(); });
+    window.addEventListener("resize", () => { clearTimeout(t); t = setTimeout(() => { if (!$("#state-view").hidden && doc) { renderSankey(); renderTrend(); } }, 150); });
+    window.addEventListener("themechange", () => { if (!$("#state-view").hidden && doc) draw(); });
   }
   if (!index) return;
   trendOpts.adjusted = h.adj === "1" && !!cpi;

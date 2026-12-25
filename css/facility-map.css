@@ -30,19 +30,24 @@
 #map-panel .no-match { --fill: var(--base); }
 #county-map path { fill: var(--fill, var(--page)); stroke: var(--surface); stroke-width: 1; }
 @media (prefers-color-scheme: dark) {
-  #map-panel [data-level="1"] { --fill: #245582; }
-  #map-panel [data-level="2"] { --fill: #3978b8; }
-  #map-panel [data-level="3"] { --fill: #66a2e6; }
-  #map-panel [data-level="4"] { --fill: #a1ccfb; }
-  #map-panel [data-level="5"] { --fill: #d0e7ff; }
+  :root:where(:not([data-theme="light"])) #map-panel [data-level="1"] { --fill: #245582; }
+  :root:where(:not([data-theme="light"])) #map-panel [data-level="2"] { --fill: #3978b8; }
+  :root:where(:not([data-theme="light"])) #map-panel [data-level="3"] { --fill: #66a2e6; }
+  :root:where(:not([data-theme="light"])) #map-panel [data-level="4"] { --fill: #a1ccfb; }
+  :root:where(:not([data-theme="light"])) #map-panel [data-level="5"] { --fill: #d0e7ff; }
 }
+:root[data-theme="dark"] #map-panel [data-level="1"] { --fill: #245582; }
+:root[data-theme="dark"] #map-panel [data-level="2"] { --fill: #3978b8; }
+:root[data-theme="dark"] #map-panel [data-level="3"] { --fill: #66a2e6; }
+:root[data-theme="dark"] #map-panel [data-level="4"] { --fill: #a1ccfb; }
+:root[data-theme="dark"] #map-panel [data-level="5"] { --fill: #d0e7ff; }
 #county-map path[role="button"] { cursor: pointer; }
 #county-map path:is([aria-pressed="true"], :focus-visible, [role="button"]:hover) {
   outline: none; stroke: var(--ink); stroke-width: 2; paint-order: stroke;
 }
 #county-map polyline { stroke: var(--ink-2); stroke-width: .85; fill: none; pointer-events: none; }
 #county-map circle { fill: var(--ink); stroke: var(--surface); pointer-events: none; }
-#county-map text { fill: var(--ink); font-size: 11px; font-weight: 650; cursor: pointer; }
+#county-map text { fill: var(--ink); font-size: 12px; font-weight: 650; cursor: pointer; }
 #county-map text:hover { text-decoration: underline; }
 #map-key { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .7rem; font-size: .79rem; color: var(--ink-2); }
 #map-key span { display: inline-flex; gap: .28rem; align-items: center; }

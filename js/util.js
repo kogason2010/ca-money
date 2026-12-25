@@ -22,17 +22,18 @@ export function el(tag, attrs = {}, ...children) {
 export function money(v, { digits } = {}) {
   if (v == null || !isFinite(v)) return "—";
   const a = Math.abs(v), sign = v < 0 ? "−" : "";
-  if (a >= 1e9) return `${sign}$${(a / 1e9).toFixed(digits ?? (a >= 1e11 ? 0 : 1))}B`;
-  if (a >= 1e6) return `${sign}$${(a / 1e6).toFixed(digits ?? (a >= 1e8 ? 0 : 1))}M`;
-  if (a >= 1e4) return `${sign}$${Math.round(a / 1e3)}K`;
+  // Pick the unit after rounding, so $999,600 reads $1.0M and never $1000K.
+  if (a >= 999.5e6) return `${sign}$${(a / 1e9).toFixed(digits ?? (a >= 99.95e9 ? 0 : 1))}B`;
+  if (a >= 999.5e3) return `${sign}$${(a / 1e6).toFixed(digits ?? (a >= 99.95e6 ? 0 : 1))}M`;
+  if (a >= 9999.5) return `${sign}$${Math.round(a / 1e3)}K`;
   return `${sign}$${Math.round(a).toLocaleString("en-US")}`;
 }
 
 export function moneyWords(v) {
   if (!Number.isFinite(v)) return "—";
   const a = Math.abs(v), prefix = v < 0 ? "−$" : "$";
-  if (a >= 1e9) return `${prefix}${(a / 1e9).toFixed(1)} billion`;
-  if (a >= 1e6) return `${prefix}${(a / 1e6).toFixed(1)} million`;
+  if (a >= 999.95e6) return `${prefix}${(a / 1e9).toFixed(1)} billion`;
+  if (a >= 999.95e3) return `${prefix}${(a / 1e6).toFixed(1)} million`;
   return `${prefix}${Math.round(a).toLocaleString("en-US")}`;
 }
 

@@ -151,6 +151,7 @@ class LocalPipelineTests(unittest.TestCase):
             check, = lp.reconcile_totals("cities", [2024])
         self.assertEqual((check["entities"], check["matched"]), (5, 1))
         self.assertEqual(check["mismatched"], ["different", "extra", "missing", "null"])
+        self.assertEqual(check["largestGap"], {"name": "different", "percent": 0.01})
 
     def test_city_buckets(self):
         b = lambda cat, s1, line: lp.bucket_for("cities", cat, s1, line)  # noqa: E731

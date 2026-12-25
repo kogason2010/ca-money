@@ -1,13 +1,26 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Analytical chemistry market research · California</title><link rel="stylesheet" href="css/style.css">
+  <title>Instrument maker revenue and campus labs · CA Money</title>
+  <meta name="description" content="What analytical instrument makers report about their worldwide sales, and which instruments California university labs list, by county, technique and supplier.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Where California's money goes">
+  <meta property="og:title" content="Instrument maker revenue and campus labs">
+  <meta property="og:description" content="What analytical instrument makers report about their worldwide sales, and which instruments California university labs list, by county, technique and supplier.">
+  <meta property="og:url" content="https://kogason2010.github.io/ca-money/chemistry-market.html">
+  <meta property="og:image" content="https://kogason2010.github.io/ca-money/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/public-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <script>
+    // Apply a saved theme before first paint (no flash).
+    try { const t = localStorage.getItem("ca-money-theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+  </script><link rel="stylesheet" href="css/style.css">
 <style>
-main{max-width:78rem;margin:auto;padding:clamp(1rem,4vw,3rem)}section{margin:3rem 0}p{max-width:78ch}
-.controls{display:flex;flex-wrap:wrap;gap:1rem;margin:1rem 0}.controls label{display:grid;gap:.3rem}
-input,select,button{font:inherit}.scroll{overflow:auto;margin:1rem 0}table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:.55rem;border-bottom:1px solid var(--hair)}.num{text-align:right;font-variant-numeric:tabular-nums}
+main section{margin:3rem 0}main p{max-width:78ch}
+.controls{display:flex;flex-wrap:wrap;gap:1rem;margin:1rem 0}.controls label{display:grid;gap:4px;font-size:13px;font-weight:600;color:var(--muted)}
+.scroll{overflow:auto;margin:1rem 0}table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:.55rem;border-bottom:1px solid var(--hair)}.num{text-align:right;font-variant-numeric:tabular-nums}
 .mix{display:inline-block;height:.5rem;width:clamp(2rem,8vw,7rem);margin-left:.5rem;background:var(--hair);vertical-align:middle}.mix span{display:block;height:100%;background:var(--s1)}
-h1{margin:.8rem 0}nav{display:flex;flex-wrap:wrap;gap:.5rem 1rem}
-#financials{margin-top:1.6rem}#financials h2,#filing h3{margin-bottom:.4rem}
+#financials{margin-top:0}#financials h2,#filing h3{margin-bottom:.4rem}
 #financials p{max-width:95ch;margin:.65rem 0}#filing table{font-size:.95rem}
 #filing th:first-child{width:30%}#filing table th{overflow-wrap:anywhere}
 #filing .scroll{margin-top:1.5rem}#filing #sources{margin:1.5rem 0}
@@ -36,10 +49,33 @@ h1{margin:.8rem 0}nav{display:flex;flex-wrap:wrap;gap:.5rem 1rem}
 <link rel="stylesheet" href="css/facility-map.css">
 <script defer src="vendor/d3.min.js"></script>
 <script defer src="vendor/topojson-client.min.js"></script>
-</head><body><main>
-<a href="./#view=lab">← Analytical chemistry payments</a>
-<h1>Analytical chemistry market research</h1>
-<nav aria-label="Research views"><a href="compare.html">Compare product lines</a><a href="company.html">Company profiles</a><a href="#financials">Global revenue</a><a href="#facilities">California facilities</a><a href="instrument-orders.html">State orders and payments</a><a href="local-procurement.html">Local orders and awards</a></nav>
+</head><body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="Where California's money goes, home">
+      <svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><path d="M4 9c6 0 7 7 12 7s6-7 12-7M4 16c6 0 7 7 12 7s6-7 12-7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
+      <span>CA Money</span>
+    </a>
+    <nav class="tabs" aria-label="Views">
+      <a href="./#view=state"><span class="long">State spending</span><span class="short" aria-hidden="true">State</span></a>
+      <a href="./#view=local"><span class="long">Cities &amp; counties</span><span class="short" aria-hidden="true">Cities</span></a>
+      <a href="./#view=lab" aria-current="true"><span class="long">Analytical chemistry</span><span class="short" aria-hidden="true">Chemistry</span></a>
+    </nav>
+    <button class="theme-toggle" type="button" aria-label="Switch color theme" title="Switch color theme">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z" fill="currentColor"/></svg>
+    </button>
+  </header>
+  <nav class="subnav" aria-label="Analytical chemistry">
+    <a href="./#view=lab">State payments</a>
+    <a href="company.html">Companies</a>
+    <a href="compare.html">Product lines</a>
+    <a href="chemistry-market.html" aria-current="page">Revenue and campus labs</a>
+    <a href="instrument-orders.html">State orders, 2012–15</a>
+    <a href="local-procurement.html">Local purchases</a>
+  </nav>
+<main id="main">
+<header class="lede page"><h1>Instrument maker revenue and campus labs</h1>
+<p class="sub">What the makers report selling worldwide, and which of their instruments California universities list. Go to <a href="#financials">company revenue</a> or the <a href="#facilities">campus instrument map</a>.</p></header>
 <section id="financials"><h2>What each company discloses</h2>
 <p>Explore annual sales in the issuer’s reporting currency. Company definitions and fiscal years differ. The tables overlap, so read each separately. These figures describe worldwide businesses and cannot establish California market share.</p>
 <div class="controls"><label>Public company<select id="issuer"></select></label>
@@ -115,4 +151,10 @@ h1{margin:.8rem 0}nav{display:flex;flex-wrap:wrap;gap:.5rem 1rem}
     <p>Each month an automated check opens every source and looks for the maker and model. Finding the words does not prove that an instrument is still in use. Some campus sites block automated checks, so those pages are read separately and show the date.</p>
   </details>
 </section>
-<p id="error" role="status"></p></main><script type="module" src="js/chemistry-market.js"></script></body></html>
+<p id="error" role="status"></p></main>
+<footer class="foot">
+  <p>Data: company filings and presentations, and university lab pages. Each figure and listing links to its source.</p>
+  <p><a href="https://github.com/kogason2010/ca-money">Source code and data on GitHub</a></p>
+</footer>
+<script type="module" src="js/page.js"></script>
+<script type="module" src="js/chemistry-market.js"></script></body></html>

@@ -253,7 +253,7 @@ try {
   window.addEventListener("hashchange", () => { readState(all); draw(); });
   let width = innerWidth;
   window.addEventListener("resize", () => { if (innerWidth !== width) { width = innerWidth; drawPayments(); } });
-  matchMedia("(prefers-color-scheme: dark)").addEventListener("change", drawPayments);
+  window.addEventListener("themechange", drawPayments);
   readState(all);
   $("#profile").hidden = false;
   draw();

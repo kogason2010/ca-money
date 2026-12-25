@@ -26,6 +26,9 @@ jobs:
       - name: Pipeline tests
         run: python -m unittest discover tests -v
 
+      - name: Notes still match the data, and every file adds up
+        run: python tests/check_statements.py -v
+
       - name: Install a headless browser for the page checks
         run: |
           python -m pip install --quiet playwright
@@ -43,6 +46,9 @@ jobs:
 
       - name: Page checks on the real data
         run: python tests/features.py http://127.0.0.1:8000/
+
+      - name: Check the frame every page shares
+        run: python tests/pages_browser.py http://127.0.0.1:8000/
 
       - name: Check instrument purchase-order and payment matrices
         run: python tests/instrument_orders_browser.py http://127.0.0.1:8000/
